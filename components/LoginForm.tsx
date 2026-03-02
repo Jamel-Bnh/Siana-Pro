@@ -86,7 +86,7 @@ export default function LoginForm() {
             id="remember"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500 accent-orange-500"
+            className="w-4 h-4 rounded-md border-gray-300 text-orange-500 focus:ring-orange-500 accent-orange-500"
           />
           <label htmlFor="remember" className="text-sm text-gray-600">
             Se souvenir de moi
