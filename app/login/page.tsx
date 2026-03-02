@@ -9,19 +9,19 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="h-screen bg-white flex flex-col overflow-hidden">
       {/* Navbar */}
       <Navbar />
 
       {/* Main Content */}
-      <div className="flex flex-1">
+      <div className="flex flex-1 min-h-0">
         {/* Left: Hero Image */}
         <div className="hidden lg:block lg:w-1/2 relative">
           <LoginHero />
         </div>
 
         {/* Right: Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center bg-white">
+        <div className="w-full lg:w-1/2 flex items-center justify-center bg-white overflow-y-auto">
           <LoginForm />
         </div>
       </div>
