@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ChevronDown,
-  Shield,
-  Headphones,
-} from "lucide-react";
+import { useRouter } from "next/navigation";
+
+import { registerAction } from "@/app/(auth)/actions";
 
 /* Solid filled SVG icons for form fields */
 const UserIcon = ({ className }: { className?: string }) => (
@@ -55,6 +53,36 @@ const EyeOffIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const ChevronDownIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path
+      fillRule="evenodd"
+      d="M12.53 16.28a.75.75 0 01-1.06 0l-6-6a.75.75 0 111.06-1.06L12 14.69l5.47-5.47a.75.75 0 111.06 1.06l-6 6z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const ShieldIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path
+      fillRule="evenodd"
+      d="M12.516 2.17a1.5 1.5 0 00-1.032 0L4.734 4.6A1.5 1.5 0 003.75 6v5.25c0 5.13 3.248 8.95 7.75 10.491a1.5 1.5 0 00.98 0c4.501-1.541 7.75-5.36 7.75-10.491V6a1.5 1.5 0 00-.984-1.4L12.516 2.17z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const HeadphonesIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path
+      fillRule="evenodd"
+      d="M12 3.75A8.25 8.25 0 003.75 12v4.5A2.25 2.25 0 006 18.75h1.5A2.25 2.25 0 009.75 16.5v-3A2.25 2.25 0 007.5 11.25h-2.2a6.75 6.75 0 0113.4 0H16.5a2.25 2.25 0 00-2.25 2.25v3a2.25 2.25 0 002.25 2.25H18A2.25 2.25 0 0020.25 16.5V12A8.25 8.25 0 0012 3.75z"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
 const tunisianCities = [
   "Tunis",
   "Sfax",
@@ -85,6 +113,7 @@ const tunisianCities = [
 type UserType = "client" | "artisan";
 
 export default function RegisterForm() {
+  const router = useRouter();
   const [userType, setUserType] = useState<UserType>("client");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -103,21 +132,15 @@ export default function RegisterForm() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: fullName, email, password }),
-      });
+      const result = await registerAction(fullName, email, password);
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message || "Erreur lors de l'inscription");
+      if (!result.success) {
+        setError(result.message);
         return;
       }
 
-      // Registration successful
-      console.log("Register success", data);
+      // Registration successful — redirect to login
+      router.push("/login?registered=true");
     } catch {
       setError("Erreur de connexion au serveur");
     } finally {
@@ -239,9 +262,7 @@ export default function RegisterForm() {
                   {city || "Sélectionnez votre ville"}
                 </span>
               </button>
-              <ChevronDown
-                fill="currentColor"
-                stroke="none"
+              <ChevronDownIcon
                 className={`absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 transition-transform ${
                   cityOpen ? "rotate-180" : ""
                 }`}
@@ -344,13 +365,13 @@ export default function RegisterForm() {
       {/* Footer Trust Badges */}
       <div className="flex items-center justify-center gap-8 mt-4 text-gray-400">
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4" />
+          <ShieldIcon className="w-4 h-4" />
           <span className="text-xs font-semibold tracking-wide uppercase">
             100% Sécurisé
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <Headphones className="w-4 h-4" />
+          <HeadphonesIcon className="w-4 h-4" />
           <span className="text-xs font-semibold tracking-wide uppercase">
             Support 24/7
           </span>

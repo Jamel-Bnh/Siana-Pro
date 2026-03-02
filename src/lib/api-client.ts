@@ -1,0 +1,183 @@
+import { api } from "./constants"
+
+type Params = {
+   token?: string | null
+   params?: Record<string, string | number | boolean | string[]>
+   body?: Record<string, unknown> | FormData
+}
+
+type RequestParams = Params & {
+   body?: Record<string, unknown> | FormData
+}
+
+type ReturnData<T = unknown> = {
+   data: T
+   status: number
+}
+
+export interface ApiClientError {
+   apiClientError: true
+   status: number
+   data: unknown
+   message: string
+}
+
+class APIClient {
+   private static headers = {
+      "Content-Type": "application/json",
+   }
+
+   private static async request<T = unknown>(
+      url: string,
+      options: RequestInit,
+   ): Promise<ReturnData<T>> {
+      const response = await fetch(api + url, options)
+
+      if (!response.ok) {
+         const errorResponse = await response.json().catch(() => null)
+         throw {
+            apiClientError: true,
+            status: response.status,
+            data: errorResponse,
+            message:
+               (errorResponse as Record<string, string> | null)?.message ||
+               `Error! Status: ${response.status}`,
+         } satisfies ApiClientError
+      }
+
+      const data: T = await response.json()
+      return { data, status: response.status }
+   }
+
+   private static buildQueryString(
+      params: Record<string, string | number | boolean | string[]> | undefined,
+   ): string {
+      if (!params || !Object.keys(params).length) return ""
+
+      const query = new URLSearchParams()
+
+      Object.entries(params)
+         .filter(([, value]) => value !== null && value !== undefined)
+         .forEach(([key, value]) => {
+            if (Array.isArray(value)) {
+               value.forEach((item) => query.append(key, item.toString()))
+            } else {
+               query.append(key, value.toString())
+            }
+         })
+
+      return query.toString()
+   }
+
+   static async get<T = unknown>(
+      url: string,
+      { token, params }: Params = {},
+   ): Promise<ReturnData<T>> {
+      const queryString = this.buildQueryString(params)
+      const separator = url.includes("?") ? "&" : "?"
+      const fullUrl = queryString ? url + separator + queryString : url
+      return this.request<T>(fullUrl, {
+         method: "GET",
+         headers: {
+            ...this.headers,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+         },
+         next: {
+            revalidate: 3600,
+         },
+      })
+   }
+
+   static async post<T = unknown>(
+      url: string,
+      { body, token, params }: RequestParams,
+   ): Promise<ReturnData<T>> {
+      const isFormData = body instanceof FormData
+      const queryString = this.buildQueryString(params)
+      const separator = url.includes("?") ? "&" : "?"
+      const fullUrl = queryString ? url + separator + queryString : url
+
+      const headers: Record<string, string> = {
+         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      }
+
+      if (!isFormData) {
+         headers["Content-Type"] = "application/json"
+      }
+
+      return this.request<T>(fullUrl, {
+         method: "POST",
+         headers,
+         body: isFormData ? body : JSON.stringify(body),
+      })
+   }
+
+   static async put<T = unknown>(
+      url: string,
+      { body, token, params }: RequestParams,
+   ): Promise<ReturnData<T>> {
+      const isFormData = body instanceof FormData
+      const queryString = this.buildQueryString(params)
+      const separator = url.includes("?") ? "&" : "?"
+      const fullUrl = queryString ? url + separator + queryString : url
+
+      const headers: Record<string, string> = {
+         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      }
+
+      if (!isFormData) {
+         headers["Content-Type"] = "application/json"
+      }
+
+      return this.request<T>(fullUrl, {
+         method: "PUT",
+         headers,
+         body: isFormData ? body : JSON.stringify(body),
+      })
+   }
+
+   static async patch<T = unknown>(
+      url: string,
+      { body, token, params }: RequestParams,
+   ): Promise<ReturnData<T>> {
+      const isFormData = body instanceof FormData
+      const queryString = this.buildQueryString(params)
+      const separator = url.includes("?") ? "&" : "?"
+      const fullUrl = queryString ? url + separator + queryString : url
+
+      const headers: Record<string, string> = {
+         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      }
+
+      if (!isFormData) {
+         headers["Content-Type"] = "application/json"
+      }
+
+      return this.request<T>(fullUrl, {
+         method: "PATCH",
+         headers,
+         body: isFormData ? body : JSON.stringify(body),
+      })
+   }
+
+   static async delete<T = unknown>(
+      url: string,
+      { body, token, params }: Params = {},
+   ): Promise<ReturnData<T>> {
+      const isFormData = body instanceof FormData
+      const queryString = this.buildQueryString(params)
+      const separator = url.includes("?") ? "&" : "?"
+      const fullUrl = queryString ? url + separator + queryString : url
+
+      return this.request<T>(fullUrl, {
+         method: "DELETE",
+         headers: {
+            ...this.headers,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+         },
+         body: isFormData ? body : JSON.stringify(body),
+      })
+   }
+}
+
+export const apiClient = APIClient

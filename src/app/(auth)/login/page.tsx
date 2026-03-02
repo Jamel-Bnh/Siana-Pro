@@ -1,6 +1,6 @@
-import Navbar from "@/components/Navbar";
-import LoginHero from "@/components/LoginHero";
-import LoginForm from "@/components/LoginForm";
+import Navbar from "@/components/navigation/Navbar";
+import LoginForm from "@/components/auth/LoginForm";
+import LoginVisual from "@/components/auth/component/LoginVisual";
 
 export const metadata = {
   title: "Connexion Pro - Siana Pro",
@@ -15,9 +15,9 @@ export default function LoginPage() {
 
       {/* Main Content */}
       <div className="flex flex-1 min-h-0">
-        {/* Left: Hero Image */}
+        {/* Left: Login visual */}
         <div className="hidden lg:block lg:w-1/2 relative">
-          <LoginHero />
+          <LoginVisual />
         </div>
 
         {/* Right: Login Form */}
