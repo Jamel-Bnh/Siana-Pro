@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import {
   loginAction,
@@ -48,7 +48,6 @@ const EyeOffIcon = ({ className }: { className?: string }) => (
 
 export default function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [email, setEmail] = useState("");
@@ -69,7 +68,9 @@ export default function LoginForm() {
         return;
       }
 
-      const redirectFromQuery = searchParams.get("redirect") ?? "/dashboard";
+      const redirectFromQuery =
+        new URLSearchParams(window.location.search).get("redirect") ??
+        "/dashboard";
       const redirectTo =
         redirectFromQuery.startsWith("/") && !redirectFromQuery.startsWith("//")
           ? redirectFromQuery

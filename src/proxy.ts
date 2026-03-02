@@ -16,9 +16,9 @@ import {
   isRouteMatch,
 } from "@/lib/routes";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  let isAuthenticated = isAuthenticatedRequest(request);
+  const isAuthenticated = isAuthenticatedRequest(request);
 
   const isProtectedRoute = isRouteMatch(pathname, PROTECTED_ROUTES);
   const isAuthRoute = isRouteMatch(pathname, AUTH_ROUTES);
