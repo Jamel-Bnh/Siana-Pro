@@ -126,10 +126,10 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto px-6 py-10">
+    <div className="w-full max-w-xl mx-auto px-6 py-4">
       {/* Header */}
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+      <div className="text-center mb-4">
+        <h1 className="text-2xl font-bold text-gray-900 mb-1">
           Créer un compte Siana Pro
         </h1>
         <p className="text-[#c2842a]">
@@ -138,9 +138,9 @@ export default function RegisterForm() {
       </div>
 
       {/* Card */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         {/* User Type Tabs */}
-        <div className="flex rounded-lg border border-gray-200 mb-8 overflow-hidden">
+        <div className="flex rounded-lg border border-gray-200 mb-5 overflow-hidden">
           <button
             type="button"
             onClick={() => setUserType("client")}
@@ -171,10 +171,10 @@ export default function RegisterForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-3">
           {/* Full Name */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
               Nom complet
             </label>
             <div className="relative">
@@ -191,7 +191,7 @@ export default function RegisterForm() {
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
               Adresse e-mail
             </label>
             <div className="relative">
@@ -208,7 +208,7 @@ export default function RegisterForm() {
 
           {/* Phone */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
               Numéro de téléphone
             </label>
             <div className="relative">
@@ -218,14 +218,14 @@ export default function RegisterForm() {
                 placeholder="+216--------"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all"
+                className="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all"
               />
             </div>
           </div>
 
           {/* City Dropdown */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
               Ville
             </label>
             <div className="relative">
@@ -233,7 +233,7 @@ export default function RegisterForm() {
               <button
                 type="button"
                 onClick={() => setCityOpen(!cityOpen)}
-                className="w-full pl-11 pr-10 py-3 rounded-lg border border-gray-200 bg-gray-50 text-left text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all cursor-pointer"
+                className="w-full pl-11 pr-10 py-2.5 rounded-lg border border-gray-200 bg-gray-50 text-left text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all cursor-pointer"
               >
                 <span className={city ? "text-gray-900" : "text-gray-400"}>
                   {city || "Sélectionnez votre ville"}
@@ -272,7 +272,7 @@ export default function RegisterForm() {
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
               Mot de passe
             </label>
             <div className="relative">
@@ -282,7 +282,7 @@ export default function RegisterForm() {
                 placeholder="••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-12 py-3 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all"
+                className="w-full pl-11 pr-12 py-2.5 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent focus:bg-white transition-all"
               />
               <button
                 type="button"
@@ -323,14 +323,14 @@ export default function RegisterForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Création..." : "Créer mon compte"}
           </button>
         </form>
 
         {/* Login Link */}
-        <p className="text-center text-sm text-[#c2842a] mt-6">
+        <p className="text-center text-sm text-[#c2842a] mt-4">
           Vous avez déjà un compte ?{" "}
           <Link
             href="/login"
@@ -342,7 +342,7 @@ export default function RegisterForm() {
       </div>
 
       {/* Footer Trust Badges */}
-      <div className="flex items-center justify-center gap-8 mt-8 text-gray-400">
+      <div className="flex items-center justify-center gap-8 mt-4 text-gray-400">
         <div className="flex items-center gap-2">
           <Shield className="w-4 h-4" />
           <span className="text-xs font-semibold tracking-wide uppercase">
