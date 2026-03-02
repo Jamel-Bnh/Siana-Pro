@@ -1,5 +1,5 @@
 import RegisterNavbar from "@/components/navigation/RegisterNavbar";
-import RegisterForm from "@/components/auth/RegisterForm";
+import RegisterForm from "@/app/(auth)/inscription/components/RegisterForm";
 
 export const metadata = {
   title: "Inscription - Siana Pro",

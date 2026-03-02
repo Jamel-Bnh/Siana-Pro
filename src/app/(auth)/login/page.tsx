@@ -1,6 +1,6 @@
 import Navbar from "@/components/navigation/Navbar";
-import LoginForm from "@/components/auth/LoginForm";
-import LoginVisual from "@/components/auth/component/LoginVisual";
+import LoginForm from "@/app/(auth)/login/components/LoginForm";
+import LoginVisual from "@/app/(auth)/components/LoginVisual";
 
 export const metadata = {
   title: "Connexion Pro - Siana Pro",
