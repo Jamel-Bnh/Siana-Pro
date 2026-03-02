@@ -1,0 +1,30 @@
+import Navbar from "@/components/Navbar";
+import LoginHero from "@/components/LoginHero";
+import LoginForm from "@/components/LoginForm";
+
+export const metadata = {
+  title: "Connexion Pro - Siana Pro",
+  description: "Connectez-vous à votre espace professionnel Siana Pro",
+};
+
+export default function LoginPage() {
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Navbar */}
+      <Navbar />
+
+      {/* Main Content */}
+      <div className="flex flex-1">
+        {/* Left: Hero Image */}
+        <div className="hidden lg:block lg:w-1/2 relative">
+          <LoginHero />
+        </div>
+
+        {/* Right: Login Form */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center bg-white">
+          <LoginForm />
+        </div>
+      </div>
+    </div>
+  );
+}
