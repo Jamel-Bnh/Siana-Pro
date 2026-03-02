@@ -39,10 +39,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# bun
-bun.lock
-
-# npm
-package-lock.json
-
+.env
