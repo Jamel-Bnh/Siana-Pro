@@ -70,11 +70,11 @@ export default function LoginForm() {
 
       const redirectFromQuery =
         new URLSearchParams(window.location.search).get("redirect") ??
-        "/dashboard";
+        "/";
       const redirectTo =
         redirectFromQuery.startsWith("/") && !redirectFromQuery.startsWith("//")
           ? redirectFromQuery
-          : "/dashboard";
+          : "/";
 
       router.push(redirectTo);
       router.refresh();

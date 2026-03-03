@@ -18,6 +18,12 @@ import {
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // ── Rewrite root to /accueil so the landing page is served at / ──
+  if (pathname === "/") {
+    return NextResponse.rewrite(new URL("/accueil", request.url));
+  }
+
   const isAuthenticated = isAuthenticatedRequest(request);
 
   const isProtectedRoute = isRouteMatch(pathname, PROTECTED_ROUTES);

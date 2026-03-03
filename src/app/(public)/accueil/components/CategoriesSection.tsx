@@ -1,0 +1,156 @@
+import Link from "next/link";
+
+const categories = [
+  {
+    name: "Plomberie",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.15-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L6.75 2.906M2.018 9.858l1.41.513m14.095 5.13l1.41.512M5.106 6.215l1.15.964m11.49 9.642l1.15.964" />
+      </svg>
+    ),
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    name: "Électricité",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+      </svg>
+    ),
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    name: "Climatisation",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+      </svg>
+    ),
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    name: "Peinture",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+      </svg>
+    ),
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    name: "Jardinage",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6.115 5.19l.319 1.913A6 6 0 008.11 10.36L9.75 12l-.387.775c-.217.433-.132.956.21 1.298l1.348 1.348c.21.21.329.497.329.795v1.089c0 .426.24.815.622 1.006l.153.076c.433.217.956.132 1.298-.21l.723-.723a8.7 8.7 0 002.288-4.042 1.087 1.087 0 00-.358-1.099l-1.33-1.108c-.251-.21-.582-.299-.905-.245l-1.17.195a1.125 1.125 0 01-.98-.314l-.295-.295a1.125 1.125 0 010-1.591l.13-.132a1.125 1.125 0 011.3-.21l.603.302a.809.809 0 001.086-1.086L14.25 7.5l1.256-.837a4.5 4.5 0 001.528-1.732l.146-.292M6.115 5.19A9 9 0 1017.18 4.64M6.115 5.19A8.965 8.965 0 0112 3c1.929 0 3.716.607 5.18 1.64" />
+      </svg>
+    ),
+    color: "text-green-600",
+    bg: "bg-green-50",
+  },
+  {
+    name: "Désinfection",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+      </svg>
+    ),
+    color: "text-red-600",
+    bg: "bg-red-50",
+  },
+];
+
+const serviceCards = [
+  {
+    name: "Plomberie",
+    desc: "Dépannage d'urgence 24/7",
+    gradient: "from-blue-600/80 to-blue-900/90",
+    bgColor: "bg-blue-800",
+  },
+  {
+    name: "Électricité",
+    desc: "Mise aux normes",
+    gradient: "from-sky-600/80 to-sky-900/90",
+    bgColor: "bg-sky-800",
+  },
+  {
+    name: "Climatisation",
+    desc: "Installation et recharge",
+    gradient: "from-emerald-600/80 to-emerald-900/90",
+    bgColor: "bg-emerald-800",
+  },
+  {
+    name: "Rénovation",
+    desc: "Peinture et décoration",
+    gradient: "from-amber-600/80 to-amber-900/90",
+    bgColor: "bg-amber-800",
+  },
+];
+
+export default function CategoriesSection() {
+  return (
+    <section className="py-16 lg:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        {/* Header */}
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <p className="text-orange-500 text-sm font-semibold tracking-wider uppercase mb-2">
+              Nos Services
+            </p>
+            <h2 className="text-3xl font-bold text-gray-900">
+              Explorez par Catégorie
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="hidden sm:flex items-center gap-1 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors"
+          >
+            Voir tous les services
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
+        </div>
+
+        {/* Category Icons */}
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-6 mb-10">
+          {categories.map((cat) => (
+            <Link
+              key={cat.name}
+              href={`/services/${cat.name.toLowerCase()}`}
+              className="flex flex-col items-center gap-3 group"
+            >
+              <div className={`w-16 h-16 rounded-2xl ${cat.bg} ${cat.color} flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all`}>
+                {cat.icon}
+              </div>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
+                {cat.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        {/* Service Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {serviceCards.map((card) => (
+            <Link
+              key={card.name}
+              href={`/services/${card.name.toLowerCase()}`}
+              className={`relative h-48 rounded-2xl overflow-hidden ${card.bgColor} group`}
+            >
+              <div className={`absolute inset-0 bg-linear-to-t ${card.gradient}`} />
+              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+              <div className="relative h-full flex flex-col justify-end p-5">
+                <h3 className="text-white font-bold text-lg">{card.name}</h3>
+                <p className="text-white/80 text-sm mt-1">{card.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
