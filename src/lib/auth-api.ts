@@ -1,7 +1,3 @@
-/* ──────────────────────────────────────────────
- * Auth API client — calls the Go Fiber backend
- * Uses the shared apiClient for all requests.
- * ────────────────────────────────────────────── */
 
 import { apiClient, type ApiClientError } from "@/lib/api-client";
 import type {
@@ -15,10 +11,6 @@ import type {
 
 // ── helpers ─────────────────────────────────
 
-/**
- * Wraps an apiClient call to return the legacy { ok, status, data } shape.
- * apiClient throws on non-2xx, so we catch and return ok: false.
- */
 async function safeRequest<T>(
   fn: () => Promise<{ data: T; status: number }>,
 ): Promise<{ ok: boolean; status: number; data: T }> {

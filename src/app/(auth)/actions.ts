@@ -1,18 +1,8 @@
 "use server";
 
-/* ──────────────────────────────────────────────
- * Auth Server Actions
- * Runs on the server — safely calls the Go API
- * and manages httpOnly cookies.
- * ────────────────────────────────────────────── */
-
 import { redirect } from "next/navigation";
 
-import {
-  setAuthCookies,
-  clearAuthCookies,
-  getRefreshToken,
-} from "@/lib/auth";
+import { setAuthCookies, clearAuthCookies, getRefreshToken } from "@/lib/auth";
 import {
   apiLogin,
   apiRegister,
@@ -143,7 +133,9 @@ export async function refreshSessionAction(): Promise<ActionResult> {
 
 // ── Google OAuth ────────────────────────────
 
-export async function getGoogleOAuthUrlAction(): Promise<ActionResult<{ url: string }>> {
+export async function getGoogleOAuthUrlAction(): Promise<
+  ActionResult<{ url: string }>
+> {
   try {
     const { ok, data } = await apiGetGoogleOAuthUrl();
 
@@ -159,7 +151,9 @@ export async function getGoogleOAuthUrlAction(): Promise<ActionResult<{ url: str
 
 // ── Facebook OAuth ──────────────────────────
 
-export async function getFacebookOAuthUrlAction(): Promise<ActionResult<{ url: string }>> {
+export async function getFacebookOAuthUrlAction(): Promise<
+  ActionResult<{ url: string }>
+> {
   try {
     const { ok, data } = await apiGetFacebookOAuthUrl();
 
