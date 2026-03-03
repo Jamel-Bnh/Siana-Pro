@@ -67,26 +67,22 @@ const serviceCards = [
   {
     name: "Plomberie",
     desc: "Dépannage d'urgence 24/7",
-    gradient: "from-blue-600/80 to-blue-900/90",
-    bgColor: "bg-blue-800",
+    image: "/service-plomberie.png",
   },
   {
     name: "Électricité",
     desc: "Mise aux normes",
-    gradient: "from-sky-600/80 to-sky-900/90",
-    bgColor: "bg-sky-800",
+    image: "/service-electricite.png",
   },
   {
     name: "Climatisation",
     desc: "Installation et recharge",
-    gradient: "from-emerald-600/80 to-emerald-900/90",
-    bgColor: "bg-emerald-800",
+    image: "/service-climatisation.png",
   },
   {
     name: "Rénovation",
-    desc: "Peinture et décoration",
-    gradient: "from-amber-600/80 to-amber-900/90",
-    bgColor: "bg-amber-800",
+    desc: "Peinture et finition",
+    image: "/service-renovation.png",
   },
 ];
 
@@ -139,10 +135,14 @@ export default function CategoriesSection() {
             <Link
               key={card.name}
               href={`/services/${card.name.toLowerCase()}`}
-              className={`relative h-48 rounded-2xl overflow-hidden ${card.bgColor} group`}
+              className="relative h-48 rounded-2xl overflow-hidden group"
             >
-              <div className={`absolute inset-0 bg-linear-to-t ${card.gradient}`} />
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: `url('${card.image}')` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
               <div className="relative h-full flex flex-col justify-end p-5">
                 <h3 className="text-white font-bold text-lg">{card.name}</h3>
                 <p className="text-white/80 text-sm mt-1">{card.desc}</p>

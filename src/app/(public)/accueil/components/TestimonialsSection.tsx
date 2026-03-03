@@ -16,8 +16,8 @@ const testimonials = [
 const cities = [
   { name: "Tunis", color: "bg-blue-600 hover:bg-blue-700" },
   { name: "Sfax", color: "bg-orange-500 hover:bg-orange-600" },
-  { name: "Sousse", color: "bg-orange-500 hover:bg-orange-600" },
-  { name: "Hammamet", color: "bg-blue-600 hover:bg-blue-700" },
+  { name: "Sousse", color: "bg-purple-600 hover:bg-purple-700" },
+  { name: "Hammamet", color: "bg-amber-800 hover:bg-amber-900" },
 ];
 
 function StarIcon() {
@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
               {cities.map((city) => (
                 <button
                   key={city.name}
-                  className={`${city.color} text-white font-semibold text-lg py-6 rounded-2xl transition-colors`}
+                  className={`${city.color} text-white font-semibold text-lg py-10 rounded-2xl transition-colors`}
                 >
                   {city.name}
                 </button>
