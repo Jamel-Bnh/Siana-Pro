@@ -141,7 +141,7 @@ export default function CategoriesSection() {
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: `url('${card.image}')` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
               <div className="relative h-full flex flex-col justify-end p-5">
                 <h3 className="text-white font-bold text-lg">{card.name}</h3>
