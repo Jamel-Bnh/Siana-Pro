@@ -43,6 +43,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --breakpoint-3xl: 1640px;
 }
 
 body {
@@ -75,6 +76,11 @@ html {
 
   .vertical-align {
     @apply flex items-center gap-3;
+  }
+
+  /* Navbar inner layout: logo left, nav right */
+  .nav-layout {
+    @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[82%] 3xl:w-[78%] flex items-center justify-between py-4 px-6 lg:px-10;
   }
 }
 

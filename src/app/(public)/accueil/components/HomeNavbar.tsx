@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function HomeNavbar() {
   return (
     <header className="w-full bg-white shadow-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+      <div className="nav-layout">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <svg className="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">

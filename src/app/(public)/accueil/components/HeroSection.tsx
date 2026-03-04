@@ -74,24 +74,19 @@ export default function HeroSection() {
               >
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
               </svg>
-              <select className="text-sm font-medium text-gray-700 outline-none bg-transparent w-full cursor-pointer">
-                <option>Tunis</option>
-                <option>Sfax</option>
-                <option>Sousse</option>
-                <option>Hammamet</option>
-              </select>
               <Select>
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Theme" />
+                <SelectTrigger className="w-45">
+                  <SelectValue placeholder="Ville" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="light">Light</SelectItem>
-                    <SelectItem value="dark">Dark</SelectItem>
-                    <SelectItem value="system">System</SelectItem>
+                    <SelectItem value="tunis">Tunis</SelectItem>
+                    <SelectItem value="sfax">Sfax</SelectItem>
+                    <SelectItem value="sousse">Sousse</SelectItem>
+                    <SelectItem value="hammamet">Hammamet</SelectItem>
                   </SelectGroup>
                 </SelectContent>
-              </Select>{" "}
+              </Select>
             </div>
 
             {/* Search button */}
