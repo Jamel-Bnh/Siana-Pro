@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function AboutHero() {
   return (
-    <section className="bg-gray-100 py-6 px-4 lg:px-10">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-gray-100 py-6 px-4 lg:px-8">
+      <div className="mx-auto">
       {/* Card with rounded corners + bg image inside */}
       <div className="relative overflow-hidden rounded-3xl">
       {/* Background image */}

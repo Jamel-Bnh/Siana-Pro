@@ -7,7 +7,7 @@ export default async function AProposNavbar() {
 
   return (
     <header className="w-full bg-white shadow-sm sticky top-0 z-50">
-      <div className="nav-layout">
+      <div className="mx-auto w-full flex items-center justify-between py-4 px-6 lg:px-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <svg className="w-8 h-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">

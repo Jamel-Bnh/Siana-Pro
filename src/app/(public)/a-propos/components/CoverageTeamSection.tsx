@@ -8,16 +8,12 @@ const teamMembers = [
   {
     name: "Sarah Ben Ali",
     role: "Responsable Opérations",
-    initials: "SB",
-    bg: "bg-blue-200",
-    text: "text-blue-700",
+    gradient: "from-stone-300 to-stone-500",
   },
   {
     name: "Amine Kallel",
     role: "Directeur Technique",
-    initials: "AK",
-    bg: "bg-slate-200",
-    text: "text-slate-700",
+    gradient: "from-slate-600 to-slate-800",
   },
 ];
 
@@ -91,12 +87,15 @@ export default function CoverageTeamSection() {
               {teamMembers.map((member) => (
                 <div key={member.name} className="relative rounded-2xl overflow-hidden group">
                   {/* Photo placeholder */}
-                  <div className={`${member.bg} h-52 flex items-end justify-center`}>
-                    <div className="flex items-center justify-center w-full h-full">
-                      <span className={`text-4xl font-bold ${member.text} select-none`}>
-                        {member.initials}
-                      </span>
-                    </div>
+                  <div className={`bg-linear-to-br ${member.gradient} h-52 relative overflow-hidden`}>
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-40 opacity-20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="50" cy="30" r="18" fill="white" />
+                      <ellipse cx="50" cy="84" rx="34" ry="28" fill="white" />
+                    </svg>
                   </div>
                   {/* Name overlay */}
                   <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/70 to-transparent px-3 py-3">

@@ -69,8 +69,13 @@ export default function VerificationSection() {
                   </div>
                 </div>
                 <div className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-red-500 flex items-center justify-center shadow-md">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                    {/* Gavel head */}
+                    <rect x="12" y="1.5" width="10" height="3.8" rx="1" transform="rotate(45 17 3.4)" />
+                    {/* Handle */}
+                    <rect x="8.2" y="8" width="2.4" height="10" rx="0.8" transform="rotate(45 9.4 13)" />
+                    {/* Sound block base */}
+                    <rect x="3" y="19" width="10" height="3" rx="1" />
                   </svg>
                 </div>
                 <div className="flex-1 pl-8">
