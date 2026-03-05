@@ -69,13 +69,15 @@ export default function VerificationSection() {
                   </div>
                 </div>
                 <div className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-red-500 flex items-center justify-center shadow-md">
-                  <svg className="w-7 h-7" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                    {/* Gavel head */}
-                    <rect x="12" y="1.5" width="10" height="3.8" rx="1" transform="rotate(45 17 3.4)" />
-                    {/* Handle */}
-                    <rect x="8.2" y="8" width="2.4" height="10" rx="0.8" transform="rotate(45 9.4 13)" />
-                    {/* Sound block base */}
-                    <rect x="3" y="19" width="10" height="3" rx="1" />
+                  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                    {/* Gavel head — wide fat rect, rotated -45° */}
+                    <rect x="1" y="5" width="16" height="7" rx="1.8" transform="rotate(-45 9 8.5)" />
+                    {/* Handle — thinner rect, same angle */}
+                    <rect x="13" y="8.5" width="3.5" height="11" rx="1.4" transform="rotate(-45 14.75 14)" />
+                    {/* Sounding block — thin top bar */}
+                    <rect x="2" y="19.8" width="14" height="1.5" rx="0.6" />
+                    {/* Sounding block — thick bottom bar */}
+                    <rect x="2" y="21.8" width="14" height="2.2" rx="0.9" />
                   </svg>
                 </div>
                 <div className="flex-1 pl-8">
