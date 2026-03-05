@@ -8,18 +8,18 @@ const teamMembers = [
   {
     name: "Sarah Ben Ali",
     role: "Responsable Opérations",
-    gradient: "from-stone-300 to-stone-500",
+    photo: "/avatar1.png",
   },
   {
     name: "Amine Kallel",
     role: "Directeur Technique",
-    gradient: "from-slate-600 to-slate-800",
+    photo: "/avatar2.png",
   },
 ];
 
 export default function CoverageTeamSection() {
   return (
-    <section className="py-20 lg:py-24 bg-white">
+    <section className="py-20 lg:py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid lg:grid-cols-2 gap-16">
 
@@ -33,21 +33,11 @@ export default function CoverageTeamSection() {
               et continue son expansion.
             </p>
 
-            {/* Stylised Tunisia map with pins */}
-            <div className="relative bg-gray-50 rounded-2xl border border-gray-100 h-72 overflow-hidden">
-              {/* Dotted background grid (decorative) */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, #cbd5e1 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
-
+            {/* City pins — floating on background */}
+            <div className="relative h-72">
               {/* Vertical dotted path line */}
               <div
-                className="absolute left-1/2 top-8 bottom-8 w-0.5 border-l-2 border-dashed border-blue-300"
+                className="absolute left-1/2 top-4 bottom-4 w-0.5 border-l-2 border-dashed border-blue-300"
                 style={{ transform: "translateX(-50%)" }}
               />
 
@@ -86,16 +76,13 @@ export default function CoverageTeamSection() {
             <div className="grid grid-cols-2 gap-4 mb-7">
               {teamMembers.map((member) => (
                 <div key={member.name} className="relative rounded-2xl overflow-hidden group">
-                  {/* Photo placeholder */}
-                  <div className={`bg-linear-to-br ${member.gradient} h-52 relative overflow-hidden`}>
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-40 opacity-20"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <circle cx="50" cy="30" r="18" fill="white" />
-                      <ellipse cx="50" cy="84" rx="34" ry="28" fill="white" />
-                    </svg>
+                  {/* Photo */}
+                  <div className="h-52 relative overflow-hidden bg-gray-200">
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
                   {/* Name overlay */}
                   <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/70 to-transparent px-3 py-3">
@@ -107,12 +94,17 @@ export default function CoverageTeamSection() {
             </div>
 
             {/* Quote */}
-            <blockquote className="border-l-4 border-blue-600 pl-5 py-1">
+            <div className="bg-blue-50 rounded-2xl px-5 py-4 flex items-start gap-4">
+              <div className="shrink-0 w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center mt-0.5">
+                <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                </svg>
+              </div>
               <p className="text-gray-600 text-sm italic leading-relaxed">
                 &ldquo;Notre objectif est de créer un impact positif sur l&apos;économie locale
                 tout en offrant un service de classe mondiale.&rdquo;
               </p>
-            </blockquote>
+            </div>
           </div>
         </div>
       </div>

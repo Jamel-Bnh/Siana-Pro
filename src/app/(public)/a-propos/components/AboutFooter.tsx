@@ -23,14 +23,14 @@ const legalLinks = [
 
 export default function AboutFooter() {
   return (
-    <footer className="bg-[#0f172a] text-gray-300">
+    <footer className="bg-white text-gray-700">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <svg className="w-8 h-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <svg className="w-7 h-7" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#4F8EF7" />
@@ -49,20 +49,20 @@ export default function AboutFooter() {
                   fill="white" opacity="0.55" transform="rotate(-38 36 32)"
                   clipPath="url(#footerLogoDiamond)" />
               </svg>
-              <span className="text-white font-bold text-lg tracking-tight">Siana Pro</span>
+              <span className="text-gray-900 font-bold text-lg tracking-tight">Siana Pro</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-gray-500 text-sm leading-relaxed">
               La référence des services à domicile en Tunisie. Qualité, confiance et proximité.
             </p>
           </div>
 
           {/* Entreprise */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">Entreprise</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">Entreprise</h4>
             <ul className="space-y-3">
               {entrepriseLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-gray-400 text-sm hover:text-white transition-colors">
+                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -72,11 +72,11 @@ export default function AboutFooter() {
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">Services</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">Services</h4>
             <ul className="space-y-3">
               {serviceLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-gray-400 text-sm hover:text-white transition-colors">
+                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -86,11 +86,11 @@ export default function AboutFooter() {
 
           {/* Légal */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">Légal</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">Légal</h4>
             <ul className="space-y-3">
               {legalLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-gray-400 text-sm hover:text-white transition-colors">
+                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -101,9 +101,9 @@ export default function AboutFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-gray-800">
+      <div className="border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 text-center">
-          <p className="text-gray-500 text-xs">
+          <p className="text-gray-400 text-xs">
             © 2023 Siana Pro Tunisie. Tous droits réservés.
           </p>
         </div>

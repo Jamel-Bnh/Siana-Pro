@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function AboutCTA() {
   return (
-    <section className="py-16 bg-[#1a2f6b]">
+    <section className="py-16 bg-[#1a3dc4]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 text-center">
         <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
           Prêt à nous faire confiance ?

@@ -1,7 +1,7 @@
 export default function VerificationSection() {
   return (
     <section className="py-10 bg-blue-50/60 px-4 lg:px-10">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         {/* White card */}
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 px-8 py-12 lg:px-14">
 
