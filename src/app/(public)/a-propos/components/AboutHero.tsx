@@ -9,14 +9,14 @@ export default function AboutHero() {
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/hero_propos.png')" }}
+        style={{ backgroundImage: "url('/download1.jpg')" }}
       />
       {/* Dark blue overlay */}
       <div className="absolute inset-0 bg-[#1a2f6b]/80" />
 
       <div className="relative px-6 lg:px-10 pt-16 pb-20 lg:pt-20 lg:pb-24 text-center">
         {/* Badge */}
-        <span className="inline-block bg-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-7">
+        <span className="inline-block text-white text-xs font-bold uppercase tracking-widest mb-7">
           Siana Pro Tunisie
         </span>
 
@@ -35,7 +35,7 @@ export default function AboutHero() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/services"
-            className="bg-white text-gray-900 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm"
+            className="bg-white text-[#0000B8] font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm"
           >
             Nos Services
           </Link>
