@@ -62,7 +62,7 @@ export default function AboutFooter() {
             <ul className="space-y-3">
               {entrepriseLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
+                  <Link href={l.href} className="text-gray-700 text-sm hover:text-blue-600 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -76,7 +76,7 @@ export default function AboutFooter() {
             <ul className="space-y-3">
               {serviceLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
+                  <Link href={l.href} className="text-gray-700 text-sm hover:text-blue-600 transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -90,7 +90,7 @@ export default function AboutFooter() {
             <ul className="space-y-3">
               {legalLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="text-blue-600 text-sm hover:text-blue-800 transition-colors">
+                  <Link href={l.href} className="text-gray-700 text-sm hover:text-blue-600 transition-colors">
                     {l.label}
                   </Link>
                 </li>

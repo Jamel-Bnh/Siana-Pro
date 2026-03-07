@@ -14,7 +14,7 @@ export default function AboutCTA() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/services"
-            className="bg-white text-gray-900 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm"
+            className="bg-white text-blue-700 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm"
           >
             Trouver un pro
           </Link>
