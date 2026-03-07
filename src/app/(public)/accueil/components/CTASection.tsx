@@ -6,7 +6,7 @@ export default function CTASection() {
       <div className="max-w-5xl mx-auto px-6 lg:px-10">
         <div className="relative bg-[#275BC3] rounded-3xl px-8 py-16 lg:px-20 lg:py-20 text-center border border-white/10 shadow-2xl shadow-blue-950/50">
           {/* Subtle glow */}
-          <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
+          <div className="absolute inset-0 rounded-3xl bg-linear-to-b from-white/3 to-transparent pointer-events-none" />
 
           <div className="relative">
             <h2 className="text-3xl lg:text-4xl font-bold text-white mb-5">
