@@ -37,11 +37,11 @@ const categoryIconMap: Record<string, { icon: ReactNode; color: string; bg: stri
   },
   electricite: {
     icon: (
-      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="#FF6300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 2L4.09 12.11C3.68 12.59 3.42 12.85 3.41 13.08C3.4 13.28 3.49 13.47 3.65 13.59C3.83 13.73 4.18 13.73 4.87 13.73H12L11 22L19.91 11.89C20.32 11.41 20.58 11.15 20.59 10.92C20.6 10.72 20.51 10.53 20.35 10.41C20.17 10.27 19.82 10.27 19.13 10.27H12L13 2Z" />
       </svg>
     ),
-    color: "text-orange-500",
+    color: "text-[#FF6300]",
     bg: "bg-orange-50",
   },
   climatisation: {
@@ -93,6 +93,16 @@ const defaultCategoryStyle = {
   bg: "bg-gray-50",
 };
 
+// Static fallback categories (shown while loading or if API has no categories)
+const fallbackCategories: Category[] = [
+  { id: 1, name: "Plomberie", slug: "plomberie", icon: "", position: 1, status: "active" },
+  { id: 2, name: "Électricité", slug: "electricite", icon: "", position: 2, status: "active" },
+  { id: 3, name: "Climatisation", slug: "climatisation", icon: "", position: 3, status: "active" },
+  { id: 4, name: "Peinture", slug: "peinture", icon: "", position: 4, status: "active" },
+  { id: 5, name: "Jardinage", slug: "jardinage", icon: "", position: 5, status: "active" },
+  { id: 6, name: "Désinfection", slug: "desinfection", icon: "", position: 6, status: "active" },
+];
+
 // Static fallback service cards (shown while loading or if API has no services)
 const fallbackServiceCards = [
   { name: "Plomberie", desc: "Dépannage d'urgence 24/7", image: "/service-plomberie.png", slug: "plomberie" },
@@ -113,10 +123,11 @@ export default function CategoriesSection() {
           apiClient.get<{ status: string; data: Category[] }>("/api/public/category"),
           apiClient.get<{ status: string; data: Service[] }>("/api/public/services"),
         ]);
-        setCategories(catRes.data.data ?? []);
+        setCategories(catRes.data.data?.length ? catRes.data.data : fallbackCategories);
         setServices(svcRes.data.data ?? []);
-      } catch {
-        // Keep empty arrays – fallback UI will show
+      } catch (err) {
+        console.error("Failed to fetch categories/services:", err);
+        setCategories(fallbackCategories);
       } finally {
         setLoading(false);
       }
