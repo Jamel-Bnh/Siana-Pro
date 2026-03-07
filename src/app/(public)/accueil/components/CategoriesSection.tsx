@@ -125,8 +125,10 @@ export default function CategoriesSection() {
         ]);
         setCategories(catRes.data.data?.length ? catRes.data.data : fallbackCategories);
         setServices(svcRes.data.data ?? []);
-      } catch (err) {
-        console.error("Failed to fetch categories/services:", err);
+      } catch {
+        if (process.env.NODE_ENV === "development") {
+          console.warn("Failed to fetch categories/services. Falling back to static content.");
+        }
         setCategories(fallbackCategories);
       } finally {
         setLoading(false);
