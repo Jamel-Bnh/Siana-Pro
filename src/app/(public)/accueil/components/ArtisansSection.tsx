@@ -74,21 +74,21 @@ export default function ArtisansSection() {
           {artisans.map((artisan) => (
             <div
               key={artisan.name}
-              className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow"
+              className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow flex flex-col"
             >
-              {/* Avatar + Rating */}
-              <div className="flex items-start gap-4 mb-4">
+              {/* Avatar + Rating Row */}
+              <div className="flex items-start justify-between mb-4">
                 <div
                   className={`w-14 h-14 rounded-full ${artisan.bgColor} flex items-center justify-center text-white font-bold text-lg shrink-0`}
                 >
                   {artisan.initials}
                 </div>
-                <div className="flex items-center gap-1">
-                  <div className={`flex items-center gap-1 ${artisan.ratingBg} text-white text-xs font-bold px-2 py-0.5 rounded-full`}>
-                    <StarIcon className="w-3 h-3" />
+                <div className="flex flex-col items-end">
+                  <div className="flex items-center gap-1 bg-yellow-50 text-yellow-600 text-xs font-bold px-2.5 py-1 rounded-full">
+                    <StarIcon className="w-3.5 h-3.5 text-yellow-400" />
                     {artisan.rating}
                   </div>
-                  <span className="text-gray-400 text-xs">{artisan.reviews} avis</span>
+                  <span className="text-gray-400 text-xs mt-1">{artisan.reviews} avis</span>
                 </div>
               </div>
 
@@ -108,7 +108,7 @@ export default function ArtisansSection() {
               {/* CTA */}
               <Link
                 href={`/artisans/${artisan.name.toLowerCase().replace(/\s/g, "-")}`}
-                className="block mt-4 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors"
+                className="block mt-5 text-center text-gray-900 text-sm font-semibold border border-gray-200 rounded-lg py-2.5 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
               >
                 Voir Profil
               </Link>

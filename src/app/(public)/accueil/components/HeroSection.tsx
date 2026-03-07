@@ -15,12 +15,12 @@ export default function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20 lg:pt-20 lg:pb-28 text-center">
         {/* Badge */}
-        <span className="inline-block bg-orange-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6">
+        <span className="inline-block bg-orange-500/20 text-orange-400 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 border border-orange-400/30">
           N°1 en Tunisie
         </span>
 
         {/* Title */}
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
           Votre maison entre de
           <br />
           <span className="relative inline-block">
@@ -58,7 +58,7 @@ export default function HeroSection() {
               <input
                 type="text"
                 placeholder="Quel service recherchez vous ?"
-                className="w-full text-sm text-gray-700 placeholder:text-gray-400 outline-none bg-transparent"
+                className="w-full text-sm text-gray-700 placeholder:text-gray-400 outline-none bg-transparent focus:outline-none focus-visible:outline-none!"
               />
             </div>
 

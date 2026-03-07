@@ -4,8 +4,8 @@ const categories = [
   {
     name: "Plomberie",
     icon: (
-      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.15-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L6.75 2.906M2.018 9.858l1.41.513m14.095 5.13l1.41.512M5.106 6.215l1.15.964m11.49 9.642l1.15.964" />
+      <svg className="w-7 h-7" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M33.5 5L50 33.5L52 39.5V44.5Q50 54.5 42.5 59Q38 63.1 28.5 62Q19.4 59.5 15 52.5L12 44.5V39.5L25 13.5L33.5 5ZM19 42L17 44L19 50L25 55H27V53Q22 50 21 44L19 42Z" />
       </svg>
     ),
     color: "text-blue-600",
@@ -18,8 +18,8 @@ const categories = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
       </svg>
     ),
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-orange-500",
+    bg: "bg-orange-50",
   },
   {
     name: "Climatisation",
@@ -112,14 +112,14 @@ export default function CategoriesSection() {
         </div>
 
         {/* Category Icons */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-6 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 mb-10">
           {categories.map((cat) => (
             <Link
               key={cat.name}
               href={`/services/${cat.name.toLowerCase()}`}
-              className="flex flex-col items-center gap-3 group"
+              className="flex flex-col items-center gap-3 group bg-white rounded-2xl py-7 px-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
             >
-              <div className={`w-16 h-16 rounded-2xl ${cat.bg} ${cat.color} flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all`}>
+              <div className={`w-14 h-14 rounded-full ${cat.bg} ${cat.color} flex items-center justify-center`}>
                 {cat.icon}
               </div>
               <span className="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition-colors">

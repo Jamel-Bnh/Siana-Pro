@@ -58,7 +58,7 @@ export default function WhyChooseSection() {
           {features.map((feature) => (
             <div key={feature.title} className="text-left">
               <div
-                className={`w-12 h-12 rounded-xl ${feature.iconBg} ${feature.iconColor} flex items-center justify-center mb-4`}
+                className={`w-12 h-12 rounded-full ${feature.iconBg} ${feature.iconColor} flex items-center justify-center mb-4`}
               >
                 {feature.icon}
               </div>

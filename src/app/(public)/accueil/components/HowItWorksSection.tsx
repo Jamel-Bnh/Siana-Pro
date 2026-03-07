@@ -40,7 +40,13 @@ export default function HowItWorksSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step) => (
             <div key={step.number} className="text-center">
-              <div className="w-14 h-14 rounded-full bg-blue-600 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5">
+              <div
+                className={`w-14 h-14 rounded-full font-bold text-xl flex items-center justify-center mx-auto mb-5 ${
+                  step.number === 1
+                    ? "bg-blue-600 text-white border-2 border-white ring-2 ring-blue-600"
+                    : "bg-white text-blue-600 border-2 border-blue-100"
+                }`}
+              >
                 {step.number}
               </div>
               <h3 className="font-bold text-gray-900 text-base mb-2">
