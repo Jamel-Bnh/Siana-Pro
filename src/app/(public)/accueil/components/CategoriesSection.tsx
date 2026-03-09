@@ -3,26 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { apiClient } from "@/lib/api-client";
+import type {
+  ApiListResponse,
+  PublicCategory,
+  PublicService,
+} from "@/types/public-services";
 
-interface Category {
-  id: number;
-  name: string;
-  slug: string;
-  icon: string;
-  position: number;
-  status: string;
-}
-
-interface Service {
-  id: number;
-  name: string;
-  category_id: number;
-  category?: { id: number; name: string; slug: string };
-  base_price: number;
-  description: string;
-  estimated_duration: string;
-  status: string;
-}
+type Category = PublicCategory;
+type Service = PublicService & { category?: PublicService["category"] & { slug?: string } };
 
 // Fallback icon mapping by slug (used when API category has no icon set)
 const categoryIconMap: Record<string, { icon: ReactNode; color: string; bg: string }> = {
@@ -120,8 +108,8 @@ export default function CategoriesSection() {
     async function fetchData() {
       try {
         const [catRes, svcRes] = await Promise.all([
-          apiClient.get<{ status: string; data: Category[] }>("/api/public/category"),
-          apiClient.get<{ status: string; data: Service[] }>("/api/public/services"),
+          apiClient.get<ApiListResponse<Category>>("/api/public/category"),
+          apiClient.get<ApiListResponse<Service>>("/api/public/services"),
         ]);
         setCategories(catRes.data.data?.length ? catRes.data.data : fallbackCategories);
         setServices(svcRes.data.data ?? []);
@@ -206,7 +194,7 @@ export default function CategoriesSection() {
           {serviceCards.map((card) => (
             <Link
               key={card.name}
-              href={card.categoryId ? `/services?category_id=${card.categoryId}` : `/services/${card.slug}`}
+              href={card.categoryId ? `/services?category_id=${card.categoryId}` : "/services"}
               className="relative h-48 rounded-2xl overflow-hidden group"
             >
               <div

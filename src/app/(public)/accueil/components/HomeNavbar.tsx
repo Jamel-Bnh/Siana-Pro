@@ -32,7 +32,7 @@ export default function HomeNavbar() {
               Accueil
             </Link>
             <Link href="/services" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Services
+              Nos Services
             </Link>
             <Link href="/artisans" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Artisans
