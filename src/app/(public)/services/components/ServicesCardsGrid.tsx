@@ -15,7 +15,7 @@ export default function ServicesCardsGrid({ loading, cards }: ServicesCardsGridP
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={`service-card-skeleton-${index}`}
-            className="h-[420px] animate-pulse rounded-2xl border border-[#DCE3EE] bg-white"
+            className="h-105 animate-pulse rounded-2xl border border-[#DCE3EE] bg-white"
           />
         ))}
       </div>

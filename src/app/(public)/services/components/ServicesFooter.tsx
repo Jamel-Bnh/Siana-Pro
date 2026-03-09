@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function ServicesFooter() {
   return (
     <footer className="border-t border-[#DCE3EE] bg-white">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-8 py-8 text-sm text-[#667085] lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-8 py-8 text-sm text-[#667085] lg:flex-row lg:items-center lg:justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/Icon.png" alt="Siana Pro icon" width={32} height={32} className="h-8 w-8" />
           <span className="text-lg font-bold text-gray-900 tracking-tight">Siana Pro</span>

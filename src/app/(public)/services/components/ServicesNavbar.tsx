@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function ServicesNavbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white">
-      <div className="mx-auto flex h-[73px] w-full max-w-[1280px] items-center justify-between px-10 py-4">
+      <div className="mx-auto flex h-18.25 w-full max-w-7xl items-center justify-between px-10 py-4">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/Icon.png" alt="Siana Pro icon" width={32} height={32} className="h-8 w-8" />
           <span className="text-lg font-bold text-gray-900 tracking-tight">Siana Pro</span>

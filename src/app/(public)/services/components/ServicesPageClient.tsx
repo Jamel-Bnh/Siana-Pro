@@ -24,7 +24,7 @@ export default function ServicesPageClient() {
     <div className="min-h-screen bg-[#F5F7FB] text-[#111827]">
       <ServicesNavbar />
 
-      <main className="mx-auto w-full max-w-[1280px] px-8 pb-16 pt-10">
+      <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
         <ServicesHero searchValue={searchValue} onSearchChange={setSearchValue} />
 
         <section className="pt-8">
