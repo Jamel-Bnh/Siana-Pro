@@ -4,11 +4,11 @@ import Link from "next/link";
 export default function ServicesNavbar() {
   return (
     <header className="w-full border-b border-[#E5E7EB] bg-white">
-      <div className="mx-auto flex h-[73px] w-full max-w-[1280px] items-center justify-between px-10">
+      <div className="mx-auto flex h-18.25 w-full max-w-7xl items-center justify-between px-10">
         <div className="flex items-center gap-8 lg:gap-10">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex h-8 w-[153.88px] items-center gap-2.5">
             <Image src="/Icon.png" alt="Siana Pro icon" width={32} height={32} className="h-8 w-8" />
-            <span className="text-lg font-bold text-[#111827] tracking-tight">
+            <span className="text-[20px] font-extrabold leading-none tracking-[-0.02em] text-[#0F172A]">
               Siana Pro
             </span>
           </Link>
