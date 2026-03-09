@@ -74,21 +74,21 @@ export default function ArtisansSection() {
           {artisans.map((artisan) => (
             <div
               key={artisan.name}
-              className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow"
+              className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow flex flex-col"
             >
-              {/* Avatar + Rating */}
-              <div className="flex items-start gap-4 mb-4">
+              {/* Avatar + Rating Row */}
+              <div className="flex items-start justify-between mb-4">
                 <div
                   className={`w-14 h-14 rounded-full ${artisan.bgColor} flex items-center justify-center text-white font-bold text-lg shrink-0`}
                 >
                   {artisan.initials}
                 </div>
-                <div className="flex items-center gap-1">
-                  <div className={`flex items-center gap-1 ${artisan.ratingBg} text-white text-xs font-bold px-2 py-0.5 rounded-full`}>
-                    <StarIcon className="w-3 h-3" />
+                <div className="flex flex-col items-end">
+                  <div className="flex items-center gap-1 bg-yellow-50 text-yellow-600 text-xs font-bold px-2.5 py-1 rounded-full">
+                    <StarIcon className="w-3.5 h-3.5 text-yellow-400" />
                     {artisan.rating}
                   </div>
-                  <span className="text-gray-400 text-xs">{artisan.reviews} avis</span>
+                  <span className="text-gray-400 text-xs mt-1">{artisan.reviews} avis</span>
                 </div>
               </div>
 
@@ -98,9 +98,8 @@ export default function ArtisansSection() {
 
               {/* Location */}
               <div className="flex items-center gap-1 mt-3 text-gray-400 text-xs">
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg className="w-3.5 h-3.5" fill="#00438C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
                 </svg>
                 {artisan.location}
               </div>
@@ -108,7 +107,7 @@ export default function ArtisansSection() {
               {/* CTA */}
               <Link
                 href={`/artisans/${artisan.name.toLowerCase().replace(/\s/g, "-")}`}
-                className="block mt-4 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors"
+                className="block mt-5 text-center text-gray-900 text-sm font-semibold border border-gray-200 rounded-lg py-2.5 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
               >
                 Voir Profil
               </Link>

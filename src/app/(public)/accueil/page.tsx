@@ -6,7 +6,7 @@ import WhyChooseSection from "./components/WhyChooseSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 import HowItWorksSection from "./components/HowItWorksSection";
 import CTASection from "./components/CTASection";
-import Footer from "./components/Footer";
+import Footer from "@/components/layout/Footer";
 
 export default function AccueilPage() {
   return (

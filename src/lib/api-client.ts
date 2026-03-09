@@ -23,15 +23,28 @@ export interface ApiClientError {
 }
 
 class APIClient {
-   private static headers = {
-      "Content-Type": "application/json",
+   private static authHeader(token?: string | null): Record<string, string> {
+      return token ? { Authorization: `Bearer ${token}` } : {}
    }
 
    private static async request<T = unknown>(
       url: string,
       options: RequestInit,
    ): Promise<ReturnData<T>> {
-      const response = await fetch(api + url, options)
+      let response: Response
+      try {
+         response = await fetch(api + url, options)
+      } catch (error) {
+         throw {
+            apiClientError: true,
+            status: 0,
+            data: null,
+            message:
+               error instanceof Error
+                  ? error.message
+                  : "Network request failed",
+         } satisfies ApiClientError
+      }
 
       if (!response.ok) {
          const errorResponse = await response.json().catch(() => null)
@@ -79,11 +92,7 @@ class APIClient {
       return this.request<T>(fullUrl, {
          method: "GET",
          headers: {
-            ...this.headers,
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-         },
-         next: {
-            revalidate: 3600,
+            ...this.authHeader(token),
          },
       })
    }
@@ -98,7 +107,7 @@ class APIClient {
       const fullUrl = queryString ? url + separator + queryString : url
 
       const headers: Record<string, string> = {
-         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+         ...this.authHeader(token),
       }
 
       if (!isFormData) {
@@ -122,7 +131,7 @@ class APIClient {
       const fullUrl = queryString ? url + separator + queryString : url
 
       const headers: Record<string, string> = {
-         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+         ...this.authHeader(token),
       }
 
       if (!isFormData) {
@@ -146,7 +155,7 @@ class APIClient {
       const fullUrl = queryString ? url + separator + queryString : url
 
       const headers: Record<string, string> = {
-         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+         ...this.authHeader(token),
       }
 
       if (!isFormData) {
@@ -172,8 +181,7 @@ class APIClient {
       return this.request<T>(fullUrl, {
          method: "DELETE",
          headers: {
-            ...this.headers,
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...this.authHeader(token),
          },
          body: isFormData ? body : JSON.stringify(body),
       })

@@ -14,10 +14,10 @@ const testimonials = [
 ];
 
 const cities = [
-  { name: "Tunis", color: "bg-blue-600 hover:bg-blue-700" },
-  { name: "Sfax", color: "bg-orange-500 hover:bg-orange-600" },
-  { name: "Sousse", color: "bg-orange-500 hover:bg-orange-600" },
-  { name: "Hammamet", color: "bg-blue-600 hover:bg-blue-700" },
+  { name: "Tunis", color: "bg-blue-700 hover:bg-blue-800" },
+  { name: "Sfax", color: "bg-amber-700 hover:bg-amber-800" },
+  { name: "Sousse", color: "bg-purple-700 hover:bg-purple-800" },
+  { name: "Hammamet", color: "bg-emerald-700 hover:bg-emerald-800" },
 ];
 
 function StarIcon() {
@@ -32,7 +32,7 @@ export default function TestimonialsSection() {
   return (
     <section className="py-16 lg:py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12">
           {/* Testimonials */}
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-8">
@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Popular Cities */}
-          <div>
+          <div className="flex flex-col justify-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Villes populaires
             </h2>
@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
               {cities.map((city) => (
                 <button
                   key={city.name}
-                  className={`${city.color} text-white font-semibold text-lg py-6 rounded-2xl transition-colors`}
+                  className={`${city.color} text-white font-semibold text-base py-6 rounded-2xl transition-colors`}
                 >
                   {city.name}
                 </button>
