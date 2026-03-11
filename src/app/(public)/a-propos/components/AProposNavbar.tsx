@@ -41,7 +41,7 @@ export default async function AProposNavbar() {
             <Link href="/" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Accueil
             </Link>
-            <Link href="/services" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            <Link href="/service-page" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Services
             </Link>
             <Link href="/a-propos" className="text-sm font-semibold text-gray-900 border-b-2 border-blue-600 pb-0.5">

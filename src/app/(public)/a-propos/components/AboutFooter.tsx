@@ -8,10 +8,10 @@ const entrepriseLinks = [
 ];
 
 const serviceLinks = [
-  { label: "Plomberie", href: "/services/plomberie" },
-  { label: "Électricité", href: "/services/electricite" },
-  { label: "Peinture", href: "/services/peinture" },
-  { label: "Climatisation", href: "/services/climatisation" },
+  { label: "Plomberie", href: "/service-page" },
+  { label: "Électricité", href: "/service-page" },
+  { label: "Peinture", href: "/service-page" },
+  { label: "Climatisation", href: "/service-page" },
 ];
 
 const legalLinks = [
@@ -30,24 +30,14 @@ export default function AboutFooter() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <svg className="w-7 h-7" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#4F8EF7" />
-                    <stop offset="100%" stopColor="#1229CC" />
-                  </linearGradient>
-                  <clipPath id="footerLogoDiamond">
-                    <rect x="14" y="14" width="72" height="72" rx="18" ry="18" transform="rotate(45 50 50)" />
-                  </clipPath>
-                </defs>
-                <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-                  fill="url(#footerLogoGrad)" transform="rotate(45 50 50)" />
-                <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-                  fill="#1229CC" opacity="0.35" transform="rotate(45 50 50)"
-                  clipPath="url(#footerLogoDiamond)" />
-                <ellipse cx="36" cy="32" rx="18" ry="11"
-                  fill="white" opacity="0.55" transform="rotate(-38 36 32)"
-                  clipPath="url(#footerLogoDiamond)" />
+              <svg className="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 18V12C22 9.79 23.79 8 26 8H38C40.21 8 42 9.79 42 12V18" stroke="#2563EB" strokeWidth="5" strokeLinecap="round" fill="none" />
+                <rect x="6" y="18" width="52" height="20" rx="4" fill="#2563EB" />
+                <rect x="6" y="34" width="52" height="4" fill="white" />
+                <rect x="18" y="30" width="8" height="8" rx="1" fill="white" />
+                <rect x="38" y="30" width="8" height="8" rx="1" fill="white" />
+                <rect x="6" y="38" width="52" height="12" rx="4" fill="#2563EB" />
+                <rect x="6" y="38" width="52" height="1.5" fill="#1D4ED8" />
               </svg>
               <span className="text-gray-900 font-bold text-lg tracking-tight">Siana Pro</span>
             </Link>

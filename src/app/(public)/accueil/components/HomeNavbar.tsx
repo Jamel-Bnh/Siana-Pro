@@ -31,7 +31,7 @@ export default function HomeNavbar() {
             <Link href="/" className="text-sm font-medium text-gray-900 hover:text-blue-600 transition-colors">
               Accueil
             </Link>
-            <Link href="/services" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            <Link href="/service-page" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Nos Services
             </Link>
             <Link href="/artisans" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">

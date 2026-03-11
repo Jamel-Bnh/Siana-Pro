@@ -151,7 +151,7 @@ export default function CategoriesSection() {
             </h2>
           </div>
           <Link
-            href="/services"
+            href="/service-page"
             className="hidden sm:flex items-center gap-1 text-blue-600 text-sm font-semibold hover:text-blue-700 transition-colors"
           >
             Voir tous les services
@@ -175,7 +175,7 @@ export default function CategoriesSection() {
                 return (
                   <Link
                     key={cat.id}
-                    href={`/services?category_id=${cat.id}`}
+                    href={`/service-page?category_id=${cat.id}`}
                     className="flex flex-col items-center gap-3 group bg-white rounded-2xl py-7 px-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
                   >
                     <div className={`w-14 h-14 rounded-full ${style.bg} ${style.color} flex items-center justify-center`}>
@@ -194,7 +194,7 @@ export default function CategoriesSection() {
           {serviceCards.map((card) => (
             <Link
               key={card.name}
-              href={card.categoryId ? `/services?category_id=${card.categoryId}` : "/services"}
+              href={card.categoryId ? `/service-page?category_id=${card.categoryId}` : "/service-page"}
               className="relative h-48 rounded-2xl overflow-hidden group"
             >
               <div

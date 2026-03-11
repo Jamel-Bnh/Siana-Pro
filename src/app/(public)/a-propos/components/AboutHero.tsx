@@ -34,7 +34,7 @@ export default function AboutHero() {
         {/* Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/services"
+            href="/service-page"
             className="bg-white text-[#0000B8] font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors text-sm"
           >
             Nos Services
