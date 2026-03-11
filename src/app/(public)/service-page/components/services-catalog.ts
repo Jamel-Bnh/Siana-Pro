@@ -17,6 +17,7 @@ export type ServiceCard = {
   serviceName: string;
   description: string;
   image: string | null;
+  icon: string | null;
 };
 
 export const categoryLabels: Record<ServiceKey, string> = {
@@ -47,12 +48,22 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
 };
 
 export const categoryImages: Record<ServiceKey, string | null> = {
-  plomberie: "/Container.png",
-  electricite: "/Container (1).png",
-  climatisation: "/Container (5).png",
-  peinture: "/Container (4).png",
-  bricolage: "/Container (3).png",
-  jardinage: "/Container (2).png",
+  plomberie: "/Service-P/Plombier.jpg",
+  electricite: "/Service-P/Electrician.avif",
+  climatisation: "/Service-P/technicien.avif",
+  peinture: "/Service-P/painteur.jpg",
+  bricolage: "/Service-P/bricolage.jpg",
+  jardinage: "/Service-P/jardinier.jpg",
+  autre: null,
+};
+
+export const categoryIcons: Record<ServiceKey, string | null> = {
+  plomberie: "/Service-P/icons/plomberie.svg",
+  electricite: "/Service-P/icons/electricite.svg",
+  climatisation: "/Service-P/icons/climatisation.svg",
+  peinture: "/Service-P/icons/peinture.svg",
+  bricolage: "/Service-P/icons/bricolage.svg",
+  jardinage: "/Service-P/icons/jardinage.svg",
   autre: null,
 };
 

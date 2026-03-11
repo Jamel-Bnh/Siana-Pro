@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const entrepriseLinks = [
@@ -30,15 +31,13 @@ export default function AboutFooter() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <svg className="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M22 18V12C22 9.79 23.79 8 26 8H38C40.21 8 42 9.79 42 12V18" stroke="#2563EB" strokeWidth="5" strokeLinecap="round" fill="none" />
-                <rect x="6" y="18" width="52" height="20" rx="4" fill="#2563EB" />
-                <rect x="6" y="34" width="52" height="4" fill="white" />
-                <rect x="18" y="30" width="8" height="8" rx="1" fill="white" />
-                <rect x="38" y="30" width="8" height="8" rx="1" fill="white" />
-                <rect x="6" y="38" width="52" height="12" rx="4" fill="#2563EB" />
-                <rect x="6" y="38" width="52" height="1.5" fill="#1D4ED8" />
-              </svg>
+              <Image
+                src="/Container.png"
+                alt="Siana Pro"
+                width={32}
+                height={32}
+                className="h-8 w-8"
+              />
               <span className="text-gray-900 font-bold text-lg tracking-tight">Siana Pro</span>
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed">

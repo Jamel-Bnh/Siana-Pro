@@ -1,0 +1,18 @@
+<svg width="36" height="40" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_133_833)">
+<rect x="2" y="1" width="32" height="36" rx="8" fill="white" shape-rendering="crispEdges"/>
+<path d="M18.275 26C18.475 25.9833 18.6458 25.9042 18.7875 25.7625C18.9292 25.6208 19 25.45 19 25.25C19 25.0167 18.925 24.8292 18.775 24.6875C18.625 24.5458 18.4333 24.4833 18.2 24.5C17.5167 24.55 16.7917 24.3625 16.025 23.9375C15.2583 23.5125 14.775 22.7417 14.575 21.625C14.5417 21.4417 14.4542 21.2917 14.3125 21.175C14.1708 21.0583 14.0083 21 13.825 21C13.5917 21 13.4 21.0875 13.25 21.2625C13.1 21.4375 13.05 21.6417 13.1 21.875C13.3833 23.3917 14.05 24.475 15.1 25.125C16.15 25.775 17.2083 26.0667 18.275 26ZM18 29C15.7167 29 13.8125 28.2167 12.2875 26.65C10.7625 25.0833 10 23.1333 10 20.8C10 19.1333 10.6625 17.3208 11.9875 15.3625C13.3125 13.4042 15.3167 11.2833 18 9C20.6833 11.2833 22.6875 13.4042 24.0125 15.3625C25.3375 17.3208 26 19.1333 26 20.8C26 23.1333 25.2375 25.0833 23.7125 26.65C22.1875 28.2167 20.2833 29 18 29ZM18 27C19.7333 27 21.1667 26.4125 22.3 25.2375C23.4333 24.0625 24 22.5833 24 20.8C24 19.5833 23.4958 18.2083 22.4875 16.675C21.4792 15.1417 19.9833 13.4667 18 11.65C16.0167 13.4667 14.5208 15.1417 13.5125 16.675C12.5042 18.2083 12 19.5833 12 20.8C12 22.5833 12.5667 24.0625 13.7 25.2375C14.8333 26.4125 16.2667 27 18 27Z" fill="#0F49BD"/>
+</g>
+<defs>
+<filter id="filter0_d_133_833" x="0" y="0" width="36" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_133_833"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_133_833" result="shape"/>
+</filter>
+</defs>
+</svg>

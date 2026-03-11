@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { isAuthenticated } from "@/lib/auth";
 import { logoutAndRedirect } from "@/app/(auth)/actions";
@@ -10,28 +11,14 @@ export default async function AProposNavbar() {
       <div className="mx-auto w-full flex items-center justify-between py-4 px-6 lg:px-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <svg className="w-8 h-8" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4F8EF7" />
-                <stop offset="100%" stopColor="#1229CC" />
-              </linearGradient>
-              <clipPath id="navLogoDiamond">
-                <rect x="14" y="14" width="72" height="72" rx="18" ry="18" transform="rotate(45 50 50)" />
-              </clipPath>
-            </defs>
-            {/* Diamond body */}
-            <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-              fill="url(#navLogoGrad)" transform="rotate(45 50 50)" />
-            {/* Bottom-right shading */}
-            <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-              fill="#1229CC" opacity="0.35" transform="rotate(45 50 50)"
-              clipPath="url(#navLogoDiamond)" />
-            {/* Glossy white reflection */}
-            <ellipse cx="36" cy="32" rx="18" ry="11"
-              fill="white" opacity="0.55" transform="rotate(-38 36 32)"
-              clipPath="url(#navLogoDiamond)" />
-          </svg>
+          <Image
+            src="/Container.png"
+            alt="Siana Pro"
+            width={32}
+            height={32}
+            className="h-8 w-8"
+            priority
+          />
           <span className="text-lg font-bold text-gray-900 tracking-tight">Siana Pro</span>
         </Link>
 

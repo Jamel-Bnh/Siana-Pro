@@ -11,6 +11,7 @@ import type {
 } from "@/types/public-services";
 import {
   categoryImages,
+  categoryIcons,
   categoryLabels,
   fallbackCategories,
   fallbackServiceByKey,
@@ -143,6 +144,7 @@ export function useServicesCatalog() {
         serviceName: service?.name ?? fallbackService.name,
         description: service?.description?.trim() || fallbackService.description,
         image: categoryImages[category.key],
+        icon: categoryIcons[category.key],
       };
     });
   }, [categoriesToShow, serviceByKey]);

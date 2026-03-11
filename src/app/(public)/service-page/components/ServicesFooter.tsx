@@ -5,11 +5,14 @@ export default function ServicesFooter() {
   return (
     <footer className="border-t border-[#DCE3EE] bg-white">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-8 py-8 text-sm text-[#667085] lg:flex-row lg:items-center lg:justify-between">
-        <Link href="/" className="flex h-8 w-[153.88px] items-center gap-2.5">
-          <Image src="/Icon.png" alt="Siana Pro icon" width={32} height={32} className="h-8 w-8" />
-          <span className="text-[20px] font-extrabold leading-none tracking-[-0.02em] text-[#0F172A]">
-            Siana Pro
-          </span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/Container%20(1).png"
+            alt="Siana Pro"
+            width={120}
+            height={25}
+            className="h-6 w-auto"
+          />
         </Link>
 
         <div className="flex flex-wrap items-center gap-6">
