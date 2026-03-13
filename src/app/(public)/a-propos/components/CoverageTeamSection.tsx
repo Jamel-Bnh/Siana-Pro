@@ -4,12 +4,12 @@ const teamMembers = [
   {
     name: "Sarah Ben Ali",
     role: "Responsable Opérations",
-    photo: "/avatar1.png",
+    photo: "/apropos/avatar1.png",
   },
   {
     name: "Amine Kallel",
     role: "Directeur Technique",
-    photo: "/avatar2.png",
+    photo: "/apropos/avatar2.png",
   },
 ];
 

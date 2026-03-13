@@ -9,7 +9,7 @@ export default function AboutHero() {
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/download1.jpg')" }}
+        style={{ backgroundImage: "url('/apropos/download1.jpg')" }}
       />
       {/* Dark blue overlay */}
       <div className="absolute inset-0 bg-[#1a2f6b]/80" />
