@@ -56,7 +56,7 @@ export default function CategoriesSection() {
               className="group"
             >
               <motion.div
-                className="flex flex-col items-center justify-center gap-2 rounded-xl border h-[130px] border-gray-100 bg-white px-3 py-4 shadow-sm hover:shadow-md transition-shadow"
+                className="flex flex-col items-center justify-center gap-2 rounded-xl border h-32.5 border-gray-100 bg-white px-3 py-4 shadow-sm hover:shadow-md transition-shadow"
                 whileHover={{ y: -3, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
               >

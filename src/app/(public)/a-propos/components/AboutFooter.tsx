@@ -1,18 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useFetchCategories } from "../hooks/fetchCategories";
 
 const entrepriseLinks = [
   { label: "À propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
   { label: "Presse", href: "/presse" },
   { label: "Blog", href: "/blog" },
-];
-
-const serviceLinks = [
-  { label: "Plomberie", href: "/service-page" },
-  { label: "Électricité", href: "/service-page" },
-  { label: "Peinture", href: "/service-page" },
-  { label: "Climatisation", href: "/service-page" },
 ];
 
 const legalLinks = [
@@ -23,6 +19,8 @@ const legalLinks = [
 ];
 
 export default function AboutFooter() {
+  const { categories, loading } = useFetchCategories();
+
   return (
     <footer className="bg-white text-gray-700">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
@@ -59,17 +57,27 @@ export default function AboutFooter() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services — dynamic from API */}
           <div>
             <h4 className="text-gray-900 font-semibold text-sm mb-4">Services</h4>
             <ul className="space-y-3">
-              {serviceLinks.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-gray-700 text-sm hover:text-blue-600 transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+              {loading ? (
+                // Skeleton while loading
+                Array.from({ length: 4 }).map((_, i) => (
+                  <li key={i} className="h-4 w-24 bg-gray-100 rounded animate-pulse" />
+                ))
+              ) : (
+                categories.slice(0, 6).map((cat) => (
+                  <li key={cat.id}>
+                    <Link
+                      href={`/service-page?category_id=${cat.id}`}
+                      className="text-gray-700 text-sm hover:text-blue-600 transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  </li>
+                ))
+              )}
             </ul>
           </div>
 

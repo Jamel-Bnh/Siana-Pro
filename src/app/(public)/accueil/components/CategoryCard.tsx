@@ -20,7 +20,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
       className="group"
     >
       <motion.div
-        className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+        className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
         whileHover={{ y: -4, scale: 1.02 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
       >
@@ -33,7 +33,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/0" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/0" />
 
         <div className="absolute inset-x-0 bottom-0 p-4">
           <h3 className="text-white font-semibold text-base truncate">
