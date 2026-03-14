@@ -3,8 +3,11 @@ export interface PublicCategory {
   name: string;
   slug: string;
   icon: string;
+  image: string;
+  description: string;
   position: number;
   status: string;
+  color?: string;
 }
 
 export interface PublicServiceCategory {
