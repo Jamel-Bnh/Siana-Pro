@@ -7,7 +7,7 @@ import ServicesCardsGrid from "./ServicesCardsGrid";
 import ServicesCta from "./ServicesCta";
 import ServicesFaq from "./ServicesFaq";
 import ServicesFooter from "./ServicesFooter";
-import { useServicesCatalog } from "./useServicesCatalog";
+import { useServicesCatalog } from "../hooks/useServicesCatalog";
 
 export default function ServicesPageClient() {
   const {
