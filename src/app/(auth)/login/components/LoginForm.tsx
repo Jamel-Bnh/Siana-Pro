@@ -55,6 +55,15 @@ export default function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const getRedirectTarget = () => {
+    const redirectFromQuery =
+      new URLSearchParams(window.location.search).get("redirect") ??
+      "/";
+    return redirectFromQuery.startsWith("/") && !redirectFromQuery.startsWith("//")
+      ? redirectFromQuery
+      : "/";
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -68,13 +77,7 @@ export default function LoginForm() {
         return;
       }
 
-      const redirectFromQuery =
-        new URLSearchParams(window.location.search).get("redirect") ??
-        "/";
-      const redirectTo =
-        redirectFromQuery.startsWith("/") && !redirectFromQuery.startsWith("//")
-          ? redirectFromQuery
-          : "/";
+      const redirectTo = getRedirectTarget();
 
       router.push(redirectTo);
       router.refresh();
@@ -86,14 +89,16 @@ export default function LoginForm() {
   };
 
   const handleGoogleLogin = async () => {
-    const result = await getGoogleOAuthUrlAction();
+    const redirectTo = getRedirectTarget();
+    const result = await getGoogleOAuthUrlAction(redirectTo);
     if (result.success && result.data?.url) {
       window.location.href = result.data.url;
     }
   };
 
   const handleFacebookLogin = async () => {
-    const result = await getFacebookOAuthUrlAction();
+    const redirectTo = getRedirectTarget();
+    const result = await getFacebookOAuthUrlAction(redirectTo);
     if (result.success && result.data?.url) {
       window.location.href = result.data.url;
     }

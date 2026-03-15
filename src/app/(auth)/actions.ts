@@ -133,11 +133,11 @@ export async function refreshSessionAction(): Promise<ActionResult> {
 
 // ── Google OAuth ────────────────────────────
 
-export async function getGoogleOAuthUrlAction(): Promise<
-  ActionResult<{ url: string }>
-> {
+export async function getGoogleOAuthUrlAction(
+  redirectTo?: string,
+): Promise<ActionResult<{ url: string }>> {
   try {
-    const { ok, data } = await apiGetGoogleOAuthUrl();
+    const { ok, data } = await apiGetGoogleOAuthUrl(redirectTo);
 
     if (!ok || !data.url) {
       return { success: false, message: "Impossible d'obtenir l'URL Google" };
@@ -151,11 +151,11 @@ export async function getGoogleOAuthUrlAction(): Promise<
 
 // ── Facebook OAuth ──────────────────────────
 
-export async function getFacebookOAuthUrlAction(): Promise<
-  ActionResult<{ url: string }>
-> {
+export async function getFacebookOAuthUrlAction(
+  redirectTo?: string,
+): Promise<ActionResult<{ url: string }>> {
   try {
-    const { ok, data } = await apiGetFacebookOAuthUrl();
+    const { ok, data } = await apiGetFacebookOAuthUrl(redirectTo);
 
     if (!ok || !data.url) {
       return { success: false, message: "Impossible d'obtenir l'URL Facebook" };

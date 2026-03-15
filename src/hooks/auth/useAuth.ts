@@ -99,37 +99,43 @@ export function useAuth() {
     }
   }, []);
 
-  const signInWithGoogle = useCallback(async (): Promise<void> => {
-    setLoading(true);
-    try {
-      const result = await getGoogleOAuthUrlAction();
-      if (result.success && result.data?.url) {
-        window.location.href = result.data.url;
-      } else {
-        setError(result.message);
+  const signInWithGoogle = useCallback(
+    async (redirectTo?: string): Promise<void> => {
+      setLoading(true);
+      try {
+        const result = await getGoogleOAuthUrlAction(redirectTo);
+        if (result.success && result.data?.url) {
+          window.location.href = result.data.url;
+        } else {
+          setError(result.message);
+        }
+      } catch {
+        setError("Erreur serveur");
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      setError("Erreur serveur");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
-  const signInWithFacebook = useCallback(async (): Promise<void> => {
-    setLoading(true);
-    try {
-      const result = await getFacebookOAuthUrlAction();
-      if (result.success && result.data?.url) {
-        window.location.href = result.data.url;
-      } else {
-        setError(result.message);
+  const signInWithFacebook = useCallback(
+    async (redirectTo?: string): Promise<void> => {
+      setLoading(true);
+      try {
+        const result = await getFacebookOAuthUrlAction(redirectTo);
+        if (result.success && result.data?.url) {
+          window.location.href = result.data.url;
+        } else {
+          setError(result.message);
+        }
+      } catch {
+        setError("Erreur serveur");
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      setError("Erreur serveur");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
   return {
     loading,

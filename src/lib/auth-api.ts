@@ -73,21 +73,29 @@ export async function apiLogout(
 
 // ── OAuth endpoints ─────────────────────────
 
-export async function apiGetGoogleOAuthUrl(): Promise<{
+export async function apiGetGoogleOAuthUrl(
+  redirectTo?: string,
+): Promise<{
   ok: boolean;
   data: OAuthUrlResponse;
 }> {
   return safeRequest(() =>
-    apiClient.get<OAuthUrlResponse>("/api/auth/google"),
+    apiClient.get<OAuthUrlResponse>("/api/auth/google", {
+      params: redirectTo ? { redirect: redirectTo } : undefined,
+    }),
   );
 }
 
-export async function apiGetFacebookOAuthUrl(): Promise<{
+export async function apiGetFacebookOAuthUrl(
+  redirectTo?: string,
+): Promise<{
   ok: boolean;
   data: OAuthUrlResponse;
 }> {
   return safeRequest(() =>
-    apiClient.get<OAuthUrlResponse>("/api/auth/facebook"),
+    apiClient.get<OAuthUrlResponse>("/api/auth/facebook", {
+      params: redirectTo ? { redirect: redirectTo } : undefined,
+    }),
   );
 }
 
