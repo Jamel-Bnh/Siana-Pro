@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import ServicesPageClient from "./components/ServicesPageClient";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Nos Services | Siana Pro",
-  description: "Decouvrez les services professionnels disponibles sur Siana Pro.",
-};
+import ServicesPageClient from "./components/ServicesPageClient";
 
 export default function ServicesPage() {
   return <ServicesPageClient />;
