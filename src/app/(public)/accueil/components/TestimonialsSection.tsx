@@ -1,17 +1,21 @@
-const testimonials = [
-  {
-    stars: 5,
-    text: "Service impeccable pour une fuite d'eau un dimanche. L'artisan est arrivé en 30 minutes. Je recommande vivement Siana Pro !",
-    name: "Mohamed K.",
-    city: "Tunis",
-  },
-  {
-    stars: 5,
-    text: "J'ai trouvé un peintre très professionnel pour refaire mon salon. Prix clair et travail propre.",
-    name: "Sara B.",
-    city: "Sousse",
-  },
-];
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { apiClient } from "@/lib/api-client";
+
+type PublicTestimonial = {
+  id: string;
+  rating: number;
+  comment: string;
+  client_name: string;
+  city?: string;
+  service_name?: string;
+};
+
+type ApiListResponse<T> = {
+  status: string;
+  data: T[];
+};
 
 const cities = [
   { name: "Tunis", color: "bg-blue-700 hover:bg-blue-800" },
@@ -28,7 +32,30 @@ function StarIcon() {
   );
 }
 
+function getInitials(name: string) {
+  const trimmed = name.trim();
+  if (!trimmed) return "";
+  const parts = trimmed.split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
+
+async function fetchTestimonials(): Promise<PublicTestimonial[]> {
+  const res = await apiClient.get<ApiListResponse<PublicTestimonial>>(
+    "/api/public/testimonials",
+    { params: { limit: 2 } },
+  );
+  const { data, status } = res.data;
+  return status === "success" && Array.isArray(data) ? data : [];
+}
+
 export default function TestimonialsSection() {
+  const { data: testimonials = [], isLoading } = useQuery({
+    queryKey: ["public", "testimonials"],
+    queryFn: fetchTestimonials,
+    staleTime: 5 * 60 * 1000,
+  });
+
   return (
     <section className="py-16 lg:py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -39,29 +66,61 @@ export default function TestimonialsSection() {
               Ce que disent nos clients
             </h2>
             <div className="space-y-6">
-              {testimonials.map((t) => (
-                <div key={t.name} className="bg-white rounded-2xl border border-gray-100 p-6">
-                  {/* Stars */}
-                  <div className="flex gap-0.5 mb-3">
-                    {Array.from({ length: t.stars }).map((_, i) => (
-                      <StarIcon key={i} />
-                    ))}
-                  </div>
-                  {/* Quote */}
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  {/* Author */}
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">
-                      {t.name.charAt(0)}
+              {isLoading && testimonials.length === 0 ? (
+                Array.from({ length: 2 }).map((_, index) => (
+                  <div
+                    key={`testimonial-skeleton-${index}`}
+                    className="bg-white rounded-2xl border border-gray-100 p-6 animate-pulse"
+                  >
+                    <div className="flex gap-1 mb-3">
+                      {Array.from({ length: 5 }).map((__, starIndex) => (
+                        <div
+                          key={`star-${index}-${starIndex}`}
+                          className="w-4 h-4 bg-gray-200 rounded"
+                        />
+                      ))}
                     </div>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {t.name} - {t.city}
-                    </span>
+                    <div className="h-4 w-full bg-gray-100 rounded mb-3" />
+                    <div className="h-4 w-5/6 bg-gray-100 rounded mb-4" />
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-gray-200" />
+                      <div className="h-4 w-32 bg-gray-100 rounded" />
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              ) : testimonials.length === 0 ? (
+                <p className="text-sm text-gray-500">Aucun avis pour le moment.</p>
+              ) : (
+                testimonials.map((t) => {
+                  const stars = Math.max(0, Math.min(5, Math.round(t.rating)));
+                  const subtitle = t.city?.trim() || t.service_name?.trim();
+                  const initials = getInitials(t.client_name || "Client");
+                  return (
+                    <div key={t.id} className="bg-white rounded-2xl border border-gray-100 p-6">
+                      {/* Stars */}
+                      <div className="flex gap-0.5 mb-3">
+                        {Array.from({ length: stars }).map((_, i) => (
+                          <StarIcon key={i} />
+                        ))}
+                      </div>
+                      {/* Quote */}
+                      <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                        &ldquo;{t.comment}&rdquo;
+                      </p>
+                      {/* Author */}
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">
+                          {initials}
+                        </div>
+                        <span className="text-sm font-semibold text-gray-900">
+                          {t.client_name}
+                          {subtitle ? ` - ${subtitle}` : ""}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
             </div>
           </div>
 

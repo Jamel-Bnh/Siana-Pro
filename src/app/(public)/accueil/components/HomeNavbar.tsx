@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function HomeNavbar() {
@@ -5,24 +6,15 @@ export default function HomeNavbar() {
     <header className="w-full bg-white shadow-sm sticky top-0 z-50">
       <div className="nav-layout">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <svg className="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Handle */}
-            <path d="M22 18V12C22 9.79 23.79 8 26 8H38C40.21 8 42 9.79 42 12V18" stroke="#2563EB" strokeWidth="5" strokeLinecap="round" fill="none" />
-            {/* Upper body */}
-            <rect x="6" y="18" width="52" height="20" rx="4" fill="#2563EB" />
-            {/* White band */}
-            <rect x="6" y="34" width="52" height="4" fill="white" />
-            {/* Left buckle notch */}
-            <rect x="18" y="30" width="8" height="8" rx="1" fill="white" />
-            {/* Right buckle notch */}
-            <rect x="38" y="30" width="8" height="8" rx="1" fill="white" />
-            {/* Lower body */}
-            <rect x="6" y="38" width="52" height="12" rx="4" fill="#2563EB" />
-            {/* Thin line separating lower body top */}
-            <rect x="6" y="38" width="52" height="1.5" fill="#1D4ED8" />
-          </svg>
-          <span className="text-lg font-bold text-gray-900 tracking-tight">Siana Pro</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/Container%20(1).png"
+            alt="Siana Pro"
+            width={120}
+            height={25}
+            className="h-6 w-auto"
+            priority
+          />
         </Link>
 
         {/* Navigation */}
@@ -31,8 +23,8 @@ export default function HomeNavbar() {
             <Link href="/" className="text-sm font-medium text-gray-900 hover:text-blue-600 transition-colors">
               Accueil
             </Link>
-            <Link href="/services" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Services
+            <Link href="/service-page" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              Nos Services
             </Link>
             <Link href="/artisans" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Artisans

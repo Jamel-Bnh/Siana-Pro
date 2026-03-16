@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const serviceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
@@ -15,20 +16,6 @@ const supportLinks = [
   { label: "Sécurité", href: "/securite" },
 ];
 
-function SianaLogo({ className }: { className?: string }) {
-  return (
-    <svg className={className || "w-8 h-8"} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M22 18V12C22 9.79 23.79 8 26 8H38C40.21 8 42 9.79 42 12V18" stroke="#2563EB" strokeWidth="5" strokeLinecap="round" fill="none" />
-      <rect x="6" y="18" width="52" height="20" rx="4" fill="#2563EB" />
-      <rect x="6" y="34" width="52" height="4" fill="white" />
-      <rect x="18" y="30" width="8" height="8" rx="1" fill="white" />
-      <rect x="38" y="30" width="8" height="8" rx="1" fill="white" />
-      <rect x="6" y="38" width="52" height="12" rx="4" fill="#2563EB" />
-      <rect x="6" y="38" width="52" height="1.5" fill="#1D4ED8" />
-    </svg>
-  );
-}
-
 export default function Footer() {
   return (
     <footer className="bg-white text-gray-600">
@@ -36,9 +23,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-3">
-              <SianaLogo className="w-7 h-7" />
-              <h3 className="text-gray-900 font-bold text-lg">Siana Pro</h3>
+            <Link href="/" className="flex items-center mb-3">
+              <Image
+                src="/Container%20(1).png"
+                alt="Siana Pro"
+                width={120}
+                height={25}
+                className="h-6 w-auto"
+              />
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed mb-5">
               La première plateforme de confiance pour les services à domicile en Tunisie.
@@ -65,7 +57,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {serviceLinks.map((s) => (
                 <li key={s}>
-                  <Link href={`/services/${s.toLowerCase()}`} className="text-gray-500 text-sm hover:text-blue-600 transition-colors">
+                  <Link href="/service-page" className="text-gray-500 text-sm hover:text-blue-600 transition-colors">
                     {s}
                   </Link>
                 </li>

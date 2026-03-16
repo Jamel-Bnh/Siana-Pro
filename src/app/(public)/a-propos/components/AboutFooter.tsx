@@ -1,17 +1,14 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { useFetchCategories } from "../hooks/fetchCategories";
 
 const entrepriseLinks = [
   { label: "À propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
   { label: "Presse", href: "/presse" },
   { label: "Blog", href: "/blog" },
-];
-
-const serviceLinks = [
-  { label: "Plomberie", href: "/services/plomberie" },
-  { label: "Électricité", href: "/services/electricite" },
-  { label: "Peinture", href: "/services/peinture" },
-  { label: "Climatisation", href: "/services/climatisation" },
 ];
 
 const legalLinks = [
@@ -22,6 +19,8 @@ const legalLinks = [
 ];
 
 export default function AboutFooter() {
+  const { categories, loading } = useFetchCategories();
+
   return (
     <footer className="bg-white text-gray-700">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
@@ -30,25 +29,13 @@ export default function AboutFooter() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <svg className="w-7 h-7" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#4F8EF7" />
-                    <stop offset="100%" stopColor="#1229CC" />
-                  </linearGradient>
-                  <clipPath id="footerLogoDiamond">
-                    <rect x="14" y="14" width="72" height="72" rx="18" ry="18" transform="rotate(45 50 50)" />
-                  </clipPath>
-                </defs>
-                <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-                  fill="url(#footerLogoGrad)" transform="rotate(45 50 50)" />
-                <rect x="14" y="14" width="72" height="72" rx="18" ry="18"
-                  fill="#1229CC" opacity="0.35" transform="rotate(45 50 50)"
-                  clipPath="url(#footerLogoDiamond)" />
-                <ellipse cx="36" cy="32" rx="18" ry="11"
-                  fill="white" opacity="0.55" transform="rotate(-38 36 32)"
-                  clipPath="url(#footerLogoDiamond)" />
-              </svg>
+              <Image
+                src="/Container.png"
+                alt="Siana Pro"
+                width={32}
+                height={32}
+                className="h-8 w-8"
+              />
               <span className="text-gray-900 font-bold text-lg tracking-tight">Siana Pro</span>
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed">
@@ -70,17 +57,27 @@ export default function AboutFooter() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services — dynamic from API */}
           <div>
             <h4 className="text-gray-900 font-semibold text-sm mb-4">Services</h4>
             <ul className="space-y-3">
-              {serviceLinks.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-gray-700 text-sm hover:text-blue-600 transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+              {loading ? (
+                // Skeleton while loading
+                Array.from({ length: 4 }).map((_, i) => (
+                  <li key={i} className="h-4 w-24 bg-gray-100 rounded animate-pulse" />
+                ))
+              ) : (
+                categories.slice(0, 6).map((cat) => (
+                  <li key={cat.id}>
+                    <Link
+                      href={`/service-page?category_id=${cat.id}`}
+                      className="text-gray-700 text-sm hover:text-blue-600 transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  </li>
+                ))
+              )}
             </ul>
           </div>
 

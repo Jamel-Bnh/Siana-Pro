@@ -24,7 +24,7 @@ export default function Navbar() {
               Accueil
             </Link>
             <Link
-              href="/services"
+              href="/service-page"
               className="text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors"
             >
               Services
