@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import ServicesNavbar from "./ServicesNavbar";
 import ServicesHero from "./ServicesHero";
 import ServicesCategoryFilters from "./ServicesCategoryFilters";
@@ -9,7 +10,7 @@ import ServicesFaq from "./ServicesFaq";
 import ServicesFooter from "./ServicesFooter";
 import { useServicesCatalog } from "../hooks/useServicesCatalog";
 
-export default function ServicesPageClient() {
+function ServicesContent() {
   const {
     loading,
     searchValue,
@@ -21,25 +22,44 @@ export default function ServicesPageClient() {
   } = useServicesCatalog();
 
   return (
+    <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
+      <ServicesHero searchValue={searchValue} onSearchChange={setSearchValue} />
+
+      <section className="pt-8">
+        <ServicesCategoryFilters
+          categories={categoriesToShow}
+          selectedCategory={selectedCategory}
+          onSelect={selectCategory}
+        />
+        <ServicesCardsGrid loading={loading} cards={filteredCards} />
+      </section>
+
+      <ServicesCta />
+      <ServicesFaq />
+    </main>
+  );
+}
+
+export default function ServicesPageClient() {
+  return (
     <div className="min-h-screen bg-[#F5F7FB] text-[#111827]">
       <ServicesNavbar />
-
-      <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
-        <ServicesHero searchValue={searchValue} onSearchChange={setSearchValue} />
-
-        <section className="pt-8">
-          <ServicesCategoryFilters
-            categories={categoriesToShow}
-            selectedCategory={selectedCategory}
-            onSelect={selectCategory}
-          />
-          <ServicesCardsGrid loading={loading} cards={filteredCards} />
-        </section>
-
-        <ServicesCta />
-        <ServicesFaq />
-      </main>
-
+      <Suspense
+        fallback={
+          <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 mt-8">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-72 animate-pulse rounded-2xl border border-[#DCE3EE] bg-white"
+                />
+              ))}
+            </div>
+          </main>
+        }
+      >
+        <ServicesContent />
+      </Suspense>
       <ServicesFooter />
     </div>
   );
