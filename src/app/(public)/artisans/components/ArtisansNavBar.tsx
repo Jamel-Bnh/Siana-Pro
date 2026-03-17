@@ -6,20 +6,16 @@ export default function ArtisansNavBar() {
     <header className="w-full bg-white border-b border-gray-100">
       <div className="w-full px-6 lg:px-10 py-3 flex items-center gap-6">
 
-        {/* Logo icon + "Siana Pro" — icon and text inside one Link, tight gap */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+        {/* Logo — same as HomeNavbar */}
+        <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/artisan_logo.png"
+            src="/Container%20(1).png"
             alt="Siana Pro"
-            width={44}
-            height={44}
-            className="w-11 h-11 rounded-2xl"
+            width={120}
+            height={25}
+            className="h-6 w-auto"
             priority
           />
-          <div className="flex flex-col leading-none gap-0.5">
-            <span className="text-base font-extrabold text-[#111827] leading-none">Siana</span>
-            <span className="text-base font-extrabold text-[#111827] leading-none">Pro</span>
-          </div>
         </Link>
 
         {/* Search bar */}

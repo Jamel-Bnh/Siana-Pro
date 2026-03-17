@@ -101,7 +101,7 @@ export default function AboutFooter() {
       <div className="border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 text-center">
           <p className="text-gray-400 text-xs">
-            © 2023 Siana Pro Tunisie. Tous droits réservés.
+            © 2026 Siana Pro Tunisie. Tous droits réservés.
           </p>
         </div>
       </div>
