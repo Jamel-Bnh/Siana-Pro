@@ -1,37 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import type { PublicCategory } from "@/types/public-services";
 
 interface FiltersSidebarProps {
   categories: PublicCategory[];
   loading: boolean;
+  // Filter state — owned by parent page.tsx
+  selectedCategories: number[];
+  onToggleCategory: (id: number) => void;
+  minNote: string;
+  onMinNoteChange: (val: string) => void;
+  min: string;
+  onMinChange: (val: string) => void;
+  max: string;
+  onMaxChange: (val: string) => void;
+  ville: string;
+  onVilleChange: (val: string) => void;
+  onClearAll: () => void;
 }
 
-export default function FiltersSidebar({ categories, loading }: FiltersSidebarProps) {
-  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
-  const [note, setNote] = useState<string>("4");
-  const [min, setMin] = useState("");
-  const [max, setMax] = useState("");
-  const [ville, setVille] = useState("Tunis");
+const cities = ["Tunis", "Ariana", "La Marsa", "Sousse", "Sfax", "Carthage", "Ben Arous"];
 
-  // Cities have no backend equivalent — kept static
-  const cities = ["Tunis", "Ariana", "La Marsa", "Sousse", "Sfax", "Carthage", "Ben Arous"];
-
-  const toggleCategory = (id: number) => {
-    setSelectedCategories((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  };
-
-  const clearAll = () => {
-    setSelectedCategories([]);
-    setNote("4");
-    setMin("");
-    setMax("");
-    setVille("Tunis");
-  };
-
+export default function FiltersSidebar({
+  categories,
+  loading,
+  selectedCategories,
+  onToggleCategory,
+  minNote,
+  onMinNoteChange,
+  min,
+  onMinChange,
+  max,
+  onMaxChange,
+  ville,
+  onVilleChange,
+  onClearAll,
+}: FiltersSidebarProps) {
   return (
     <aside className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 w-full">
       {/* Header */}
@@ -42,10 +47,7 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
           </svg>
           <span className="font-bold text-gray-900 text-base">Filtres</span>
         </div>
-        <button
-          onClick={clearAll}
-          className="text-blue-600 text-sm font-medium hover:underline"
-        >
+        <button onClick={onClearAll} className="text-blue-600 text-sm font-medium hover:underline">
           Tout effacer
         </button>
       </div>
@@ -64,7 +66,7 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
                 <input
                   type="checkbox"
                   checked={selectedCategories.includes(cat.id)}
-                  onChange={() => toggleCategory(cat.id)}
+                  onChange={() => onToggleCategory(cat.id)}
                   className="w-4 h-4 accent-blue-600 rounded"
                 />
                 <span className="text-sm text-gray-700">{cat.name}</span>
@@ -86,8 +88,8 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
                 type="radio"
                 name="note"
                 value={value}
-                checked={note === value}
-                onChange={() => setNote(value)}
+                checked={minNote === value}
+                onChange={() => onMinNoteChange(value)}
                 className="w-4 h-4 accent-blue-600"
               />
               <span className="flex items-center gap-0.5">
@@ -113,7 +115,7 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
             type="number"
             placeholder="Min"
             value={min}
-            onChange={(e) => setMin(e.target.value)}
+            onChange={(e) => onMinChange(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
           <span className="text-gray-400 text-sm">-</span>
@@ -121,7 +123,7 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
             type="number"
             placeholder="Max"
             value={max}
-            onChange={(e) => setMax(e.target.value)}
+            onChange={(e) => onMaxChange(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
         </div>
@@ -135,7 +137,7 @@ export default function FiltersSidebar({ categories, loading }: FiltersSidebarPr
         <div className="relative">
           <select
             value={ville}
-            onChange={(e) => setVille(e.target.value)}
+            onChange={(e) => onVilleChange(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 appearance-none outline-none focus:border-blue-400 bg-white pr-8"
           >
             {cities.map((city) => (
