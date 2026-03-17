@@ -28,6 +28,17 @@ export interface PublicService {
   updated_at?: number;
 }
 
+// Matches dto.PublicArtisanResponse from handler/public/artisan.go
+export interface PublicArtisan {
+  id: number;
+  name: string;
+  slug: string;
+  avatar: string;
+  specialty: string;
+  rating: number;
+  reviews: number;
+}
+
 export interface ApiListResponse<T> {
   status: string;
   data: T[];

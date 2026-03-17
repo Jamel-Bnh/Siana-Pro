@@ -1,18 +1,35 @@
 "use client";
 
 import React, { useState } from "react";
+import type { PublicCategory } from "@/types/public-services";
 
-export default function FiltersSidebar() {
-  const [specialites, setSpecialites] = useState<string[]>(["Électricité"]);
+interface FiltersSidebarProps {
+  categories: PublicCategory[];
+  loading: boolean;
+}
+
+export default function FiltersSidebar({ categories, loading }: FiltersSidebarProps) {
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const [note, setNote] = useState<string>("4");
   const [min, setMin] = useState("");
   const [max, setMax] = useState("");
   const [ville, setVille] = useState("Tunis");
 
-  const toggleSpecialite = (s: string) => {
-    setSpecialites((prev) =>
-      prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]
+  // Cities have no backend equivalent — kept static
+  const cities = ["Tunis", "Ariana", "La Marsa", "Sousse", "Sfax", "Carthage", "Ben Arous"];
+
+  const toggleCategory = (id: number) => {
+    setSelectedCategories((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
+  };
+
+  const clearAll = () => {
+    setSelectedCategories([]);
+    setNote("4");
+    setMin("");
+    setMax("");
+    setVille("Tunis");
   };
 
   return (
@@ -20,32 +37,40 @@ export default function FiltersSidebar() {
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          {/* Filter icon */}
           <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M7 12h10M11 20h2" />
           </svg>
           <span className="font-bold text-gray-900 text-base">Filtres</span>
         </div>
-        <button className="text-blue-600 text-sm font-medium hover:underline">
+        <button
+          onClick={clearAll}
+          className="text-blue-600 text-sm font-medium hover:underline"
+        >
           Tout effacer
         </button>
       </div>
 
-      {/* Spécialité */}
+      {/* Spécialité — dynamic from API */}
       <div className="mb-5">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Spécialité</h3>
         <div className="flex flex-col gap-2.5">
-          {["Plomberie", "Électricité", "Peinture", "Menuiserie"].map((s) => (
-            <label key={s} className="flex items-center gap-2.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={specialites.includes(s)}
-                onChange={() => toggleSpecialite(s)}
-                className="w-4 h-4 accent-blue-600 rounded"
-              />
-              <span className="text-sm text-gray-700">{s}</span>
-            </label>
-          ))}
+          {loading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-5 w-32 bg-gray-100 rounded animate-pulse" />
+            ))
+          ) : (
+            categories.map((cat) => (
+              <label key={cat.id} className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={selectedCategories.includes(cat.id)}
+                  onChange={() => toggleCategory(cat.id)}
+                  className="w-4 h-4 accent-blue-600 rounded"
+                />
+                <span className="text-sm text-gray-700">{cat.name}</span>
+              </label>
+            ))
+          )}
         </div>
       </div>
 
@@ -55,10 +80,7 @@ export default function FiltersSidebar() {
       <div className="mb-5">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Note minimale</h3>
         <div className="flex flex-col gap-2.5">
-          {[
-            { value: "4", stars: 4 },
-            { value: "3", stars: 3 },
-          ].map(({ value, stars }) => (
+          {[{ value: "4", stars: 4 }, { value: "3", stars: 3 }].map(({ value, stars }) => (
             <label key={value} className="flex items-center gap-2.5 cursor-pointer">
               <input
                 type="radio"
@@ -107,7 +129,7 @@ export default function FiltersSidebar() {
 
       <div className="border-t border-gray-100 mb-5" />
 
-      {/* Localisation */}
+      {/* Localisation — static, no backend equivalent */}
       <div className="mb-6">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Localisation</h3>
         <div className="relative">
@@ -116,13 +138,9 @@ export default function FiltersSidebar() {
             onChange={(e) => setVille(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 appearance-none outline-none focus:border-blue-400 bg-white pr-8"
           >
-            <option>Tunis</option>
-            <option>Ariana</option>
-            <option>La Marsa</option>
-            <option>Sousse</option>
-            <option>Sfax</option>
-            <option>Carthage</option>
-            <option>Ben Arous</option>
+            {cities.map((city) => (
+              <option key={city}>{city}</option>
+            ))}
           </select>
           <svg className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
