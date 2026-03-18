@@ -23,6 +23,7 @@ export interface PublicService {
   base_price: number;
   description: string;
   estimated_duration: string;
+  cover_image: string;
   status: string;
   created_at?: number;
   updated_at?: number;
