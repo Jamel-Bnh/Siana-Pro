@@ -19,7 +19,8 @@ const supportLinks = [
 export default function ArtisansFooter() {
   return (
     <footer className="bg-white text-gray-600">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+      {/* Use same padding as navbar: w-full px-6 lg:px-10 — no max-w container */}
+      <div className="w-full px-6 lg:px-10 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
@@ -36,7 +37,6 @@ export default function ArtisansFooter() {
               La première plateforme de confiance pour les services à domicile en Tunisie.
               Qualité, sécurité et rapidité.
             </p>
-            {/* Social icons */}
             <div className="flex items-center gap-3">
               <a href="#" className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors" aria-label="Phone">
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,7 +97,7 @@ export default function ArtisansFooter() {
 
       {/* Bottom bar */}
       <div className="border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="w-full px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-gray-400 text-xs">
             © 2026 Siana Pro. Tous droits réservés.
           </p>
