@@ -37,10 +37,10 @@ export default function ArtisanCard({
     .join(" \u00B7 ");
 
   return (
-    <article className="w-full max-w-[283px] min-h-[403px] mx-auto overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)]">
+    <article className="w-full max-w-70.75 min-h-100.75 mx-auto overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)]">
 
       {/* Cover image — from backend service cover_image */}
-      <div className="relative h-[161px] overflow-hidden rounded-t-[18px] bg-[#DCE4EE]">
+      <div className="relative h-40.25 overflow-hidden rounded-t-[18px] bg-[#DCE4EE]">
         {coverImage?.trim() ? (
           <img src={coverImage} alt={artisanName} className="h-full w-full object-cover" />
         ) : (
@@ -60,11 +60,11 @@ export default function ArtisanCard({
       </div>
 
       {/* Card body */}
-      <div className="flex min-h-[242px] flex-col px-5 pb-5 pt-0">
+      <div className="flex min-h-60.5 flex-col px-5 pb-5 pt-0">
 
         {/* Avatar overlapping cover */}
         <div className="relative h-9 overflow-visible">
-          <div className="absolute -top-[29px] left-0 h-[58px] w-[58px]">
+          <div className="absolute -top-7.25 left-0 h-14.5 w-14.5">
             <div
               className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-white"
               style={{ boxShadow: "0 4px 10px rgba(15,23,42,0.18)" }}
@@ -83,7 +83,7 @@ export default function ArtisanCard({
             <img
               src="/verifier.png"
               alt="Vérifié"
-              className="absolute -bottom-[2px] -right-[2px] h-5 w-5 object-contain"
+              className="absolute -bottom-0.5 -right-0.5 h-5 w-5 object-contain"
             />
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function ArtisanCard({
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <h3 className="truncate text-[18px] font-bold leading-tight text-[#101827]">{artisanName}</h3>
           {displayRating && (
-            <span className="inline-flex h-[34px] shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
+            <span className="inline-flex h-8.5 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5B70A" aria-hidden="true">
                 <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
               </svg>
@@ -111,7 +111,7 @@ export default function ArtisanCard({
 
         {/* Description */}
         <p
-          className="mb-4 min-h-[40px] text-[14px] leading-[1.45] text-[#4B5563]"
+          className="mb-4 min-h-10 text-[14px] leading-[1.45] text-[#4B5563]"
           style={{
             display: "-webkit-box",
             WebkitLineClamp: 2,
