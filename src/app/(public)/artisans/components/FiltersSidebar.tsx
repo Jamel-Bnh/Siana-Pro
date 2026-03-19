@@ -37,6 +37,9 @@ export default function FiltersSidebar({
   onVilleChange,
   onClearAll,
 }: FiltersSidebarProps) {
+  const [showAllCategories, setShowAllCategories] = React.useState(false);
+  const visibleCategories = showAllCategories ? categories : categories.slice(0, 3);
+
   return (
     <aside className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 w-full">
       {/* Header */}
@@ -61,7 +64,7 @@ export default function FiltersSidebar({
               <div key={i} className="h-5 w-32 bg-gray-100 rounded animate-pulse" />
             ))
           ) : (
-            categories.map((cat) => (
+            visibleCategories.map((cat) => (
               <label key={cat.id} className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
@@ -74,6 +77,15 @@ export default function FiltersSidebar({
             ))
           )}
         </div>
+        {!loading && categories.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setShowAllCategories((prev) => !prev)}
+            className="mt-3 text-sm font-medium text-blue-600 hover:underline"
+          >
+            {showAllCategories ? "Voir moins" : "Voir tout"}
+          </button>
+        )}
       </div>
 
       <div className="border-t border-gray-100 mb-5" />
@@ -116,7 +128,7 @@ export default function FiltersSidebar({
             placeholder="Min"
             value={min}
             onChange={(e) => onMinChange(e.target.value)}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 bg-[#F3F4F6] placeholder:text-gray-400 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
           <span className="text-gray-400 text-sm">-</span>
           <input
@@ -124,7 +136,7 @@ export default function FiltersSidebar({
             placeholder="Max"
             value={max}
             onChange={(e) => onMaxChange(e.target.value)}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 bg-[#F3F4F6] placeholder:text-gray-400 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
         </div>
       </div>
@@ -138,7 +150,7 @@ export default function FiltersSidebar({
           <select
             value={ville}
             onChange={(e) => onVilleChange(e.target.value)}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 appearance-none outline-none focus:border-blue-400 bg-white pr-8"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 appearance-none outline-none focus:border-blue-400 bg-[#F3F4F6] pr-8"
           >
             {cities.map((city) => (
               <option key={city}>{city}</option>

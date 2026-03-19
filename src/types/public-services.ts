@@ -33,10 +33,27 @@ export interface PublicArtisan {
   id: number;
   name: string;
   slug: string;
-  avatar: string;
-  specialty: string;
-  rating: number;
-  reviews: number;
+  avatar?: string;
+  specialty?: string;
+  rating?: number;
+  reviews?: number;
+  location?: string;
+  description?: string;
+  cover_image?: string;
+  service_id?: number;
+  base_price?: number;
+  created_at?: number;
+  updated_at?: number;
+}
+
+export type PublicPricingType = "par_heure" | "forfait" | "sur_devis" | "par_unite";
+
+export interface PublicPricing {
+  id: number;
+  service_id: number;
+  type: PublicPricingType;
+  amount: number;
+  description: string;
 }
 
 export interface ApiListResponse<T> {
