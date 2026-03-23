@@ -275,7 +275,7 @@ export default function ArtisansPage() {
                       setSort(e.target.value as SortMode);
                       setPage(1);
                     }}
-                    className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 appearance-none pr-7 bg-white outline-none focus:border-blue-400"
+                    className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 appearance-none pr-7 bg-white outline-none focus:border-blue-400 cursor-pointer"
                   >
                     <option value="recent">Récemment ajoutés</option>
                     <option value="note">Meilleure note</option>
@@ -294,10 +294,15 @@ export default function ArtisansPage() {
                     />
                   </svg>
                 </div>
-                <div className="flex items-center gap-1 border border-gray-200 rounded-lg p-1 bg-gray-50">
+                <div className="relative flex items-center gap-1 border border-gray-200 rounded-lg p-1 bg-gray-50 overflow-hidden">
+                  {/* Animated sliding pill */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-1 left-1 h-[calc(100%-8px)] w-[calc(50%-2px)] rounded-md bg-blue-600 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${view === "list" ? "translate-x-[calc(100%+4px)]" : "translate-x-0"}`}
+                  />
                   <button
                     onClick={() => setView("grid")}
-                    className={`p-1.5 rounded-md transition-colors ${view === "grid" ? "bg-blue-600 text-white" : "text-gray-400 hover:text-gray-600"}`}
+                    className={`relative z-10 p-1.5 rounded-md cursor-pointer transition-all duration-200 ${view === "grid" ? "text-white scale-110" : "text-gray-400 hover:text-gray-600 hover:scale-105"}`}
                     aria-label="Vue grille"
                   >
                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -309,7 +314,7 @@ export default function ArtisansPage() {
                   </button>
                   <button
                     onClick={() => setView("list")}
-                    className={`p-1.5 rounded-md transition-colors ${view === "list" ? "bg-blue-600 text-white" : "text-gray-400 hover:text-gray-600"}`}
+                    className={`relative z-10 p-1.5 rounded-md cursor-pointer transition-all duration-200 ${view === "list" ? "text-white scale-110" : "text-gray-400 hover:text-gray-600 hover:scale-105"}`}
                     aria-label="Vue liste"
                   >
                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
