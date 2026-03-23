@@ -33,7 +33,14 @@ class APIClient {
    ): Promise<ReturnData<T>> {
       let response: Response
       try {
-         response = await fetch(api + url, options)
+         response = await fetch(api + url, {
+            ...options,
+            // credentials: "include" tells the browser to attach cookies
+            // (access_token, refresh_token) to every request automatically.
+            // Logged-in users get their session recognized by the backend.
+            // Non-logged-in users have no cookies so the backend treats them as anonymous.
+            credentials: "include",
+         })
       } catch (error) {
          throw {
             apiClientError: true,
