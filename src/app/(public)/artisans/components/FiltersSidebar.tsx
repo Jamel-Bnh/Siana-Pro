@@ -2,39 +2,26 @@
 
 import React from "react";
 import type { PublicCategory } from "@/types/public-services";
+import type { ArtisanFilters } from "../hooks/useArtisans";
 
 interface FiltersSidebarProps {
   categories: PublicCategory[];
   loading: boolean;
-  // Filter state — owned by parent page.tsx
-  selectedCategories: number[];
-  onToggleCategory: (id: number) => void;
-  minNote: string;
-  onMinNoteChange: (val: string) => void;
-  min: string;
-  onMinChange: (val: string) => void;
-  max: string;
-  onMaxChange: (val: string) => void;
-  ville: string;
-  onVilleChange: (val: string) => void;
+  filters: ArtisanFilters;
+  onFiltersChange: (patch: Partial<ArtisanFilters>) => void;
   onClearAll: () => void;
 }
 
-const cities = ["Tunis", "Ariana", "La Marsa", "Sousse", "Sfax", "Carthage", "Ben Arous"];
+const RATING_OPTIONS = [
+  { value: "4", stars: 4 },
+  { value: "3", stars: 3 },
+];
 
 export default function FiltersSidebar({
   categories,
   loading,
-  selectedCategories,
-  onToggleCategory,
-  minNote,
-  onMinNoteChange,
-  min,
-  onMinChange,
-  max,
-  onMaxChange,
-  ville,
-  onVilleChange,
+  filters,
+  onFiltersChange,
   onClearAll,
 }: FiltersSidebarProps) {
   const [showAllCategories, setShowAllCategories] = React.useState(false);
@@ -55,7 +42,7 @@ export default function FiltersSidebar({
         </button>
       </div>
 
-      {/* Spécialité — dynamic from API */}
+      {/* Spécialité */}
       <div className="mb-5">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Spécialité</h3>
         <div className="flex flex-col gap-2.5">
@@ -68,8 +55,13 @@ export default function FiltersSidebar({
               <label key={cat.id} className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={selectedCategories.includes(cat.id)}
-                  onChange={() => onToggleCategory(cat.id)}
+                  checked={filters.categoryId === cat.id}
+                  onChange={() =>
+                    onFiltersChange({
+                      categoryId: filters.categoryId === cat.id ? undefined : cat.id,
+                      page: 1,
+                    })
+                  }
                   className="w-4 h-4 accent-blue-600 rounded"
                 />
                 <span className="text-sm text-gray-700">{cat.name}</span>
@@ -94,14 +86,19 @@ export default function FiltersSidebar({
       <div className="mb-5">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Note minimale</h3>
         <div className="flex flex-col gap-2.5">
-          {[{ value: "4", stars: 4 }, { value: "3", stars: 3 }].map(({ value, stars }) => (
+          {RATING_OPTIONS.map(({ value, stars }) => (
             <label key={value} className="flex items-center gap-2.5 cursor-pointer">
               <input
                 type="radio"
                 name="note"
                 value={value}
-                checked={minNote === value}
-                onChange={() => onMinNoteChange(value)}
+                checked={filters.minRating === value}
+                onChange={() =>
+                  onFiltersChange({
+                    minRating: filters.minRating === value ? undefined : value,
+                    page: 1,
+                  })
+                }
                 className="w-4 h-4 accent-blue-600"
               />
               <span className="flex items-center gap-0.5">
@@ -126,16 +123,20 @@ export default function FiltersSidebar({
           <input
             type="number"
             placeholder="Min"
-            value={min}
-            onChange={(e) => onMinChange(e.target.value)}
+            value={filters.minPrice ?? ""}
+            onChange={(e) =>
+              onFiltersChange({ minPrice: e.target.value, page: 1 })
+            }
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 bg-[#F3F4F6] placeholder:text-gray-400 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
           <span className="text-gray-400 text-sm">-</span>
           <input
             type="number"
             placeholder="Max"
-            value={max}
-            onChange={(e) => onMaxChange(e.target.value)}
+            value={filters.maxPrice ?? ""}
+            onChange={(e) =>
+              onFiltersChange({ maxPrice: e.target.value, page: 1 })
+            }
             className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 bg-[#F3F4F6] placeholder:text-gray-400 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
           />
         </div>
@@ -143,27 +144,25 @@ export default function FiltersSidebar({
 
       <div className="border-t border-gray-100 mb-5" />
 
-      {/* Localisation — static, no backend equivalent */}
+      {/* Localisation */}
       <div className="mb-6">
         <h3 className="text-sm font-semibold text-gray-800 mb-3">Localisation</h3>
-        <div className="relative">
-          <select
-            value={ville}
-            onChange={(e) => onVilleChange(e.target.value)}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 appearance-none outline-none focus:border-blue-400 bg-[#F3F4F6] pr-8"
-          >
-            {cities.map((city) => (
-              <option key={city}>{city}</option>
-            ))}
-          </select>
-          <svg className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
+        <input
+          type="text"
+          placeholder="Ex: Tunis, Sousse..."
+          value={filters.location ?? ""}
+          onChange={(e) =>
+            onFiltersChange({ location: e.target.value, page: 1 })
+          }
+          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 bg-[#F3F4F6] placeholder:text-gray-400 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100"
+        />
       </div>
 
       {/* CTA */}
-      <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm">
+      <button
+        onClick={() => onFiltersChange({ page: 1 })}
+        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm"
+      >
         Appliquer les filtres
       </button>
     </aside>

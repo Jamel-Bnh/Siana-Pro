@@ -57,6 +57,7 @@ export interface PublicPricing {
 }
 
 export interface ApiListResponse<T> {
+  total: number;
   status: string;
   data: T[];
 }
