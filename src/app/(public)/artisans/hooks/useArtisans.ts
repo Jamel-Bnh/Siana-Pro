@@ -38,10 +38,10 @@ const DEFAULT_LIMIT = 6;
 // Read filter state from URL search params
 function filtersFromSearchParams(searchParams: URLSearchParams): ArtisanFilters {
   const categoryId = searchParams.get("category_id");
-  const minPrice   = searchParams.get("min_price")  ?? undefined;
-  const maxPrice   = searchParams.get("max_price")  ?? undefined;
-  const minRating  = searchParams.get("min_rating") ?? undefined;
-  const location   = searchParams.get("location")   ?? undefined;
+  const minPrice   = searchParams.get("min_price")  || undefined;
+  const maxPrice   = searchParams.get("max_price")  || undefined;
+  const minRating  = searchParams.get("min_rating") || undefined;
+  const location   = searchParams.get("location")   || undefined;
   const sort       = (searchParams.get("sort") as ArtisanSortMode) || "newest";
   const page       = Math.max(1, parseInt(searchParams.get("page")  ?? "1", 10) || 1);
   const limit      = Math.max(1, parseInt(searchParams.get("limit") ?? String(DEFAULT_LIMIT), 10) || DEFAULT_LIMIT);
