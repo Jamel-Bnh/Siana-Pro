@@ -117,6 +117,7 @@ export default function ProfileForm({
   useEffect(() => {
     if (!profile) return;
     const { firstName: f, lastName: l } = splitNames(profile.names ?? "");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFirstName(f);
     setLastName(l);
   }, [profile]);

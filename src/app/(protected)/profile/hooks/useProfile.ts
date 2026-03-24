@@ -17,9 +17,11 @@ interface MeResponse {
   user: UserProfile;
 }
 
+// Index signature added so TypeScript accepts this as Record<string, unknown>
 interface UpdatePayload {
   names?: string;
   avatar?: string;
+  [key: string]: unknown;
 }
 
 export type SaveStatus = "idle" | "saving" | "success" | "error";
@@ -30,7 +32,7 @@ export function useProfile() {
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveError, setSaveError]   = useState<string | null>(null);
 
-  // ── GET /api/user/me ────────────────────────────────────────────────────
+  // ── GET /api/user/me ──────────────────────────────────────────────────
   useEffect(() => {
     let mounted = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -43,7 +45,7 @@ export function useProfile() {
     return () => { mounted = false; };
   }, []);
 
-  // ── PATCH /api/user/me ──────────────────────────────────────────────────
+  // ── PATCH /api/user/me ────────────────────────────────────────────────
   const updateProfile = useCallback(async (payload: UpdatePayload) => {
     setSaveStatus("saving");
     setSaveError(null);
@@ -62,7 +64,7 @@ export function useProfile() {
     }
   }, []);
 
-  // ── POST /api/user/upload/images (multipart) ────────────────────────────
+  // ── POST /api/upload/images (multipart) ───────────────────────────────
   const uploadAvatar = useCallback(
     async (file: File): Promise<string | null> => {
       const form = new FormData();
