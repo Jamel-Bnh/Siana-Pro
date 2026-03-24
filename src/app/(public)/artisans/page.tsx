@@ -134,9 +134,7 @@ export default function ArtisansPage() {
               categories={categories}
               loading={loading}
               filters={filters}
-              onFiltersChange={(patch) =>
-                setFilters((prev) => ({ ...prev, ...patch }))
-              }
+              onFiltersChange={setFilters}
               onClearAll={clearFilters}
             />
           </aside>
@@ -153,11 +151,7 @@ export default function ArtisansPage() {
                   <select
                     value={filters.sort}
                     onChange={(e) =>
-                      setFilters((prev) => ({
-                        ...prev,
-                        sort: e.target.value as ArtisanSortMode,
-                        page: 1,
-                      }))
+                      setFilters({ sort: e.target.value as ArtisanSortMode, page: 1 })
                     }
                     className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 appearance-none pr-7 bg-white outline-none focus:border-blue-400 cursor-pointer"
                   >
@@ -266,7 +260,7 @@ export default function ArtisansPage() {
               <div className="flex justify-center mt-8">
                 <Pagination
                   page={filters.page}
-                  setPage={(p) => setFilters((prev) => ({ ...prev, page: p }))}
+                  setPage={(p) => setFilters({ page: p })}
                   total={totalPages}
                 />
               </div>
