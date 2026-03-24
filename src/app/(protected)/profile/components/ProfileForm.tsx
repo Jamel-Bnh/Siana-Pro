@@ -9,7 +9,14 @@ interface ProfileFormProps {
   loading: boolean;
   saveStatus: SaveStatus;
   saveError: string | null;
-  onSave: (payload: { names: string; avatar: string }) => void;
+  onSave: (payload: {
+    names: string;
+    avatar: string;
+    phone: string;
+    address: string;
+    city: string;
+    postal_code: string;
+  }) => void;
   onCancel: () => void;
 }
 
@@ -105,13 +112,10 @@ export default function ProfileForm({
 
   const [firstName, setFirstName] = useState(initFirst);
   const [lastName,  setLastName]  = useState(initLast);
-
-  // These fields are UI-only until you extend the backend User model
-  // TODO: add phone, address, city, postal_code to backend User model + UpdateInput
-  const [phone,      setPhone]      = useState("");
-  const [address,    setAddress]    = useState("");
-  const [city,       setCity]       = useState("Tunis");
-  const [postalCode, setPostalCode] = useState("");
+  const [phone,      setPhone]      = useState(profile?.phone ?? "");
+  const [address,    setAddress]    = useState(profile?.address ?? "");
+  const [city,       setCity]       = useState(profile?.city || "Tunis");
+  const [postalCode, setPostalCode] = useState(profile?.postal_code ?? "");
 
   // Sync when profile loads
   useEffect(() => {
@@ -120,11 +124,22 @@ export default function ProfileForm({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFirstName(f);
     setLastName(l);
+    setPhone(profile.phone ?? "");
+    setAddress(profile.address ?? "");
+    setCity(profile.city || "Tunis");
+    setPostalCode(profile.postal_code ?? "");
   }, [profile]);
 
   function handleSubmit() {
     const names = [firstName.trim(), lastName.trim()].filter(Boolean).join(" ");
-    onSave({ names, avatar: profile?.avatar ?? "" });
+    onSave({
+      names,
+      avatar: profile?.avatar ?? "",
+      phone: phone.trim(),
+      address: address.trim(),
+      city,
+      postal_code: postalCode.trim(),
+    });
   }
 
   if (loading) {
@@ -175,7 +190,7 @@ export default function ProfileForm({
           />
         </Field>
 
-        {/* Phone — UI only until backend supports it */}
+        {/* Phone — saved to backend */}
         <Field label="Numéro de téléphone" icon={PhoneIcon}>
           <input
             type="tel"
@@ -186,7 +201,7 @@ export default function ProfileForm({
           />
         </Field>
 
-        {/* Address — UI only until backend supports it */}
+        {/* Address — saved to backend */}
         <div className="md:col-span-2">
           <Field label="Adresse Complète" icon={HomeIcon}>
             <input
@@ -199,7 +214,7 @@ export default function ProfileForm({
           </Field>
         </div>
 
-        {/* City — UI only until backend supports it */}
+        {/* City — saved to backend */}
         <Field label="Ville" icon={CityIcon}>
           <select
             value={city}
@@ -215,7 +230,7 @@ export default function ProfileForm({
           </svg>
         </Field>
 
-        {/* Postal code — UI only until backend supports it */}
+        {/* Postal code — saved to backend */}
         <Field label="Code Postal" icon={PostalIcon}>
           <input
             type="text"

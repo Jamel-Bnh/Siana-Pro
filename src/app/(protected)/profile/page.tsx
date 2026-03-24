@@ -37,8 +37,21 @@ function ProfilePageInner() {
     updateProfile({ avatar: "" });
   }
 
-  function handleSave(payload: { names: string; avatar: string }) {
-    updateProfile({ names: payload.names });
+  function handleSave(payload: {
+    names: string;
+    avatar: string;
+    phone: string;
+    address: string;
+    city: string;
+    postal_code: string;
+  }) {
+    updateProfile({
+      names: payload.names,
+      phone: payload.phone,
+      address: payload.address,
+      city: payload.city,
+      postal_code: payload.postal_code,
+    });
   }
 
   function handleCancel() {

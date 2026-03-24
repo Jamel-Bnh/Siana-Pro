@@ -9,6 +9,10 @@ export interface UserProfile {
   email: string;
   names: string;
   avatar: string;
+  phone: string;
+  address: string;
+  city: string;
+  postal_code: string;
   role: { id: number; name: string };
 }
 
@@ -21,6 +25,10 @@ interface MeResponse {
 interface UpdatePayload {
   names?: string;
   avatar?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  postal_code?: string;
   [key: string]: unknown;
 }
 
