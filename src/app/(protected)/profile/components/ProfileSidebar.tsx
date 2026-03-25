@@ -20,22 +20,40 @@ interface Props {
 
 const NAV_ITEMS = [
   { label: "Profil", href: "/profile", icon: User, badge: null },
-  { label: "Messages", href: "/profile/messages", icon: MessageSquare, badge: 0 },
-  { label: "Réservations", href: "/profile/reservations", icon: Calendar, badge: null },
+  {
+    label: "Messages",
+    href: "/profile/messages",
+    icon: MessageSquare,
+    badge: 0,
+  },
+  {
+    label: "Réservations",
+    href: "/profile/reservations",
+    icon: Calendar,
+    badge: null,
+  },
   { label: "Favoris", href: "/profile/favoris", icon: Heart, badge: null },
-  { label: "Paiement", href: "/profile/paiement", icon: CreditCard, badge: null },
-  { label: "Paramètres", href: "/profile/parametres", icon: Settings, badge: null },
+  {
+    label: "Paiement",
+    href: "/profile/paiement",
+    icon: CreditCard,
+    badge: null,
+  },
+  {
+    label: "Paramètres",
+    href: "/profile/parametres",
+    icon: Settings,
+    badge: null,
+  },
 ];
 export default function ProfileSidebar({ profile }: Props) {
   const pathname = usePathname();
 
-  const firstName =
-    profile?.names?.split(" ")[0] || profile?.username || "...";
+  const firstName = profile?.names?.split(" ")[0] || profile?.username || "...";
 
   return (
     /* ✅ ONE MAIN CONTAINER */
     <aside className="w-70 bg-[#F6F7F9] rounded-3xl p-6 shadow-lg flex flex-col gap-8">
-
       {/* ================= WELCOME ================= */}
       <div className="bg-[#ECEFF4] rounded-2xl p-4 flex items-center gap-3">
         {profile?.avatar ? (
@@ -67,39 +85,39 @@ export default function ProfileSidebar({ profile }: Props) {
       {/* ================= MENU ================= */}
       <div className="flex flex-col gap-2">
         {NAV_ITEMS.map((item) => {
-  const isActive = pathname === item.href;
-  const Icon = item.icon;
+          const isActive = pathname === item.href;
+          const Icon = item.icon;
 
-  return (
-    <Link
-      key={item.href}
-      href={item.href}
-      className={`
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`
         flex items-center justify-between
         px-5 py-3 rounded-xl transition
         ${
           isActive
             ? "bg-blue-600 text-white shadow-md"
-            : "text-gray-600 hover:bg-white/60"
+            : "text-black hover:text-white hover:bg-blue-600"
         }
       `}
-    >
-      <div className="flex items-center gap-3">
-        <Icon
-          size={20}
-          className={isActive ? "text-white" : "text-gray-400"}
-        />
-        <span className="font-medium">{item.label}</span>
-      </div>
+            >
+              <div className="flex items-center gap-3">
+                <Icon
+                  size={20}
+                  className={isActive ? "text-white" : "text-gray-400"}
+                />
+                <span className="font-medium">{item.label}</span>
+              </div>
 
-      {item.badge && (
-        <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
-          {item.badge}
-        </span>
-      )}
-    </Link>
-  );
-})}
+              {item.badge && (
+                <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
+                  {item.badge}
+                </span>
+              )}
+            </Link>
+          );
+        })}
       </div>
 
       {/* ================= HELP ================= */}
@@ -118,7 +136,6 @@ export default function ProfileSidebar({ profile }: Props) {
           Contacter
         </button>
       </div>
-
     </aside>
   );
-} 
+}

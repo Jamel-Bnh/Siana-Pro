@@ -88,7 +88,7 @@ export default function AvatarUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-[rgba(17,82,212,0.1)] rounded-lg text-sm font-semibold text-blue-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             {uploading ? "Téléchargement..." : "Changer la photo"}
           </button>
@@ -96,7 +96,7 @@ export default function AvatarUploader({
             type="button"
             onClick={onRemove}
             disabled={uploading || !avatar}
-            className="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors disabled:opacity-40"
+            className="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors "
           >
             Supprimer
           </button>

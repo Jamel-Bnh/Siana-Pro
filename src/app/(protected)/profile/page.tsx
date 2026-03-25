@@ -70,7 +70,7 @@ function ProfilePageInner() {
       />
 
       <div className="flex-1 w-full px-6 lg:px-10 py-8">
-        <div className="flex gap-6 items-start max-w-7xl mx-auto">
+        <div className="flex gap-6 items-start">
           <ProfileSidebar profile={profile} loading={loading} />
 
           <main className="flex-1 min-w-0">
