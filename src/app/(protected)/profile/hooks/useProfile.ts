@@ -3,25 +3,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
 
+// ── Types ─────────────────────────────────────────────────────────────────────
+
+export interface DelegationOption {
+  id: number;
+  name: string;
+}
+
 export interface DistrictOption {
   id: number;
   name: string;
-  code: string;
-  delegations: Array<{
-    id: number;
-    name: string;
-  }>;
-}
-
-export interface UserDelegation {
-  id: number;
-  name: string;
-  district_id: number;
-  district?: {
-    id: number;
-    name: string;
-    code: string;
-  };
+  delegations: DelegationOption[];
 }
 
 export interface UserProfile {
@@ -30,57 +22,58 @@ export interface UserProfile {
   email: string;
   names: string;
   avatar: string;
-  phone: string;
-  address: string;
-  city: string;
-  postal_code: string;
-  delegation_id?: number | null;
-  delegation?: UserDelegation | null;
   role: { id: number; name: string };
+  // Extended fields — present once you add them to your Go User model
+  phone?: string;
+  address?: string;
+  postal_code?: string;
+  delegation_id?: number;
+  delegation?: {
+    id: number;
+    name: string;
+    district?: { id: number; name: string };
+  };
 }
+
+export type SaveStatus = "idle" | "saving" | "success" | "error";
 
 interface MeResponse {
   status: string;
   user: UserProfile;
 }
 
-interface DistrictsResponse {
-  status: string;
-  data: DistrictOption[];
-}
-
-interface UnreadCountResponse {
-  status: string;
-  data: {
-    unread_count: number;
-  };
-}
-
 interface UpdatePayload {
   names?: string;
   avatar?: string;
+  // Add these to your Go UpdateInput struct when ready:
   phone?: string;
   address?: string;
   postal_code?: string;
   delegation_id?: number;
-  [key: string]: unknown;
 }
 
-export type SaveStatus = "idle" | "saving" | "success" | "error";
+interface DistrictsApiResponse {
+  status: string;
+  data: DistrictOption[];
+}
+
+// ── Hook ──────────────────────────────────────────────────────────────────────
 
 export function useProfile() {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [districts, setDistricts] = useState<DistrictOption[]>([]);
+  const [profile,          setProfile]          = useState<UserProfile | null>(null);
+  const [loading,          setLoading]          = useState(true);
+  const [saveStatus,       setSaveStatus]       = useState<SaveStatus>("idle");
+  const [saveError,        setSaveError]        = useState<string | null>(null);
+  const [districts,        setDistricts]        = useState<DistrictOption[]>([]);
   const [locationsLoading, setLocationsLoading] = useState(true);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
-  const [saveError, setSaveError] = useState<string | null>(null);
+  // TODO: replace with real notifications endpoint when ready
+  const [unreadCount] = useState(2);
 
+  // ── Fetch profile ──────────────────────────────────────────────────────────
   const fetchProfile = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiClient.get<MeResponse>("/api/user/");
+      const res = await apiClient.get<MeResponse>("/api/user/me");
       setProfile(res.data.user);
     } catch {
       setProfile(null);
@@ -90,48 +83,35 @@ export function useProfile() {
   }, []);
 
   useEffect(() => {
-    void fetchProfile();
+    fetchProfile();
   }, [fetchProfile]);
 
+  // ── Fetch districts (Gouvernorat → Delegation tree) ────────────────────────
+  // Uses /api/public/districts if available, otherwise falls back gracefully
   useEffect(() => {
     let mounted = true;
     setLocationsLoading(true);
     apiClient
-      .get<DistrictsResponse>("/api/public/districts")
+      .get<DistrictsApiResponse>("/api/public/districts")
       .then((res) => {
-        if (mounted) setDistricts(res.data.data);
+        if (mounted) setDistricts(res.data.data ?? []);
       })
       .catch(() => {
+        // Endpoint may not exist yet — degrade gracefully
         if (mounted) setDistricts([]);
       })
       .finally(() => {
         if (mounted) setLocationsLoading(false);
       });
-    return () => {
-      mounted = false;
-    };
+    return () => { mounted = false; };
   }, []);
 
-  useEffect(() => {
-    let mounted = true;
-    apiClient
-      .get<UnreadCountResponse>("/api/notifications/unread-count")
-      .then((res) => {
-        if (mounted) setUnreadCount(res.data.data.unread_count ?? 0);
-      })
-      .catch(() => {
-        if (mounted) setUnreadCount(0);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
+  // ── PATCH /api/user/me ─────────────────────────────────────────────────────
   const updateProfile = useCallback(async (payload: UpdatePayload) => {
     setSaveStatus("saving");
     setSaveError(null);
     try {
-      const res = await apiClient.patch<MeResponse>("/api/user/", { body: payload });
+      const res = await apiClient.patch<MeResponse>("/api/user/me", { body: payload as Record<string, unknown> });
       setProfile(res.data.user);
       setSaveStatus("success");
       setTimeout(() => setSaveStatus("idle"), 2500);
@@ -145,30 +125,29 @@ export function useProfile() {
     }
   }, []);
 
-  const uploadAvatar = useCallback(
-    async (file: File): Promise<string | null> => {
-      const form = new FormData();
-      form.append("images", file);
-      try {
-        const res = await apiClient.post<{
-          data: { urls: string[]; count: number };
-        }>("/api/upload/images", { body: form });
-        return res.data.data.urls[0] ?? null;
-      } catch {
-        return null;
-      }
-    },
-    []
-  );
+  // ── POST /api/user/upload/images ───────────────────────────────────────────
+  const uploadAvatar = useCallback(async (file: File): Promise<string | null> => {
+    const form = new FormData();
+    form.append("images", file);
+    try {
+      const res = await apiClient.post<{ data: { urls: string[] } }>(
+        "/api/user/upload/images",
+        { body: form }
+      );
+      return res.data.data.urls[0] ?? null;
+    } catch {
+      return null;
+    }
+  }, []);
 
   return {
     profile,
     loading,
+    saveStatus,
+    saveError,
     districts,
     locationsLoading,
     unreadCount,
-    saveStatus,
-    saveError,
     updateProfile,
     uploadAvatar,
     refetchProfile: fetchProfile,
