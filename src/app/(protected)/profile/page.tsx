@@ -4,20 +4,24 @@ import { Suspense } from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api-client";
 import { useProfile } from "./hooks/useProfile";
-import ProfileNavBar    from "./components/ProfileNavBar";
-import ProfileSidebar   from "./components/ProfileSidebar";
-import AvatarUploader   from "./components/AvatarUploader";
-import ProfileForm      from "./components/ProfileForm";
+import ProfileNavBar from "./components/ProfileNavBar";
+import ProfileSidebar from "./components/ProfileSidebar";
+import AvatarUploader from "./components/AvatarUploader";
+import ProfileForm from "./components/ProfileForm";
 
 function ProfilePageInner() {
   const router = useRouter();
   const {
     profile,
     loading,
+    districts,
+    locationsLoading,
+    unreadCount,
     saveStatus,
     saveError,
     updateProfile,
     uploadAvatar,
+    refetchProfile,
   } = useProfile();
 
   async function handleLogout() {
@@ -39,48 +43,45 @@ function ProfilePageInner() {
 
   function handleSave(payload: {
     names: string;
-    avatar: string;
     phone: string;
     address: string;
-    city: string;
     postal_code: string;
+    delegation_id: number;
   }) {
     updateProfile({
       names: payload.names,
       phone: payload.phone,
       address: payload.address,
-      city: payload.city,
       postal_code: payload.postal_code,
+      delegation_id: payload.delegation_id,
     });
   }
 
   function handleCancel() {
-    // Reset by re-fetching — simplest approach is a page reload or
-    // you can lift state and reset manually. Here we just navigate back.
-    router.refresh();
+    void refetchProfile();
   }
 
   return (
     <div className="min-h-screen bg-[#f4f6fb] flex flex-col">
-      <ProfileNavBar profile={profile} onLogout={handleLogout} />
+      <ProfileNavBar
+        profile={profile}
+        unreadCount={unreadCount}
+        onLogout={handleLogout}
+      />
 
       <div className="flex-1 w-full px-6 lg:px-10 py-8">
         <div className="flex gap-6 items-start max-w-7xl mx-auto">
-
-          {/* Sidebar */}
           <ProfileSidebar profile={profile} loading={loading} />
 
-          {/* Main content */}
           <main className="flex-1 min-w-0">
             <h1 className="text-3xl font-extrabold text-gray-900 mb-1">
               Informations Personnelles
             </h1>
             <p className="text-gray-500 text-sm mb-6">
-              Gérez vos informations personnelles et vos préférences de contact.
+              Gerez vos informations personnelles et vos preferences de contact.
             </p>
 
             <div className="flex flex-col gap-5">
-              {/* Avatar section */}
               <AvatarUploader
                 avatar={profile?.avatar}
                 name={profile?.names || profile?.username || ""}
@@ -89,10 +90,11 @@ function ProfilePageInner() {
                 onRemove={handleAvatarRemove}
               />
 
-              {/* Form section */}
               <ProfileForm
                 profile={profile}
                 loading={loading}
+                districts={districts}
+                locationsLoading={locationsLoading}
                 saveStatus={saveStatus}
                 saveError={saveError}
                 onSave={handleSave}
