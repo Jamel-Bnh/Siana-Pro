@@ -33,7 +33,10 @@ class APIClient {
    ): Promise<ReturnData<T>> {
       let response: Response
       try {
-         response = await fetch(api + url, options)
+         response = await fetch(api + url, {
+            ...options,
+            credentials: "include",
+         })
       } catch (error) {
          throw {
             apiClientError: true,

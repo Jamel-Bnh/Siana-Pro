@@ -27,7 +27,7 @@ export default function ServicesFooter() {
           </Link>
         </div>
 
-        <p className="text-[#98A2B3]">(c) 2023 Siana Pro Tunisie. Tous droits reserves.</p>
+        <p className="text-[#98A2B3]">© 2026 Siana Pro Tunisie. Tous droits réservés.</p>
       </div>
     </footer>
   );

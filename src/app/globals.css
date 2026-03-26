@@ -50,12 +50,21 @@ body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-/* Smooth scrolling handled via data-scroll-behavior on <html> in layout.tsx */
-
-/* Custom focus styles */
-*:focus-visible {
-  outline: 2px solid #f97316;
-  outline-offset: 2px;
+/* Remove orange browser focus ring on all interactive elements */
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 @layer utilities {
