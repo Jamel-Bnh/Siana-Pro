@@ -40,17 +40,24 @@ export function isAuthenticatedRequest(request: NextRequest): boolean {
   return Boolean(request.cookies.get(ACCESS_TOKEN_COOKIE)?.value);
 }
 
-export function getAccessTokenFromRequest(request: NextRequest): string | undefined {
+export function getAccessTokenFromRequest(
+  request: NextRequest,
+): string | undefined {
   return request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
 }
 
-export function getRefreshTokenFromRequest(request: NextRequest): string | undefined {
+export function getRefreshTokenFromRequest(
+  request: NextRequest,
+): string | undefined {
   return request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 }
 
 // ── Server-side helpers (uses next/headers cookies) ──
 
-export async function setAuthCookies(accessToken: string, refreshToken: string) {
+export async function setAuthCookies(
+  accessToken: string,
+  refreshToken: string,
+) {
   const cookieStore = await cookies();
 
   cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {

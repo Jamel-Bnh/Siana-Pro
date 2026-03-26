@@ -23,13 +23,40 @@ export interface ApiClientError {
 }
 
 class APIClient {
+   private static readonly REFRESH_ENDPOINT = "/api/auth/refresh"
+
    private static authHeader(token?: string | null): Record<string, string> {
       return token ? { Authorization: `Bearer ${token}` } : {}
+   }
+
+   private static isBrowser(): boolean {
+      return typeof window !== "undefined"
+   }
+
+   private static canAutoRefresh(url: string, status: number, hasRetried: boolean): boolean {
+      if (status !== 401 || hasRetried || !this.isBrowser()) return false
+
+      // Never recurse if the refresh request itself fails.
+      return url !== this.REFRESH_ENDPOINT
+   }
+
+   private static async tryRefreshSession(): Promise<boolean> {
+      try {
+         const response = await fetch(this.REFRESH_ENDPOINT, {
+            method: "POST",
+            credentials: "include",
+         })
+
+         return response.ok
+      } catch {
+         return false
+      }
    }
 
    private static async request<T = unknown>(
       url: string,
       options: RequestInit,
+      hasRetried = false,
    ): Promise<ReturnData<T>> {
       let response: Response
       try {
@@ -47,6 +74,14 @@ class APIClient {
                   ? error.message
                   : "Network request failed",
          } satisfies ApiClientError
+      }
+
+      if (this.canAutoRefresh(url, response.status, hasRetried)) {
+         const refreshed = await this.tryRefreshSession()
+
+         if (refreshed) {
+            return this.request<T>(url, options, true)
+         }
       }
 
       if (!response.ok) {
