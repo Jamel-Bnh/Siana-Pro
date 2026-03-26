@@ -47,6 +47,7 @@ interface UploadImagesResponse {
 }
 
 interface UpdatePayload {
+  email?: string;
   names?: string;
   avatar?: string;
   phone?: string;

@@ -35,6 +35,7 @@ function ProfilePageInner() {
   }
 
   function handleSave(payload: {
+    email: string;
     names: string;
     phone: string;
     address: string;
@@ -42,6 +43,7 @@ function ProfilePageInner() {
     delegation_id: number;
   }) {
     void updateProfile({
+      email: payload.email,
       names: payload.names,
       phone: payload.phone,
       address: payload.address,

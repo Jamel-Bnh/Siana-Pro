@@ -15,6 +15,7 @@
     saveStatus: SaveStatus;
     saveError: string | null;
     onSave: (payload: {
+      email: string;
       names: string;
       phone: string;
       address: string;
@@ -207,6 +208,7 @@
 
     const [firstName, setFirstName] = useState(initFirst);
     const [lastName, setLastName] = useState(initLast);
+    const [email, setEmail] = useState(profile?.email ?? "");
     const [phone, setPhone] = useState(profile?.phone ?? "");
     const [address, setAddress] = useState(profile?.address ?? "");
     const [postalCode, setPostalCode] = useState(profile?.postal_code ?? "");
@@ -227,6 +229,7 @@
       );
       setFirstName(nextFirst);
       setLastName(nextLast);
+      setEmail(profile.email ?? "");
       setPhone(profile.phone ?? "");
       setAddress(profile.address ?? "");
       setPostalCode(profile.postal_code ?? "");
@@ -280,6 +283,7 @@
     function handleSubmit() {
       const names = [firstName.trim(), lastName.trim()].filter(Boolean).join(" ");
       onSave({
+        email: email.trim(),
         names,
         phone: phone.trim(),
         address: address.trim(),
@@ -331,9 +335,10 @@
           <Field label="Adresse Email" icon={EmailIcon}>
             <input
               type="email"
-              value={profile?.email ?? ""}
-              readOnly
-              className="flex-1 text-sm text-gray-500 outline-none bg-transparent cursor-default"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Votre adresse email"
+              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
             />
           </Field>
 
