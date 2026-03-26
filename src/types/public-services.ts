@@ -44,6 +44,8 @@ export interface PublicArtisan {
   base_price?: number;
   created_at?: number;
   updated_at?: number;
+  is_favorite?: boolean;
+  favorited_at?: number;
 }
 
 export type PublicPricingType = "par_heure" | "forfait" | "sur_devis" | "par_unite";

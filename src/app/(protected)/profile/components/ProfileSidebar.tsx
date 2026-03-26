@@ -32,7 +32,7 @@ const NAV_ITEMS = [
     icon: Calendar,
     badge: null,
   },
-  { label: "Favoris", href: "/profile/favoris", icon: Heart, badge: null },
+  { label: "Favoris", href: "/favoris", icon: Heart, badge: null },
   {
     label: "Paiement",
     href: "/profile/paiement",

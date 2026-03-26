@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import PageContainer from "@/components/layout/PageContainer";
+import { redirectToLoginWithReturn, isFavoriteAuthError, setArtisanFavorite } from "@/lib/favorite-artisans";
 import type { PublicArtisan } from "@/types/public-services";
 import ArtisansFooter from "./components/ArtisansFooter";
 import ArtisansNavBar from "./components/ArtisansNavBar";
@@ -25,20 +26,21 @@ type ArtisanCardData = {
   coverImage?: string;
   priceFrom: number;
   priceLabel: string;
+  isFavorite: boolean;
 };
 
 function getFallbackDescription(specialty?: string) {
   const s = specialty?.trim();
   return s
-    ? `Expert en ${s.toLowerCase()} et dépannage urgent.`
-    : "Expert en installations et dépannage urgent.";
+    ? `Expert en ${s.toLowerCase()} et depannage urgent.`
+    : "Expert en installations et depannage urgent.";
 }
 
 const SORT_OPTIONS: { label: string; value: ArtisanSortMode }[] = [
-  { label: "Récemment ajoutés", value: "newest" },
-  { label: "Meilleure note",    value: "rating_desc" },
-  { label: "Prix croissant",    value: "price_asc" },
-  { label: "Prix décroissant",  value: "price_desc" },
+  { label: "Recemment ajoutes", value: "newest" },
+  { label: "Meilleure note", value: "rating_desc" },
+  { label: "Prix croissant", value: "price_asc" },
+  { label: "Prix decroissant", value: "price_desc" },
 ];
 
 function ArtisansPageInner() {
@@ -54,6 +56,8 @@ function ArtisansPageInner() {
   } = useArtisans();
 
   const [view, setView] = useState<"grid" | "list">("grid");
+  const [favoriteOverrides, setFavoriteOverrides] = useState<Record<number, boolean>>({});
+  const [favoriteBusy, setFavoriteBusy] = useState<Record<number, boolean>>({});
 
   const cards = useMemo<ArtisanCardData[]>(() => {
     return artisans.map((artisan: PublicArtisan) => {
@@ -62,6 +66,7 @@ function ArtisansPageInner() {
         typeof artisan.base_price === "number" && artisan.base_price > 0
           ? artisan.base_price
           : 0;
+
       return {
         id: artisan.id,
         name: artisan.name,
@@ -73,17 +78,42 @@ function ArtisansPageInner() {
         description: artisan.description?.trim() || getFallbackDescription(specialty),
         coverImage: artisan.cover_image,
         priceFrom,
-        priceLabel: priceFrom > 0 ? "Tarif horaire dès" : "Sur devis",
+        priceLabel: priceFrom > 0 ? "Tarif horaire des" : "Sur devis",
+        isFavorite: favoriteOverrides[artisan.id] ?? Boolean(artisan.is_favorite),
       };
     });
-  }, [artisans]);
+  }, [artisans, favoriteOverrides]);
+
+  const handleToggleFavorite = useCallback(async (artisanId: number, nextValue: boolean) => {
+    setFavoriteBusy((prev) => ({ ...prev, [artisanId]: true }));
+    setFavoriteOverrides((prev) => ({ ...prev, [artisanId]: nextValue }));
+
+    try {
+      await setArtisanFavorite(artisanId, nextValue);
+    } catch (error) {
+      setFavoriteOverrides((prev) => {
+        const rollback = { ...prev };
+        delete rollback[artisanId];
+        return rollback;
+      });
+
+      if (isFavoriteAuthError(error)) {
+        redirectToLoginWithReturn();
+      }
+    } finally {
+      setFavoriteBusy((prev) => {
+        const next = { ...prev };
+        delete next[artisanId];
+        return next;
+      });
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#f4f6fb] flex flex-col">
       <ArtisansNavBar />
 
       <PageContainer className="flex-1 py-6">
-        {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-sm mb-4">
           <Link
             href="/"
@@ -98,11 +128,11 @@ function ArtisansPageInner() {
           <span className="text-blue-600 font-medium">Trouver un artisan</span>
         </nav>
 
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-1">Nos Artisans Qualifiés</h1>
+        <h1 className="text-3xl font-extrabold text-gray-900 mb-1">Nos Artisans Qualifies</h1>
         <p className="text-gray-500 text-sm mb-7">
           {loading
             ? "Chargement..."
-            : `${total} professionnel${total !== 1 ? "s" : ""} vérifiés disponibles près de chez vous.`}
+            : `${total} professionnel${total !== 1 ? "s" : ""} verifies disponibles pres de chez vous.`}
         </p>
 
         <div className="flex gap-6 items-start">
@@ -117,10 +147,9 @@ function ArtisansPageInner() {
           </aside>
 
           <main className="flex-1 min-w-0">
-            {/* Toolbar */}
             <div className="bg-white rounded-2xl border border-gray-200 shadow-sm px-5 py-3.5 flex items-center justify-between mb-5">
               <span className="text-gray-700 text-sm font-semibold">
-                {loading ? "..." : `${total} résultats trouvés`}
+                {loading ? "..." : `${total} resultats trouves`}
               </span>
               <div className="flex items-center gap-3">
                 <span className="text-sm text-gray-500">Trier par :</span>
@@ -136,13 +165,14 @@ function ArtisansPageInner() {
                   </select>
                   <svg
                     className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </div>
 
-                {/* View toggle */}
                 <div className="relative flex items-center gap-1 border border-gray-200 rounded-lg p-1 bg-gray-50 overflow-hidden">
                   <span
                     aria-hidden="true"
@@ -181,7 +211,6 @@ function ArtisansPageInner() {
               </div>
             </div>
 
-            {/* Cards */}
             {loading ? (
               <div className={view === "grid"
                 ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 justify-items-center xl:justify-items-start"
@@ -193,7 +222,7 @@ function ArtisansPageInner() {
               </div>
             ) : cards.length === 0 ? (
               <div className="rounded-2xl border border-gray-200 bg-white px-6 py-12 text-center text-gray-400 text-sm">
-                Aucun artisan ne correspond à vos critères.
+                Aucun artisan ne correspond a vos criteres.
               </div>
             ) : (
               <div className={view === "grid"
@@ -215,6 +244,9 @@ function ArtisansPageInner() {
                     artisanSpecialty={card.specialty}
                     artisanLocation={card.location}
                     isAvailable
+                    isFavorite={card.isFavorite}
+                    favoriteBusy={Boolean(favoriteBusy[card.id])}
+                    onToggleFavorite={handleToggleFavorite}
                   />
                 ))}
               </div>
