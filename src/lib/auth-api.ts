@@ -7,6 +7,7 @@ import type {
   OAuthUrlResponse,
   RefreshResponse,
   RegisterResponse,
+  SessionUser,
 } from "@/types/auth";
 
 // ── helpers ─────────────────────────────────
@@ -117,7 +118,7 @@ export async function apiGetCurrentUser(
 ): Promise<{
   ok: boolean;
   status: number;
-  data: { user?: { id: string; email: string; username?: string; avatar?: string; role?: string } };
+  data: { user?: SessionUser };
 }> {
   return apiAuthFetch("/api/user/", accessToken);
 }

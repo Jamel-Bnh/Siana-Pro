@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
 
-import PageContainer from "@/components/layout/PageContainer";
 import { logoutAndRedirect } from "@/app/(auth)/actions";
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import PageContainer from "@/components/layout/PageContainer";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
 
 export default function ProtectedNavbar() {
+  const user = useSessionUser();
+
   return (
     <header className="border-b border-gray-200 bg-white">
       <PageContainer className="flex h-16 items-center justify-between">
@@ -16,14 +22,18 @@ export default function ProtectedNavbar() {
           </Link>
         </nav>
 
-        <form action={logoutAndRedirect}>
-          <button
-            type="submit"
-            className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-black"
-          >
-            Logout
-          </button>
-        </form>
+        {user ? (
+          <UserAccountMenu />
+        ) : (
+          <form action={logoutAndRedirect}>
+            <button
+              type="submit"
+              className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-black"
+            >
+              Logout
+            </button>
+          </form>
+        )}
       </PageContainer>
     </header>
   );

@@ -1,7 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
+
 export default function ServicesNavbar() {
+  const user = useSessionUser();
+
   return (
     <header className="w-full border-b border-[#E5E7EB] bg-white">
       <div className="mx-auto flex h-18.25 w-full max-w-7xl items-center justify-between px-10">
@@ -42,17 +49,21 @@ export default function ServicesNavbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
-          <Link href="/login" className="text-sm font-semibold text-[#111827] hover:text-[#1D4ED8] transition-colors">
-            Connexion
-          </Link>
-          <Link
-            href="/inscription"
-            className="rounded-[10px] bg-[#F97316] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C]"
-          >
-            Reserver
-          </Link>
-        </div>
+        {user ? (
+          <UserAccountMenu />
+        ) : (
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="text-sm font-semibold text-[#111827] hover:text-[#1D4ED8] transition-colors">
+              Connexion
+            </Link>
+            <Link
+              href="/inscription"
+              className="rounded-[10px] bg-[#F97316] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C]"
+            >
+              Reserver
+            </Link>
+          </div>
+        )}
       </div>
     </header>
   );

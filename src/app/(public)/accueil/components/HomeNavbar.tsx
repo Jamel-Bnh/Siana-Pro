@@ -1,7 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
+
 export default function HomeNavbar() {
+  const user = useSessionUser();
+
   return (
     <header className="w-full bg-white shadow-sm sticky top-0 z-50">
       <div className="nav-layout">
@@ -34,20 +41,24 @@ export default function HomeNavbar() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="border border-gray-300 text-gray-700 text-sm font-medium px-5 py-2 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              Connexion
-            </Link>
-            <Link
-              href="/inscription"
-              className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
-            >
-              S&apos;inscrire
-            </Link>
-          </div>
+          {user ? (
+            <UserAccountMenu />
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link
+                href="/login"
+                className="border border-gray-300 text-gray-700 text-sm font-medium px-5 py-2 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                Connexion
+              </Link>
+              <Link
+                href="/inscription"
+                className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
+              >
+                S&apos;inscrire
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Mobile menu button */}

@@ -1,10 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { isAuthenticated } from "@/lib/auth";
-import { logoutAndRedirect } from "@/app/(auth)/actions";
 
-export default async function AProposNavbar() {
-  const authed = await isAuthenticated();
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
+
+export default function AProposNavbar() {
+  const user = useSessionUser();
 
   return (
     <header className="w-full bg-white shadow-sm sticky top-0 z-50">
@@ -42,23 +45,8 @@ export default async function AProposNavbar() {
             </Link>
           </nav>
 
-          {authed ? (
-            <div className="flex items-center gap-3">
-              <Link
-                href="/dashboard"
-                className="border border-gray-300 text-gray-700 text-sm font-medium px-5 py-2 rounded-lg hover:bg-gray-50 transition-colors"
-              >
-                Mon espace
-              </Link>
-              <form action={logoutAndRedirect}>
-                <button
-                  type="submit"
-                  className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
-                >
-                  Déconnexion
-                </button>
-              </form>
-            </div>
+          {user ? (
+            <UserAccountMenu />
           ) : (
             <Link
               href="/login"

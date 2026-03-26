@@ -3,7 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
+
 export default function RegisterNavbar() {
+  const user = useSessionUser();
+
   return (
     <header className="w-full bg-white border-b border-gray-100">
       <div className="w-full px-6 lg:px-10 py-3 flex items-center justify-between">
@@ -42,21 +47,26 @@ export default function RegisterNavbar() {
             >
               À propos
             </Link>
-            <Link
-              href="/login"
-              className="text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors"
-            >
-              Connexion
-            </Link>
+            {!user ? (
+              <Link
+                href="/login"
+                className="text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors"
+              >
+                Connexion
+              </Link>
+            ) : null}
           </nav>
 
-          {/* CTA Button */}
-          <Link
-            href="/devenir-pro"
-            className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
-          >
-            Devenir pro
-          </Link>
+          {user ? (
+            <UserAccountMenu />
+          ) : (
+            <Link
+              href="/devenir-pro"
+              className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+            >
+              Devenir pro
+            </Link>
+          )}
         </div>
       </div>
     </header>

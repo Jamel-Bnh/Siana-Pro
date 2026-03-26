@@ -60,8 +60,18 @@ export interface SessionUser {
   id: string;
   email: string;
   username?: string;
+  name?: string;
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
+  first_name?: string;
+  last_name?: string;
   avatar?: string;
+  image?: string;
+  photo?: string;
   role?: string;
+  type?: string;
+  userType?: string;
 }
 
 // ── Server action results ───────────────────
