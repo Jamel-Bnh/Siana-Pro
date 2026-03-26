@@ -25,7 +25,10 @@ export default function ServicesPageClient() {
       <Navbar />
 
       <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
-        <ServicesHero searchValue={searchValue} onSearchChange={setSearchValue} />
+        <ServicesHero
+          searchValue={searchValue}
+          onSearchChange={setSearchValue}
+        />
 
         <section className="pt-8">
           <ServicesCategoryFilters
