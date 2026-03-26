@@ -29,10 +29,10 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
 const menuItems = [
-  { href: "/reservations", label: "Mes reservations", icon: CalendarDays },
-  { href: "/favoris", label: "Mes favoris", icon: Heart },
-  { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/profil", label: "Profil", icon: UserRound },
+  { href: "/messages", label: "Messages", icon: MessageSquare },
+  { href: "/favoris", label: "Mes favoris", icon: Heart },
+  { href: "/reservations", label: "Mes reservations", icon: CalendarDays },
   { href: "/settings", label: "Parametres", icon: Settings },
   { href: "/a-propos", label: "À propos", icon: InfoIcon },
 ] as const;
