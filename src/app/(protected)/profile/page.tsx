@@ -21,6 +21,7 @@ function ProfilePageInner() {
     saveError,
     updateProfile,
     uploadAvatar,
+    removeAvatar,
     refetchProfile,
   } = useProfile();
 
@@ -33,14 +34,6 @@ function ProfilePageInner() {
     router.push("/login");
   }
 
-  function handleAvatarChange(url: string) {
-    updateProfile({ avatar: url });
-  }
-
-  function handleAvatarRemove() {
-    updateProfile({ avatar: "" });
-  }
-
   function handleSave(payload: {
     names: string;
     phone: string;
@@ -48,7 +41,7 @@ function ProfilePageInner() {
     postal_code: string;
     delegation_id: number;
   }) {
-    updateProfile({
+    void updateProfile({
       names: payload.names,
       phone: payload.phone,
       address: payload.address,
@@ -86,8 +79,7 @@ function ProfilePageInner() {
                 avatar={profile?.avatar}
                 name={profile?.names || profile?.username || ""}
                 onUpload={uploadAvatar}
-                onAvatarChange={handleAvatarChange}
-                onRemove={handleAvatarRemove}
+                onRemove={removeAvatar}
               />
 
               <ProfileForm

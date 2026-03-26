@@ -4,6 +4,7 @@ import {
   isAuthenticatedRequest,
   getRefreshTokenFromRequest,
   ACCESS_TOKEN_COOKIE,
+  ACCESS_TOKEN_READABLE_COOKIE,
   REFRESH_TOKEN_COOKIE,
   ACCESS_TOKEN_MAX_AGE,
   REFRESH_TOKEN_MAX_AGE,
@@ -45,6 +46,14 @@ export async function proxy(request: NextRequest) {
 
           response.cookies.set(ACCESS_TOKEN_COOKIE, data.tokens.access_token, {
             httpOnly: true,
+            secure,
+            sameSite: "lax",
+            path: "/",
+            maxAge: ACCESS_TOKEN_MAX_AGE,
+          });
+
+          response.cookies.set(ACCESS_TOKEN_READABLE_COOKIE, data.tokens.access_token, {
+            httpOnly: false,
             secure,
             sameSite: "lax",
             path: "/",

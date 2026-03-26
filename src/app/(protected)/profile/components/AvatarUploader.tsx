@@ -2,54 +2,85 @@
 
 import { useRef, useState } from "react";
 
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
+const MAX_FILE_SIZE_MB = 10;
+
 interface AvatarUploaderProps {
   avatar?: string;
   name: string;
-  onUpload: (file: File) => Promise<string | null>;
-  onAvatarChange: (url: string) => void;
-  onRemove: () => void;
+  onUpload: (file: File) => Promise<void>;
+  onRemove: () => Promise<void>;
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error && typeof error === "object" && "message" in error) {
+    return String((error as { message: unknown }).message);
+  }
+
+  return fallback;
+}
+
+function isImageFile(file: File): boolean {
+  if (file.type.startsWith("image/")) {
+    return true;
+  }
+
+  return /\.(avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i.test(file.name);
 }
 
 export default function AvatarUploader({
   avatar,
   name,
   onUpload,
-  onAvatarChange,
   onRemove,
 }: AvatarUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate type
-    if (!["image/jpeg", "image/png", "image/gif"].includes(file.type)) {
-      setError("Format non supporté. PNG, JPG ou GIF uniquement.");
+    if (!isImageFile(file)) {
+      setError("Format non pris en charge. Selectionnez une image valide.");
       return;
     }
-    // Validate size (2MB)
-    if (file.size > 2 * 1024 * 1024) {
-      setError("Fichier trop volumineux. Maximum 2MB.");
+
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      setError(`Fichier trop volumineux. Maximum ${MAX_FILE_SIZE_MB}MB.`);
       return;
     }
 
     setError(null);
     setUploading(true);
-    const url = await onUpload(file);
-    setUploading(false);
-
-    if (url) {
-      onAvatarChange(url);
-    } else {
-      setError("Échec du téléchargement. Réessayez.");
+    try {
+      await onUpload(file);
+    } catch (uploadError) {
+      setError(getErrorMessage(uploadError, "Echec du telechargement. Reessayez."));
+    } finally {
+      setUploading(false);
     }
 
-    // Reset input
     if (inputRef.current) inputRef.current.value = "";
   }
+
+  async function handleRemove() {
+    if (!avatar) return;
+
+    setError(null);
+    setRemoving(true);
+    try {
+      await onRemove();
+    } catch (removeError) {
+      setError(getErrorMessage(removeError, "Impossible de supprimer la photo."));
+    } finally {
+      setRemoving(false);
+    }
+  }
+
+  const busy = uploading || removing;
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 flex items-center gap-6">
@@ -80,31 +111,33 @@ export default function AvatarUploader({
       <div className="flex-1 min-w-0">
         <p className="font-bold text-gray-900 text-base mb-1">Photo de profil</p>
         <p className="text-gray-400 text-sm mb-3 leading-snug">
-          Cette photo sera visible par les prestataires. PNG, JPG ou GIF (Max. 2MB).
+          Cette photo sera visible par les prestataires. Images max 10MB.
         </p>
         {error && <p className="text-red-500 text-xs mb-2">{error}</p>}
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            disabled={uploading}
+            disabled={busy}
             className="px-4 py-2 border border-[rgba(17,82,212,0.1)] rounded-lg text-sm font-semibold text-blue-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
-            {uploading ? "Téléchargement..." : "Changer la photo"}
+            {uploading ? "Telechargement..." : "Changer la photo"}
           </button>
           <button
             type="button"
-            onClick={onRemove}
-            disabled={uploading || !avatar}
+            onClick={() => {
+              void handleRemove();
+            }}
+            disabled={busy || !avatar}
             className="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors "
           >
-            Supprimer
+            {removing ? "Suppression..." : "Supprimer"}
           </button>
         </div>
         <input
           ref={inputRef}
           type="file"
-          accept="image/png,image/jpeg,image/gif"
+          accept="image/*"
           className="hidden"
           onChange={handleFileChange}
         />
