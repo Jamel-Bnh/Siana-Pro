@@ -10,6 +10,7 @@ import {
   CalendarDays,
   ChevronDown,
   Heart,
+  InfoIcon,
   LogOut,
   MessageSquare,
   Settings,
@@ -33,6 +34,7 @@ const menuItems = [
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/profil", label: "Profil", icon: UserRound },
   { href: "/settings", label: "Parametres", icon: Settings },
+  { href: "/a-propos", label: "À propos", icon: InfoIcon },
 ] as const;
 
 function LogoutButton() {
