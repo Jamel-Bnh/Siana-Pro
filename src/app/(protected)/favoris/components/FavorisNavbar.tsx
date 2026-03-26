@@ -20,7 +20,7 @@ export default function FavorisNavbar({
 
   return (
     <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex w-full max-w-[1560px] items-center gap-6 px-6 py-3 lg:px-10">
+      <div className="mx-auto flex w-full max-w-390 items-center gap-6 px-6 py-3 lg:px-10">
 
         {/* Logo — orange diamond icon + text */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
@@ -35,7 +35,7 @@ export default function FavorisNavbar({
         {/* Search bar */}
         <form
           onSubmit={(e) => { e.preventDefault(); onSearchSubmit(); }}
-          className="hidden w-full max-w-[340px] shrink items-center rounded-full border border-gray-200 bg-white px-4 py-2.5 md:flex"
+          className="hidden w-full max-w-85 shrink items-center rounded-full border border-gray-200 bg-white px-4 py-2.5 md:flex"
         >
           <Search className="mr-2.5 h-4 w-4 shrink-0 text-gray-400" />
           <input

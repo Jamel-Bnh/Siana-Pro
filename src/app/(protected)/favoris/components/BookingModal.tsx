@@ -40,8 +40,8 @@ export default function BookingModal({
   const totalPrice = defaultPrice > 0 ? defaultPrice : Number(budget || 0);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/55 px-4">
-      <div className="w-full max-w-[560px] rounded-[32px] bg-[#fffdf9] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.3)]">
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/55 px-4">
+      <div className="w-full max-w-140 rounded-[32px] bg-[#fffdf9] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.3)]">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <p className="text-[28px] font-bold text-[#1f130f]">Reserver {artisan.name}</p>

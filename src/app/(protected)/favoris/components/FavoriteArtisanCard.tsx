@@ -43,10 +43,10 @@ export default function FavoriteArtisanCard({
   const imageSrc = artisan.cover_image?.trim() || artisan.avatar?.trim() || "";
 
   return (
-    <article className="group w-full overflow-hidden rounded-[20px] border border-[#e8e0d6] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+    <article className="group w-full overflow-hidden rounded-4xl border border-[#e8e0d6] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
 
       {/* Image */}
-      <div className="relative h-[180px] overflow-hidden bg-[#f0e6d9]">
+      <div className="relative h-45 overflow-hidden bg-[#f0e6d9]">
         {imageSrc ? (
           <img
             src={imageSrc}
@@ -54,7 +54,7 @@ export default function FavoriteArtisanCard({
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#f6d7b4] via-[#f3e4cc] to-[#ead5b0] text-3xl font-bold text-[#7c4a1b]">
+          <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#f6d7b4] via-[#f3e4cc] to-[#ead5b0] text-3xl font-bold text-[#7c4a1b]">
             {artisan.name?.trim()?.slice(0, 1).toUpperCase() || "A"}
           </div>
         )}

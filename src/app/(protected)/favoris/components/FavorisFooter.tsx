@@ -5,8 +5,7 @@ interface FavorisFooterProps {
   categories: PublicCategory[];
 }
 
-export default function FavorisFooter({ categories }: FavorisFooterProps) {
-  const categoryLinks = categories.slice(0, 4);
+export default function FavorisFooter({ }: FavorisFooterProps) {
 
   return (
     <footer className="bg-[#fffdf9] text-[#a16f4e]">
