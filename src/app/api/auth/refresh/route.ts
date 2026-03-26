@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 
-import {
-  clearAuthCookies,
-  getRefreshToken,
-  setAuthCookies,
-} from "@/lib/auth";
+import { clearAuthCookies, getRefreshToken, setAuthCookies } from "@/lib/auth";
 import { apiRefreshToken } from "@/lib/auth-api";
 
 export async function POST() {
@@ -34,9 +30,6 @@ export async function POST() {
     return NextResponse.json({ success: true }, { status: 200 });
   } catch {
     await clearAuthCookies();
-    return NextResponse.json(
-      { message: "Refresh failed" },
-      { status: 500 },
-    );
+    return NextResponse.json({ message: "Refresh failed" }, { status: 500 });
   }
 }
