@@ -1,4 +1,4 @@
-import RegisterNavbar from "@/components/navigation/RegisterNavbar";
+import Navbar from "@/components/navigation/Navbar";
 import RegisterForm from "@/app/(auth)/inscription/components/RegisterForm";
 
 export const metadata = {
@@ -10,7 +10,7 @@ export default function RegisterPage() {
   return (
     <div className="h-screen bg-[#f8f7f4] flex flex-col overflow-hidden">
       {/* Navbar */}
-      <RegisterNavbar />
+      <Navbar />
 
       {/* Main Content */}
       <div className="flex-1 min-h-0 flex items-start justify-center overflow-y-auto">

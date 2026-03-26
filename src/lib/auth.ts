@@ -34,6 +34,14 @@ export const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 /** @deprecated */
 export const AUTH_COOKIE_MAX_AGE = ACCESS_TOKEN_MAX_AGE;
 
+function isCookieMutationNotAllowedError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+
+  return error.message.includes(
+    "Cookies can only be modified in a Server Action or Route Handler",
+  );
+}
+
 // ── Middleware helpers (uses NextRequest) ────
 
 export function isAuthenticatedRequest(request: NextRequest): boolean {
@@ -58,23 +66,35 @@ export async function setAuthCookies(
   accessToken: string,
   refreshToken: string,
 ) {
-  const cookieStore = await cookies();
+  try {
+    const cookieStore = await cookies();
 
-  cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
-    ...COOKIE_BASE,
-    maxAge: ACCESS_TOKEN_MAX_AGE,
-  });
+    cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
+      ...COOKIE_BASE,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
 
-  cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
-    ...COOKIE_BASE,
-    maxAge: REFRESH_TOKEN_MAX_AGE,
-  });
+    cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
+      ...COOKIE_BASE,
+      maxAge: REFRESH_TOKEN_MAX_AGE,
+    });
+  } catch (error) {
+    if (!isCookieMutationNotAllowedError(error)) {
+      throw error;
+    }
+  }
 }
 
 export async function clearAuthCookies() {
-  const cookieStore = await cookies();
-  cookieStore.delete(ACCESS_TOKEN_COOKIE);
-  cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(ACCESS_TOKEN_COOKIE);
+    cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  } catch (error) {
+    if (!isCookieMutationNotAllowedError(error)) {
+      throw error;
+    }
+  }
 }
 
 export async function getAccessToken(): Promise<string | undefined> {

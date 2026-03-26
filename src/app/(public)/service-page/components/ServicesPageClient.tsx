@@ -1,6 +1,6 @@
 "use client";
 
-import ServicesNavbar from "./ServicesNavbar";
+import Navbar from "@/components/navigation/Navbar";
 import ServicesHero from "./ServicesHero";
 import ServicesCategoryFilters from "./ServicesCategoryFilters";
 import ServicesCardsGrid from "./ServicesCardsGrid";
@@ -22,7 +22,7 @@ export default function ServicesPageClient() {
 
   return (
     <div className="min-h-screen bg-[#F5F7FB] text-[#111827]">
-      <ServicesNavbar />
+      <Navbar />
 
       <main className="mx-auto w-full max-w-7xl px-8 pb-16 pt-10">
         <ServicesHero searchValue={searchValue} onSearchChange={setSearchValue} />

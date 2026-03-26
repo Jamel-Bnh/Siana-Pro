@@ -4,9 +4,9 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import PageContainer from "@/components/layout/PageContainer";
+import Navbar from "@/components/navigation/Navbar";
 import type { PublicArtisan } from "@/types/public-services";
 import ArtisansFooter from "./components/ArtisansFooter";
-import ArtisansNavBar from "./components/ArtisansNavBar";
 import ArtisanCard from "./components/ArtisanCard";
 import FiltersSidebar from "./components/FiltersSidebar";
 import Pagination from "./components/Pagination";
@@ -80,7 +80,7 @@ function ArtisansPageInner() {
 
   return (
     <div className="min-h-screen bg-[#f4f6fb] flex flex-col">
-      <ArtisansNavBar />
+      <Navbar />
 
       <PageContainer className="flex-1 py-6">
         {/* Breadcrumb */}

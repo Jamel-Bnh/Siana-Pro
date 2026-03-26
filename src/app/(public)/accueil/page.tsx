@@ -1,4 +1,3 @@
-import HomeNavbar from "./components/HomeNavbar";
 import HeroSection from "./components/HeroSection";
 import CategoriesSection from "./components/CategoriesSection";
 import ArtisansSection from "./components/ArtisansSection";
