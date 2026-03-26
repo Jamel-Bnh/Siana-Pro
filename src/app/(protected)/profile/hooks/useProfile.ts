@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
 
-// ── Types ─────────────────────────────────────────────────────────────────────
-
 export interface DelegationOption {
   id: number;
   name: string;
@@ -23,7 +21,6 @@ export interface UserProfile {
   names: string;
   avatar: string;
   role: { id: number; name: string };
-  // Extended fields — present once you add them to your Go User model
   phone?: string;
   address?: string;
   postal_code?: string;
@@ -45,7 +42,6 @@ interface MeResponse {
 interface UpdatePayload {
   names?: string;
   avatar?: string;
-  // Add these to your Go UpdateInput struct when ready:
   phone?: string;
   address?: string;
   postal_code?: string;
@@ -57,19 +53,19 @@ interface DistrictsApiResponse {
   data: DistrictOption[];
 }
 
-// ── Hook ──────────────────────────────────────────────────────────────────────
+//Hook
 
 export function useProfile() {
-  const [profile,          setProfile]          = useState<UserProfile | null>(null);
-  const [loading,          setLoading]          = useState(true);
-  const [saveStatus,       setSaveStatus]       = useState<SaveStatus>("idle");
-  const [saveError,        setSaveError]        = useState<string | null>(null);
-  const [districts,        setDistricts]        = useState<DistrictOption[]>([]);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [districts, setDistricts] = useState<DistrictOption[]>([]);
   const [locationsLoading, setLocationsLoading] = useState(true);
   // TODO: replace with real notifications endpoint when ready
   const [unreadCount] = useState(2);
 
-  // ── Fetch profile ──────────────────────────────────────────────────────────
+  //Fetch profile
   const fetchProfile = useCallback(async () => {
     setLoading(true);
     try {
@@ -86,8 +82,8 @@ export function useProfile() {
     fetchProfile();
   }, [fetchProfile]);
 
-  // ── Fetch districts (Gouvernorat → Delegation tree) ────────────────────────
-  // Uses /api/public/districts if available, otherwise falls back gracefully
+  //Fetch districts (Gouvernorat → Delegation tree)
+  //Uses /api/public/districts if available, otherwise falls back gracefully
   useEffect(() => {
     let mounted = true;
     setLocationsLoading(true);
@@ -103,15 +99,19 @@ export function useProfile() {
       .finally(() => {
         if (mounted) setLocationsLoading(false);
       });
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  // ── PATCH /api/user/me ─────────────────────────────────────────────────────
+  //PATCH /api/user/me
   const updateProfile = useCallback(async (payload: UpdatePayload) => {
     setSaveStatus("saving");
     setSaveError(null);
     try {
-      const res = await apiClient.patch<MeResponse>("/api/user/me", { body: payload as Record<string, unknown> });
+      const res = await apiClient.patch<MeResponse>("/api/user/me", {
+        body: payload as Record<string, unknown>,
+      });
       setProfile(res.data.user);
       setSaveStatus("success");
       setTimeout(() => setSaveStatus("idle"), 2500);
@@ -125,20 +125,29 @@ export function useProfile() {
     }
   }, []);
 
-  // ── POST /api/user/upload/images ───────────────────────────────────────────
+  //POST /api/user/upload/images
   const uploadAvatar = useCallback(async (file: File): Promise<string | null> => {
-    const form = new FormData();
-    form.append("images", file);
-    try {
-      const res = await apiClient.post<{ data: { urls: string[] } }>(
-        "/api/user/upload/images",
-        { body: form }
-      );
-      return res.data.data.urls[0] ?? null;
-    } catch {
-      return null;
-    }
-  }, []);
+  const formData = new FormData();
+  formData.append("images", file);
+
+  try {
+    const res = await apiClient.post<{ data: { urls: string[] } }>(
+      "/api/upload/images",
+      {
+        body: formData,
+      }
+    );
+
+    console.log("UPLOAD RESPONSE:", res);
+
+    return res.data?.data?.urls?.[0] ?? null;
+  } catch (error) {
+    console.error("UPLOAD ERROR:", error);
+    return null;
+  }
+}, []);
+
+
 
   return {
     profile,

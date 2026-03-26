@@ -52,7 +52,6 @@ export default function ProfileSidebar({ profile }: Props) {
   const firstName = profile?.names?.split(" ")[0] || profile?.username || "...";
 
   return (
-    /* ✅ ONE MAIN CONTAINER */
     <aside className="w-70 bg-[#F6F7F9] rounded-3xl p-6 shadow-lg flex flex-col gap-8">
       {/* ================= WELCOME ================= */}
       <div className="bg-[#ECEFF4] rounded-2xl p-4 flex items-center gap-3">
