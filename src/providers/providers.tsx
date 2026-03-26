@@ -2,7 +2,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import NavigationProgressProvider from "@/providers/navigation-progress-provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
@@ -10,7 +10,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NavigationProgressProvider>{children}</NavigationProgressProvider>
+      <Suspense fallback={<>{children}</>}>
+        <NavigationProgressProvider>{children}</NavigationProgressProvider>
+      </Suspense>
     </QueryClientProvider>
   );
 }
