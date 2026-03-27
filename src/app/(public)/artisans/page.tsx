@@ -12,6 +12,7 @@ import FiltersSidebar from "./components/FiltersSidebar";
 import Pagination from "./components/Pagination";
 import { useArtisans } from "./hooks/useArtisans";
 import type { ArtisanSortMode } from "./hooks/useArtisans";
+import { isFavoriteAuthError, redirectToLoginWithReturn, setArtisanFavorite } from "@/lib/favorite-artisans";
 
 type ArtisanCardData = {
   id: number;
