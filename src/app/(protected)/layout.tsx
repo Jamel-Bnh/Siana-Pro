@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { isAuthenticated } from "@/lib/auth";
 import { SessionUserProvider } from "@/components/auth/SessionUserProvider";
 import PageContainer from "@/components/layout/PageContainer";
 import Navbar from "@/components/navigation/Navbar";
