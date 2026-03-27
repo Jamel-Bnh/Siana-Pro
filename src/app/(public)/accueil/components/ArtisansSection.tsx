@@ -137,7 +137,7 @@ export default function ArtisansSection() {
               ))
             : resolvedArtisans.map((artisan) => {
                 const initials = getInitials(artisan.name);
-                const ratingLabel = artisan.rating.toFixed(1);
+                const ratingLabel = artisan.rating !== undefined ? artisan.rating.toFixed(1) : "N/A";
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Services varies";
                 const avatarColor = getAvatarColor(artisan.name);
