@@ -6,7 +6,9 @@ type Params = {
   body?: Record<string, unknown> | FormData;
 };
 
-type RequestParams = Params;
+type RequestParams = Params & {
+  body?: Record<string, unknown> | FormData;
+};
 
 type ReturnData<T = unknown> = {
   data: T;
@@ -20,29 +22,47 @@ export interface ApiClientError {
   message: string;
 }
 
-// ── Read the access_token cookie (non-HttpOnly copy set by login action) ──────
-// The Go backend sets an HttpOnly cookie — JS can't read that.
-// Our Next.js login action sets a SECOND readable cookie "access_token_readable"
-// so the browser can attach it as a Bearer header for direct API calls.
-function getStoredAccessToken(): string | null {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(/(?:^|;\s*)access_token_readable=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
 class APIClient {
+  private static readonly REFRESH_ENDPOINT = "/api/auth/refresh";
+
   private static authHeader(token?: string | null): Record<string, string> {
-    // Prefer explicitly passed token, then fall back to stored cookie
-    const t = token ?? getStoredAccessToken();
-    return t ? { Authorization: `Bearer ${t}` } : {};
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  }
+
+  private static isBrowser(): boolean {
+    return typeof window !== "undefined";
+  }
+
+  private static canAutoRefresh(
+    url: string,
+    status: number,
+    hasRetried: boolean,
+  ): boolean {
+    if (status !== 401 || hasRetried || !this.isBrowser()) return false;
+
+    // Never recurse if the refresh request itself fails.
+    return url !== this.REFRESH_ENDPOINT;
+  }
+
+  private static async tryRefreshSession(): Promise<boolean> {
+    try {
+      const response = await fetch(this.REFRESH_ENDPOINT, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      return response.ok;
+    } catch {
+      return false;
+    }
   }
 
   private static async request<T = unknown>(
     url: string,
-    options: RequestInit
+    options: RequestInit,
+    hasRetried = false,
   ): Promise<ReturnData<T>> {
     let response: Response;
-
     try {
       response = await fetch(api + url, {
         ...options,
@@ -58,43 +78,37 @@ class APIClient {
       } satisfies ApiClientError;
     }
 
-    const text = await response.text();
-    let data: unknown = null;
+    if (this.canAutoRefresh(url, response.status, hasRetried)) {
+      const refreshed = await this.tryRefreshSession();
 
-    try {
-      data = text ? JSON.parse(text) : null;
-    } catch {
-      console.error("Non-JSON response:", text);
-      throw {
-        apiClientError: true,
-        status: response.status,
-        data: text,
-        message: "Server did not return JSON",
-      } satisfies ApiClientError;
+      if (refreshed) {
+        return this.request<T>(url, options, true);
+      }
     }
 
     if (!response.ok) {
-      const errorData =
-        data && typeof data === "object" && "message" in data
-          ? (data as { message?: string })
-          : null;
-
+      const errorResponse = await response.json().catch(() => null);
       throw {
         apiClientError: true,
         status: response.status,
-        data,
-        message: errorData?.message || `Error! Status: ${response.status}`,
+        data: errorResponse,
+        message:
+          (errorResponse as Record<string, string> | null)?.message ||
+          `Error! Status: ${response.status}`,
       } satisfies ApiClientError;
     }
 
-    return { data: data as T, status: response.status };
+    const data: T = await response.json();
+    return { data, status: response.status };
   }
 
   private static buildQueryString(
-    params?: Record<string, string | number | boolean | string[]>
+    params: Record<string, string | number | boolean | string[]> | undefined,
   ): string {
     if (!params || !Object.keys(params).length) return "";
+
     const query = new URLSearchParams();
+
     Object.entries(params)
       .filter(([, value]) => value !== null && value !== undefined)
       .forEach(([key, value]) => {
@@ -104,32 +118,42 @@ class APIClient {
           query.append(key, value.toString());
         }
       });
+
     return query.toString();
   }
 
   static async get<T = unknown>(
     url: string,
-    { token, params }: Params = {}
+    { token, params }: Params = {},
   ): Promise<ReturnData<T>> {
     const queryString = this.buildQueryString(params);
     const separator = url.includes("?") ? "&" : "?";
     const fullUrl = queryString ? url + separator + queryString : url;
     return this.request<T>(fullUrl, {
       method: "GET",
-      headers: { ...this.authHeader(token) },
+      headers: {
+        ...this.authHeader(token),
+      },
     });
   }
 
   static async post<T = unknown>(
     url: string,
-    { body, token, params }: RequestParams
+    { body, token, params }: RequestParams,
   ): Promise<ReturnData<T>> {
     const isFormData = body instanceof FormData;
     const queryString = this.buildQueryString(params);
     const separator = url.includes("?") ? "&" : "?";
     const fullUrl = queryString ? url + separator + queryString : url;
-    const headers: Record<string, string> = { ...this.authHeader(token) };
-    if (!isFormData) headers["Content-Type"] = "application/json";
+
+    const headers: Record<string, string> = {
+      ...this.authHeader(token),
+    };
+
+    if (!isFormData) {
+      headers["Content-Type"] = "application/json";
+    }
+
     return this.request<T>(fullUrl, {
       method: "POST",
       headers,
@@ -139,14 +163,21 @@ class APIClient {
 
   static async put<T = unknown>(
     url: string,
-    { body, token, params }: RequestParams
+    { body, token, params }: RequestParams,
   ): Promise<ReturnData<T>> {
     const isFormData = body instanceof FormData;
     const queryString = this.buildQueryString(params);
     const separator = url.includes("?") ? "&" : "?";
     const fullUrl = queryString ? url + separator + queryString : url;
-    const headers: Record<string, string> = { ...this.authHeader(token) };
-    if (!isFormData) headers["Content-Type"] = "application/json";
+
+    const headers: Record<string, string> = {
+      ...this.authHeader(token),
+    };
+
+    if (!isFormData) {
+      headers["Content-Type"] = "application/json";
+    }
+
     return this.request<T>(fullUrl, {
       method: "PUT",
       headers,
@@ -156,14 +187,21 @@ class APIClient {
 
   static async patch<T = unknown>(
     url: string,
-    { body, token, params }: RequestParams
+    { body, token, params }: RequestParams,
   ): Promise<ReturnData<T>> {
     const isFormData = body instanceof FormData;
     const queryString = this.buildQueryString(params);
     const separator = url.includes("?") ? "&" : "?";
     const fullUrl = queryString ? url + separator + queryString : url;
-    const headers: Record<string, string> = { ...this.authHeader(token) };
-    if (!isFormData) headers["Content-Type"] = "application/json";
+
+    const headers: Record<string, string> = {
+      ...this.authHeader(token),
+    };
+
+    if (!isFormData) {
+      headers["Content-Type"] = "application/json";
+    }
+
     return this.request<T>(fullUrl, {
       method: "PATCH",
       headers,
@@ -173,15 +211,18 @@ class APIClient {
 
   static async delete<T = unknown>(
     url: string,
-    { body, token, params }: Params = {}
+    { body, token, params }: Params = {},
   ): Promise<ReturnData<T>> {
-    const isFormData = body instanceof FormData
+    const isFormData = body instanceof FormData;
     const queryString = this.buildQueryString(params);
     const separator = url.includes("?") ? "&" : "?";
     const fullUrl = queryString ? url + separator + queryString : url;
+
     return this.request<T>(fullUrl, {
       method: "DELETE",
-      headers: { ...this.authHeader(token) },
+      headers: {
+        ...this.authHeader(token),
+      },
       body: isFormData ? body : JSON.stringify(body),
     });
   }
