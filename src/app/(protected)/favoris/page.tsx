@@ -152,11 +152,11 @@ function FavorisPageInner() {
           {loading ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="h-85 w-full animate-pulse rounded-4xl bg-white/70" />
+                <div key={i} className="h-85 w-full animate-pulse rounded-4xl bg-[#e8e0d6]" />
               ))}
             </div>
           ) : artisans.length === 0 ? (
-            <div className="rounded-3xl border border-[#e8e0d6] bg-white px-8 py-16 text-center">
+            <div className="rounded-3xl border border-[#e8e0d6] bg-[#faf7f3] px-8 py-16 text-center">
               <p className="text-[28px] font-bold text-[#1a0e08]">Aucun favori pour le moment</p>
               <p className="mx-auto mt-3 max-w-125 text-[16px] text-[#9a7a60]">
                 Ajoutez des artisans depuis la page Artisans pour les retrouver ici.
