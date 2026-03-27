@@ -32,52 +32,67 @@ export const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 7;    // 7 days
 /** @deprecated */
 export const AUTH_COOKIE_MAX_AGE = ACCESS_TOKEN_MAX_AGE;
 
-// ── Middleware helpers ────────────────────────────────────────────────────────
+function isCookieMutationNotAllowedError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+
+  return error.message.includes(
+    "Cookies can only be modified in a Server Action or Route Handler",
+  );
+}
+
+// ── Middleware helpers (uses NextRequest) ────
 
 export function isAuthenticatedRequest(request: NextRequest): boolean {
   return Boolean(request.cookies.get(ACCESS_TOKEN_COOKIE)?.value);
 }
 
-export function getAccessTokenFromRequest(request: NextRequest): string | undefined {
+export function getAccessTokenFromRequest(
+  request: NextRequest,
+): string | undefined {
   return request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
 }
 
-export function getRefreshTokenFromRequest(request: NextRequest): string | undefined {
+export function getRefreshTokenFromRequest(
+  request: NextRequest,
+): string | undefined {
   return request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 }
 
 // ── Server-side helpers ───────────────────────────────────────────────────────
 
-export async function setAuthCookies(accessToken: string, refreshToken: string) {
-  const cookieStore = await cookies();
+export async function setAuthCookies(
+  accessToken: string,
+  refreshToken: string,
+) {
+  try {
+    const cookieStore = await cookies();
 
-  // HttpOnly — secure, not readable by JS (for SSR/middleware use)
-  cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
-    ...COOKIE_BASE,
-    httpOnly: true,
-    maxAge: ACCESS_TOKEN_MAX_AGE,
-  });
+    cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
+      ...COOKIE_BASE,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
 
-  cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
-    ...COOKIE_BASE,
-    httpOnly: true,
-    maxAge: REFRESH_TOKEN_MAX_AGE,
-  });
-
-  // Readable copy — NOT HttpOnly so browser JS can read it and attach
-  // as Authorization: Bearer header for direct API calls
-  cookieStore.set(ACCESS_TOKEN_READABLE_COOKIE, accessToken, {
-    ...COOKIE_BASE,
-    httpOnly: false,   // ← intentionally readable by JS
-    maxAge: ACCESS_TOKEN_MAX_AGE,
-  });
+    cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
+      ...COOKIE_BASE,
+      maxAge: REFRESH_TOKEN_MAX_AGE,
+    });
+  } catch (error) {
+    if (!isCookieMutationNotAllowedError(error)) {
+      throw error;
+    }
+  }
 }
 
 export async function clearAuthCookies() {
-  const cookieStore = await cookies();
-  cookieStore.delete(ACCESS_TOKEN_COOKIE);
-  cookieStore.delete(REFRESH_TOKEN_COOKIE);
-  cookieStore.delete(ACCESS_TOKEN_READABLE_COOKIE);
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(ACCESS_TOKEN_COOKIE);
+    cookieStore.delete(REFRESH_TOKEN_COOKIE);
+  } catch (error) {
+    if (!isCookieMutationNotAllowedError(error)) {
+      throw error;
+    }
+  }
 }
 
 export async function getAccessToken(): Promise<string | undefined> {
