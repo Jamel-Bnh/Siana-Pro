@@ -13,9 +13,13 @@ interface ArtisanCardProps {
   artisanSpecialty?: string;
   artisanLocation?: string;
   isAvailable?: boolean;
+  isFavorite?: boolean;
+  favoriteBusy?: boolean;
+  onToggleFavorite?: (id: number, nextValue: boolean) => void | Promise<void>;
 }
 
 export default function ArtisanCard({
+  id,
   coverImage,
   description,
   priceFrom,
@@ -27,6 +31,9 @@ export default function ArtisanCard({
   artisanSpecialty,
   artisanLocation,
   isAvailable = true,
+  isFavorite = false,
+  favoriteBusy = false,
+  onToggleFavorite,
 }: ArtisanCardProps) {
   const displayRating = typeof artisanRating === "number" && artisanRating > 0
     ? artisanRating.toFixed(1)
@@ -51,8 +58,24 @@ export default function ArtisanCard({
             </svg>
           </div>
         )}
+        {onToggleFavorite ? (
+          <button
+            type="button"
+            onClick={() => void onToggleFavorite(id, !isFavorite)}
+            disabled={favoriteBusy}
+            aria-label={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+            aria-pressed={isFavorite}
+            className={`absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/95 shadow-[0_10px_25px_rgba(15,23,42,0.18)] transition-transform ${
+              favoriteBusy ? "cursor-wait opacity-70" : "hover:scale-105"
+            }`}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill={isFavorite ? "#ff6b00" : "none"} stroke={isFavorite ? "#ff6b00" : "#94A3B8"} strokeWidth="1.8" aria-hidden="true">
+              <path d="M12 20.25l-1.45-1.32C5.4 14.26 2 11.17 2 7.36 2 4.28 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.28 22 7.36c0 3.81-3.4 6.9-8.55 11.58L12 20.25z" />
+            </svg>
+          </button>
+        ) : null}
         {isAvailable && (
-          <span className="absolute right-3 top-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-white/95 px-3 text-sm font-semibold text-[#1F2937] shadow-[0_2px_8px_rgba(15,23,42,0.12)]">
+          <span className="absolute left-3 top-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-white/95 px-3 text-sm font-semibold text-[#1F2937] shadow-[0_2px_8px_rgba(15,23,42,0.12)]">
             <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E] shrink-0" />
             Dispo
           </span>
