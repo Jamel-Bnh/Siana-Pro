@@ -40,11 +40,11 @@ const ICON_THEME_BY_KEY: Record<ServiceKey, IconTheme> = {
     iconColorClass: "text-[#7c3aed]",
     iconBgClass: "bg-[#f5efff]",
   },
-  bricolage: {
+  menuiserie: {
     iconColorClass: "text-[#0f766e]",
     iconBgClass: "bg-[#e7fbf8]",
   },
-  jardinage: {
+  serrurerie: {
     iconColorClass: "text-[#16a34a]",
     iconBgClass: "bg-[#e9f9ef]",
   },
