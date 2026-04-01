@@ -36,37 +36,37 @@ export function ConversationSidebar({
         mobileConversationOpen ? "hidden md:flex" : "flex",
       )}
     >
-      <div className="border-b border-[#f1e7df] px-5 pb-5 pt-6 md:px-6 md:pb-6 md:pt-7 lg:px-7">
-        <h1 className="text-[28px] font-extrabold tracking-[-0.04em] text-[#221712] md:text-[30px]">
+      <div className="border-b border-[#f1e7df] px-4 pb-4 pt-4 md:px-5 md:pb-5 md:pt-5 lg:px-6">
+        <h1 className="text-[24px] font-extrabold tracking-[-0.04em] text-[#221712] md:text-[26px]">
           Vos Discussions
         </h1>
 
-        <div className="relative mt-5 md:mt-6">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#b47145] md:left-4.5 md:h-5.5 md:w-5.5" />
+        <div className="relative mt-3 md:mt-4">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#b47145] md:h-5 md:w-5" />
           <input
             type="search"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
             placeholder="Rechercher un artisan..."
-            className="h-12.5 w-full rounded-3xl border border-[#f2ebe3] bg-[#fbf7f4] pl-12 pr-4 text-[15px] text-[#2c211c] placeholder:text-[#b67447] md:h-13 md:rounded-3xl md:pl-13 md:pr-5 md:text-[16px]"
+            className="h-11 w-full rounded-2xl border border-[#f2ebe3] bg-[#fbf7f4] pl-10 pr-3 text-[14px] text-[#2c211c] placeholder:text-[#b67447] md:h-12 md:pl-11 md:pr-4 md:text-[15px]"
           />
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-3 py-3 md:px-4">
+      <div className="flex-1 overflow-y-auto px-2.5 py-2.5 md:px-3 md:py-3">
         {creatingConversation ? (
-          <div className="mx-1 mb-3 flex items-center gap-3 rounded-3xl border border-[#f1e2d8] bg-white px-4 py-3 text-sm text-[#7f5f4d]">
-            <LoaderCircle className="h-4 w-4 animate-spin text-[#f06924]" />
+          <div className="mx-1 mb-2 flex items-center gap-2 rounded-2xl border border-[#f1e2d8] bg-white px-3 py-2 text-xs text-[#7f5f4d]">
+            <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#f06924]" />
             Ouverture de la conversation...
           </div>
         ) : null}
 
         {conversationsLoading ? (
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="mx-1 h-20 animate-pulse rounded-3xl bg-[#f5ede7]"
+                className="mx-1 h-16 animate-pulse rounded-2xl bg-[#f5ede7]"
               />
             ))}
           </div>

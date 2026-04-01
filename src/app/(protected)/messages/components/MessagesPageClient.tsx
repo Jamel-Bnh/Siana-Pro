@@ -6,8 +6,8 @@ import { CircleAlert } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import Navbar from "@/components/navigation/Navbar";
-import { ConversationSidebar } from "./chat/ConversationSidebar";
-import { ConversationThread } from "./chat/ConversationThread";
+import { ConversationSidebar } from "./chat/sidebar/ConversationSidebar";
+import { ConversationThread } from "./chat/conversationthread/ConversationThread";
 import { useChat } from "../hooks/useChat";
 
 export default function MessagesPageClient() {

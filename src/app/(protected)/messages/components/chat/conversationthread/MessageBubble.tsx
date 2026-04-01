@@ -11,7 +11,7 @@ import {
 } from "@/lib/chat/helpers";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "@/types/chat";
-import { formatMessageTime } from "./formatters";
+import { formatMessageTime } from "../formatters";
 
 type MessageBubbleProps = {
   message: ChatMessage;
@@ -32,7 +32,7 @@ export function MessageBubble({
     <div className={cn("flex w-full", own ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "flex max-w-[90%] items-end gap-3 md:max-w-[76%]",
+          "flex max-w-[84%] items-end gap-2 md:max-w-[68%]",
           own ? "flex-row-reverse" : "flex-row",
         )}
       >
@@ -40,34 +40,37 @@ export function MessageBubble({
           <img
             src={avatarUrl}
             alt={displayName}
-            className="h-8 w-8 shrink-0 rounded-full object-cover"
+            className="h-6 w-6 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <div className="h-8 w-8 shrink-0" />
+          <div className="h-6 w-6 shrink-0" />
         )}
 
         <div className={cn("min-w-0", own ? "text-right" : "text-left")}>
           <div
             className={cn(
-              "rounded-[18px] px-5 py-4",
+              "rounded-xl px-3.5 py-2",
               own
-                ? "rounded-br-[8px] bg-[#ff6908] text-white"
-                : "rounded-bl-[8px] border border-[#eee4db] bg-white text-[#2b1f19] shadow-[0_2px_8px_rgba(38,25,18,0.06)]",
+                ? "rounded-br-sm bg-[#ff6908] text-white"
+                : "rounded-bl-sm border border-[#eee4db] bg-white text-[#2b1f19] shadow-[0_2px_8px_rgba(38,25,18,0.06)]",
             )}
           >
             {hasImage ? (
-              <div className="overflow-hidden rounded-[12px] bg-black/10">
+              <div className="overflow-hidden rounded-xl bg-black/10">
                 <img
                   src={resolveChatMediaUrl(message.media_url)}
                   alt={message.content || "Image envoyée"}
-                  className="max-h-[18rem] w-full object-cover"
+                  className="max-h-64 w-full object-cover"
                 />
               </div>
             ) : null}
 
             {message.content ? (
               <p
-                className={cn("text-[16px] leading-7", hasImage ? "mt-3" : "")}
+                className={cn(
+                  "text-[13px] leading-5 md:text-[14px]",
+                  hasImage ? "mt-2" : "",
+                )}
               >
                 {message.content}
               </p>
@@ -76,12 +79,12 @@ export function MessageBubble({
 
           <div
             className={cn(
-              "mt-1 flex items-center gap-1.5 px-1 text-[11px] text-[#bf7d55]",
+              "mt-0.5 flex items-center gap-1 px-1 text-[9px] text-[#bf7d55]",
               own ? "justify-end" : "justify-start",
             )}
           >
             <span>{formatMessageTime(message.created_at)}</span>
-            {own ? <CheckCheck className="h-3.5 w-3.5" /> : null}
+            {own ? <CheckCheck className="h-3 w-3" /> : null}
           </div>
         </div>
       </div>

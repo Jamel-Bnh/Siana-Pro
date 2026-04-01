@@ -12,7 +12,11 @@ import {
   Phone,
 } from "lucide-react";
 
-import { getChatUserAvatarUrl, getConversationTitle, isOwnMessage } from "@/lib/chat/helpers";
+import {
+  getChatUserAvatarUrl,
+  getConversationTitle,
+  isOwnMessage,
+} from "@/lib/chat/helpers";
 import { cn } from "@/lib/utils";
 import type { ChatConversationSummary, ChatMessage } from "@/types/chat";
 import { ChatComposer } from "./ChatComposer";
@@ -21,7 +25,7 @@ import {
   formatDayLabel,
   formatPresenceLabel,
   getConversationContext,
-} from "./formatters";
+} from "../formatters";
 import { MessageBubble } from "./MessageBubble";
 
 type ConversationThreadProps = {
@@ -98,39 +102,39 @@ export function ConversationThread({
         <EmptyThread />
       ) : (
         <>
-          <header className="shrink-0 border-b border-[#ede3da] bg-[#fffdfb] px-4 py-4 md:px-6 lg:px-8">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex min-w-0 items-center gap-3">
+          <header className="shrink-0 border-b border-[#ede3da] bg-[#fffdfb] px-2.5 py-2 md:px-3 md:py-2.5 lg:px-4">
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={onCloseMobileConversation}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#f1e2d8] bg-[#fff7f1] text-[#bf7242] md:hidden"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#f1e2d8] bg-[#fff7f1] text-[#bf7242] md:hidden"
                   aria-label="Retour à la liste"
                 >
-                  <ArrowLeft className="h-4 w-4" />
+                  <ArrowLeft className="h-3 w-3" />
                 </button>
 
                 <div className="relative shrink-0">
                   <img
                     src={getChatUserAvatarUrl(activeConversation.counterpart)}
                     alt={getConversationTitle(activeConversation)}
-                    className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12 lg:h-13 lg:w-13"
+                    className="h-9 w-9 rounded-full object-cover md:h-10 md:w-10"
                   />
                   {activeConversation.presence?.is_online ? (
-                    <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#39b36b]" />
+                    <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border border-white bg-[#39b36b]" />
                   ) : null}
                 </div>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <h2 className="truncate text-[17px] font-bold text-[#221712] md:text-[18px]">
+                  <div className="flex items-center gap-1">
+                    <h2 className="truncate text-[14px] font-bold text-[#221712] md:text-[15px]">
                       {getConversationTitle(activeConversation)}
                     </h2>
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-[#3f82ff] text-[10px] font-bold text-[#3f82ff] md:h-5 md:w-5 md:text-[11px]">
+                    <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#3f82ff] text-[8px] font-bold text-[#3f82ff] md:h-4 md:w-4 md:text-[9px]">
                       ✓
                     </span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[13px] md:text-[14px]">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] md:text-[11px]">
                     <span
                       className={cn(
                         "font-medium",
@@ -149,27 +153,27 @@ export function ConversationThread({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 md:gap-3">
+              <div className="flex items-center gap-1 md:gap-1.5">
                 <button
                   type="button"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#ff6a00] transition hover:bg-[#fff3eb] md:h-10 md:w-10"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#ff6a00] transition hover:bg-[#fff3eb] md:h-8 md:w-8"
                   aria-label="Appeler"
                 >
-                  <Phone className="h-4 w-4 md:h-5 md:w-5" />
+                  <Phone className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#af7144] transition hover:bg-[#fff3eb] md:h-10 md:w-10"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#af7144] transition hover:bg-[#fff3eb] md:h-8 md:w-8"
                   aria-label="Informations"
                 >
-                  <Info className="h-4 w-4 md:h-5 md:w-5" />
+                  <Info className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#af7144] transition hover:bg-[#fff3eb] md:h-10 md:w-10"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#af7144] transition hover:bg-[#fff3eb] md:h-8 md:w-8"
                   aria-label="Plus d'actions"
                 >
-                  <MoreVertical className="h-4 w-4 md:h-5 md:w-5" />
+                  <MoreVertical className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -178,15 +182,15 @@ export function ConversationThread({
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
-            className="min-h-0 flex-1 overflow-y-auto bg-[#f5f0eb] px-4 py-5 md:px-8 md:py-6 lg:px-12 xl:px-14"
+            className="min-h-0 flex-1 overflow-y-auto bg-[#f5f0eb] px-2.5 py-3 md:px-4 md:py-4 lg:px-6 xl:px-7"
           >
             {messagesLoading ? (
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={index}
                     className={cn(
-                      "h-18 w-56 animate-pulse rounded-[18px] bg-white/70",
+                      "h-13 w-48 animate-pulse rounded-2xl bg-white/70",
                       index % 2 === 0 ? "" : "ml-auto",
                     )}
                   />
@@ -195,15 +199,15 @@ export function ConversationThread({
             ) : (
               <>
                 {hasOlderMessages ? (
-                  <div className="mb-6 flex justify-center">
+                  <div className="mb-3 flex justify-center">
                     <button
                       type="button"
                       disabled={loadingOlder}
                       onClick={() => void loadOlderMessages()}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#ecdccf] bg-white px-4 py-2 text-sm font-medium text-[#8a6d59] transition hover:bg-[#fff7f1] disabled:cursor-wait disabled:opacity-70"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#ecdccf] bg-white px-2.5 py-1 text-[11px] font-medium text-[#8a6d59] transition hover:bg-[#fff7f1] disabled:cursor-wait disabled:opacity-70"
                     >
                       {loadingOlder ? (
-                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                        <LoaderCircle className="h-3 w-3 animate-spin" />
                       ) : null}
                       Charger les anciens messages
                     </button>
@@ -211,7 +215,7 @@ export function ConversationThread({
                 ) : null}
 
                 <AnimatePresence initial={false}>
-                  <motion.div layout className="space-y-6">
+                  <motion.div layout className="space-y-4">
                     {messages.map((message, index) => {
                       const previousMessage = messages[index - 1];
                       const dayKey = new Date(
@@ -252,7 +256,7 @@ export function ConversationThread({
                         >
                           {shouldShowDay ? (
                             <div className="flex justify-center">
-                              <span className="rounded-full bg-[#e8e5e6] px-5 py-2 text-[13px] font-medium text-[#ae7449] md:text-[14px]">
+                              <span className="rounded-full bg-[#e8e5e6] px-3 py-1 text-[11px] font-medium text-[#ae7449] md:text-[12px]">
                                 {formatDayLabel(message.created_at)}
                               </span>
                             </div>
