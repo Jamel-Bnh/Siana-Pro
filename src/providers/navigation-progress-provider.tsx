@@ -138,42 +138,25 @@ export default function NavigationProgressProvider({
       anchor: HTMLAnchorElement,
       event: MouseEvent,
     ) => {
-      if (event.button !== 0 || isModifiedEvent(event)) {
-        return false;
-      }
-
-      if (anchor.target && anchor.target !== "_self") {
-        return false;
-      }
-
-      if (anchor.hasAttribute("download") || anchor.dataset.noLoader === "true") {
-        return false;
-      }
+      if (event.button !== 0 || isModifiedEvent(event)) return false;
+      if (anchor.target && anchor.target !== "_self") return false;
+      if (anchor.hasAttribute("download") || anchor.dataset.noLoader === "true") return false;
 
       const href = anchor.getAttribute("href");
-      if (!href || href.startsWith("#")) {
-        return false;
-      }
+      if (!href || href.startsWith("#")) return false;
 
       const url = new URL(anchor.href, window.location.href);
-
-      if (url.origin !== window.location.origin) {
-        return false;
-      }
+      if (url.origin !== window.location.origin) return false;
 
       return !isSameRoute(url);
     };
 
     const handleDocumentClick = (event: MouseEvent) => {
       const target = event.target;
-      if (!(target instanceof Element)) {
-        return;
-      }
+      if (!(target instanceof Element)) return;
 
       const anchor = target.closest("a");
-      if (!(anchor instanceof HTMLAnchorElement)) {
-        return;
-      }
+      if (!(anchor instanceof HTMLAnchorElement)) return;
 
       if (shouldTrackAnchor(anchor, event)) {
         start();
@@ -181,10 +164,7 @@ export default function NavigationProgressProvider({
     };
 
     const shouldTrackHistoryUrl = (url: string | URL | null | undefined) => {
-      if (!url) {
-        return false;
-      }
-
+      if (!url) return false;
       const nextUrl = new URL(url.toString(), window.location.href);
       return nextUrl.origin === window.location.origin && !isSameRoute(nextUrl);
     };
@@ -193,19 +173,19 @@ export default function NavigationProgressProvider({
     const originalReplaceState = window.history.replaceState.bind(window.history);
 
     window.history.pushState = function pushState(data, unused, url) {
-      if (shouldTrackHistoryUrl(url)) {
-        start();
-      }
-
       originalPushState(data, unused, url);
+      // Defer setState calls so they don't run inside React's useInsertionEffect
+      if (shouldTrackHistoryUrl(url)) {
+        queueMicrotask(start);
+      }
     };
 
     window.history.replaceState = function replaceState(data, unused, url) {
-      if (shouldTrackHistoryUrl(url)) {
-        start();
-      }
-
       originalReplaceState(data, unused, url);
+      // Defer setState calls so they don't run inside React's useInsertionEffect
+      if (shouldTrackHistoryUrl(url)) {
+        queueMicrotask(start);
+      }
     };
 
     const handlePopState = () => {
@@ -224,19 +204,16 @@ export default function NavigationProgressProvider({
   }, [start]);
 
   const value = useMemo(
-    () => ({
-      done,
-      start,
-    }),
+    () => ({ done, start }),
     [done, start],
   );
 
   return (
     <NavigationProgressContext.Provider value={value}>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px]">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-100 h-0.75">
         <div
           aria-hidden="true"
-          className="h-full origin-left rounded-r-full bg-gradient-to-r from-[#1D4ED8] via-[#3B82F6] to-[#F28C28] shadow-[0_0_18px_rgba(37,99,235,0.55)] transition-[transform,opacity] duration-200 ease-out"
+          className="h-full origin-left rounded-r-full bg-linear-to-r from-[#1D4ED8] via-[#3B82F6] to-[#F28C28] shadow-[0_0_18px_rgba(37,99,235,0.55)] transition-[transform,opacity] duration-200 ease-out"
           style={{
             opacity: visible ? 1 : 0,
             transform: `scaleX(${progress / 100})`,
