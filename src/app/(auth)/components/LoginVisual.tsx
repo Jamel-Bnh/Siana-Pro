@@ -1,16 +1,76 @@
 import Image from "next/image";
 
+const avatars = [
+  { src: "/avatar1.jpg", alt: "Professional 1" },
+  { src: "/avatar2.jpg", alt: "Professional 2" },
+  { src: "/avatar3.jpg", alt: "Professional 3" },
+];
+
 export default function LoginVisual() {
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {/* Login side visual */}
+      {/* Background image */}
       <Image
         src="/login.png"
         alt="Professionnel de la maintenance"
         fill
-        className="object-cover"
+        className=""
         priority
       />
+
+      {/* Dark gradient overlay for readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+
+      {/* Content overlay */}
+      <div className="absolute inset-0 flex flex-col justify-end p-8 pb-10">
+        {/* Heading */}
+        <h1 className="text-white font-bold text-[70px] w-[70%] leading-tight mb-4 drop-shadow-lg">
+          Développez votre activité avec Siana Pro
+        </h1>
+
+        {/* Subheading */}
+        <p className="text-white/85 text-xl leading-relaxed mb-6 max-w-xl">
+          Rejoignez la plus grande communauté de professionnels de la
+          maintenance en Tunisie. Trouvez des clients, gérez vos chantiers et
+          soyez payé en toute sécurité.
+        </p>
+
+        {/* Social proof row */}
+        <div className="flex items-center gap-3">
+          {/* Stacked avatars */}
+          <div className="flex items-center">
+            {avatars.map((avatar, i) => (
+              <div
+                key={i}
+                className="relative w-9 h-9 rounded-full border-2 border-white overflow-hidden"
+                style={{
+                  marginLeft: i === 0 ? 0 : -10,
+                  zIndex: avatars.length - i,
+                }}
+              >
+                <Image
+                  src={avatar.src}
+                  alt={avatar.alt}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ))}
+            {/* +2k badge */}
+            <div
+              className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white border-2 border-white text-xs font-bold text-gray-800"
+              style={{ marginLeft: -10, zIndex: 0 }}
+            >
+              +2k
+            </div>
+          </div>
+
+          {/* Label */}
+          <span className="text-white/90 text-sm font-medium">
+            Professionnels nous font confiance
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
