@@ -17,7 +17,7 @@ export default function ArtisanProfileNavbar() {
 
   return (
     <header className="w-full border-b border-[#e7e9ee] bg-white">
-      <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 py-3 lg:px-8">
+      <div className="mx-auto flex w-full max-w-330 items-center justify-between px-6 py-3 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
           <Image
             src="/Container%20(1).png"

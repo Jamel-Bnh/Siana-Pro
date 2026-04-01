@@ -80,7 +80,7 @@ export default function ProtectedArtisanProfilePage() {
     <div className="min-h-screen bg-[#f4f6fb]">
       <ArtisanProfileNavbar />
 
-      <main className="mx-auto w-full max-w-[1320px] px-4 py-6 lg:px-8">
+      <main className="mx-auto w-full max-w-330 px-4 py-6 lg:px-8">
         <nav className="mb-4 text-sm text-[#6b7da0]">
           <Link href="/" className="hover:text-[#2a5acb]">Accueil</Link>
           <span className="mx-2">/</span>
