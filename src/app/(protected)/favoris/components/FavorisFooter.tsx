@@ -8,7 +8,7 @@ interface FavorisFooterProps {
 export default function FavorisFooter({ }: FavorisFooterProps) {
   return (
     <footer className="bg-[#ffffff] text-[#a16f4e]">
-      <div className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-10">
+      <div className="w-full px-6 py-12 lg:px-10">
 
         {/* Nav links */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[15px]">

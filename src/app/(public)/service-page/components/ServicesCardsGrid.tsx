@@ -71,7 +71,7 @@ export default function ServicesCardsGrid({ loading, cards }: ServicesCardsGridP
             </div>
 
             <Link
-              href={`/service-page?category_id=${card.categoryId}`}
+              href={`/artisans?category_id=${card.categoryId}`}
               className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#EAF0FF] text-sm font-semibold text-[#1D4ED8] hover:bg-[#DBE6FF]"
             >
               En savoir plus

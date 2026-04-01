@@ -4,14 +4,37 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useFetchCategories } from "../hooks/fetchCategories";
 import CategoryCard from "./CategoryCard";
+import {
+  categoryIcons,
+  categoryImages,
+  categoryLabels,
+  fallbackCategories,
+  fallbackDescriptions,
+  resolveServiceKey,
+} from "../../service-page/components/services-catalog";
 
 export default function CategoriesSection() {
-  const { categories, loading } = useFetchCategories();
-  const categoriesList = categories ?? [];
+  const { categories } = useFetchCategories();
+  const categoriesList =
+    (categories && categories.length > 0 ? categories : fallbackCategories).map(
+      (category) => {
+        const key = resolveServiceKey(`${category.slug} ${category.name}`);
+        const originalName = category.name?.trim() || "";
+        const displayName =
+          key === "autre"
+            ? (originalName || categoryLabels.autre)
+            : categoryLabels[key];
 
-  if (loading) {
-    return null;
-  }
+        return {
+          ...category,
+          name: displayName,
+          icon: categoryIcons[key] || category.icon?.trim() || "",
+          image: categoryImages[key] || category.image?.trim() || "",
+          description:
+            category.description?.trim() || fallbackDescriptions[key] || "",
+        };
+      },
+    );
 
   return (
     <section className="py-16 lg:py-20 bg-[#F8F8FC]">

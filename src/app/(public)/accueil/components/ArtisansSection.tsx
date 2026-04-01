@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
-import { redirectToLoginWithReturn, isFavoriteAuthError, setArtisanFavorite } from "@/lib/favorite-artisans";
 import type { PublicArtisan } from "@/types/public-services";
 
 type ApiListResponse<T> = {
@@ -71,40 +70,7 @@ export default function ArtisansSection() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const [favoriteOverrides, setFavoriteOverrides] = useState<Record<number, boolean>>({});
-  const [favoriteBusy, setFavoriteBusy] = useState<Record<number, boolean>>({});
-
-  const resolvedArtisans = useMemo(() => {
-    return artisans.map((artisan) => ({
-      ...artisan,
-      is_favorite: favoriteOverrides[artisan.id] ?? Boolean(artisan.is_favorite),
-    }));
-  }, [artisans, favoriteOverrides]);
-
-  async function handleToggleFavorite(artisanId: number, nextValue: boolean) {
-    setFavoriteBusy((prev) => ({ ...prev, [artisanId]: true }));
-    setFavoriteOverrides((prev) => ({ ...prev, [artisanId]: nextValue }));
-
-    try {
-      await setArtisanFavorite(artisanId, nextValue);
-    } catch (error) {
-      setFavoriteOverrides((prev) => {
-        const rollback = { ...prev };
-        delete rollback[artisanId];
-        return rollback;
-      });
-
-      if (isFavoriteAuthError(error)) {
-        redirectToLoginWithReturn();
-      }
-    } finally {
-      setFavoriteBusy((prev) => {
-        const next = { ...prev };
-        delete next[artisanId];
-        return next;
-      });
-    }
-  }
+  const resolvedArtisans = useMemo(() => artisans, [artisans]);
 
   return (
     <section className="py-16 lg:py-20 bg-gray-50">
@@ -141,26 +107,11 @@ export default function ArtisansSection() {
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Services varies";
                 const avatarColor = getAvatarColor(artisan.name);
-                const isFavorite = Boolean(artisan.is_favorite);
                 return (
                   <div
                     key={artisan.id}
                     className="relative bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow flex flex-col"
                   >
-                    <button
-                      type="button"
-                      onClick={() => void handleToggleFavorite(artisan.id, !isFavorite)}
-                      disabled={Boolean(favoriteBusy[artisan.id])}
-                      className={`absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-orange-100 bg-white shadow-sm ${
-                        favoriteBusy[artisan.id] ? "cursor-wait opacity-70" : "hover:scale-105"
-                      } transition-transform`}
-                      aria-label={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
-                    >
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? "#ff6b00" : "none"} stroke={isFavorite ? "#ff6b00" : "#94A3B8"} strokeWidth="1.8" aria-hidden="true">
-                        <path d="M12 20.25l-1.45-1.32C5.4 14.26 2 11.17 2 7.36 2 4.28 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.28 22 7.36c0 3.81-3.4 6.9-8.55 11.58L12 20.25z" />
-                      </svg>
-                    </button>
-
                     <div className="flex items-start justify-between mb-4">
                       {artisan.avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element

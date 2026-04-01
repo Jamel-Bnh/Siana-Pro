@@ -97,13 +97,25 @@ export function normalizeText(value: string): string {
 export function resolveServiceKey(value: string): ServiceKey {
   const normalized = normalizeText(value);
 
-  if (normalized.includes("plomb")) return "plomberie";
+  if (normalized.includes("plomb") || normalized.includes("plumber") || normalized.includes("plumbing")) {
+    return "plomberie";
+  }
+
   if (normalized.includes("elect")) return "electricite";
-  if (normalized.includes("clim")) return "climatisation";
-  if (normalized.includes("peint")) return "peinture";
+
+  if (normalized.includes("clim") || normalized.includes("hvac") || normalized.includes("air condition")) {
+    return "climatisation";
+  }
+
+  if (normalized.includes("peint") || normalized.includes("paint") || normalized.includes("painter")) {
+    return "peinture";
+  }
 
   if (
     normalized.includes("menuis") ||
+    normalized.includes("carpent") ||
+    normalized.includes("lock") ||
+    normalized.includes("serru") ||
     normalized.includes("bricol") ||
     normalized.includes("renov") ||
     normalized.includes("meubl")
@@ -112,6 +124,7 @@ export function resolveServiceKey(value: string): ServiceKey {
   }
 
   if (
+    normalized.includes("garden") ||
     normalized.includes("jardin") ||
     normalized.includes("pelouse") ||
     normalized.includes("haie")

@@ -1,12 +1,16 @@
 "use client";
 
 import { Suspense } from "react";
+import { useRouter } from "next/navigation";
 import { useProfile } from "./hooks/useProfile";
+import ProfileNavBar from "./components/ProfileNavBar";
 import ProfileSidebar from "./components/ProfileSidebar";
 import AvatarUploader from "./components/AvatarUploader";
 import ProfileForm from "./components/ProfileForm";
+import { logoutAction } from "@/app/(auth)/actions";
 
 function ProfilePageInner() {
+  const router = useRouter();
   const {
     profile,
     loading,
@@ -14,6 +18,7 @@ function ProfilePageInner() {
     locationsLoading,
     saveStatus,
     saveError,
+    unreadCount,
     updateProfile,
     uploadAvatar,
     removeAvatar,
@@ -42,39 +47,53 @@ function ProfilePageInner() {
     void refetchProfile();
   }
 
+  async function handleLogout() {
+    await logoutAction();
+    router.replace("/login");
+    router.refresh();
+  }
+
   return (
-    <div className="flex gap-8 items-start max-w-[1400px] mx-auto">
-      {/* Sidebar */}
-      <ProfileSidebar profile={profile} loading={loading} />
+    <div className="min-h-screen bg-[#f4f6fb]">
+      <ProfileNavBar
+        profile={profile}
+        unreadCount={unreadCount}
+        onLogout={handleLogout}
+      />
 
-      {/* Main content */}
-      <main className="flex-1 min-w-0">
-        <h1 className="text-2xl font-bold text-gray-900 mb-1">
-          Informations Personnelles
-        </h1>
-        <p className="text-gray-500 text-sm mb-8">
-          Gérez vos informations personnelles et vos préférences de contact.
-        </p>
+      <div className="flex gap-8 items-start max-w-350 mx-auto px-4 lg:px-8 py-6">
+        {/* Sidebar */}
+        <ProfileSidebar profile={profile} loading={loading} />
 
-        <ProfileForm
-          profile={profile}
-          loading={loading}
-          districts={districts}
-          locationsLoading={locationsLoading}
-          saveStatus={saveStatus}
-          saveError={saveError}
-          onSave={handleSave}
-          onCancel={handleCancel}
-          avatarSection={
-            <AvatarUploader
-              avatar={profile?.avatar}
-              name={profile?.names || profile?.username || ""}
-              onUpload={uploadAvatar}
-              onRemove={removeAvatar}
-            />
-          }
-        />
-      </main>
+        {/* Main content */}
+        <main className="flex-1 min-w-0">
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">
+            Informations Personnelles
+          </h1>
+          <p className="text-gray-500 text-sm mb-8">
+            Gérez vos informations personnelles et vos préférences de contact.
+          </p>
+
+          <ProfileForm
+            profile={profile}
+            loading={loading}
+            districts={districts}
+            locationsLoading={locationsLoading}
+            saveStatus={saveStatus}
+            saveError={saveError}
+            onSave={handleSave}
+            onCancel={handleCancel}
+            avatarSection={
+              <AvatarUploader
+                avatar={profile?.avatar}
+                name={profile?.names || profile?.username || ""}
+                onUpload={uploadAvatar}
+                onRemove={removeAvatar}
+              />
+            }
+          />
+        </main>
+      </div>
     </div>
   );
 }

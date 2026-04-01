@@ -94,7 +94,7 @@ function FavorisPageInner() {
       )}
 
       <main className="flex-1">
-        <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10">
+        <div className="w-full px-6 py-10 lg:px-10">
 
           {/* Header row */}
           <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">

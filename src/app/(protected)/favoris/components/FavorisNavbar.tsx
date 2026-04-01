@@ -22,7 +22,7 @@ export default function FavorisNavbar({
 
   return (
     <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex w-full max-w-390 items-center gap-6 px-6 py-3 lg:px-10">
+      <div className="flex w-full items-center gap-6 px-6 py-3 lg:px-10">
         {/* Logo — far left */}
         <Link href="/" className="flex items-center gap-2.5">
           <Image
