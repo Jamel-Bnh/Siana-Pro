@@ -1,10 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { isAuthenticated } from "@/lib/auth";
-import { SessionUserProvider } from "@/components/auth/SessionUserProvider";
-import PageContainer from "@/components/layout/PageContainer";
-import Navbar from "@/components/navigation/Navbar";
 import { getCurrentSessionUser } from "@/lib/auth-session";
+import { SessionUserProvider } from "@/components/auth/SessionUserProvider";
 
 export default async function ProtectedLayout({
   children,
@@ -17,9 +14,11 @@ export default async function ProtectedLayout({
 
   return (
     <SessionUserProvider user={user}>
-      <div className="min-h-screen bg-gray-50">
-        <Navbar />
-        <PageContainer className="py-8">{children}</PageContainer>
+      {/* Global Navbar is rendered by the root layout — no second Navbar here */}
+      <div className="min-h-screen bg-[#f4f6fb]">
+        <div className="w-full px-6 lg:px-10 py-8">
+          {children}
+        </div>
       </div>
     </SessionUserProvider>
   );
