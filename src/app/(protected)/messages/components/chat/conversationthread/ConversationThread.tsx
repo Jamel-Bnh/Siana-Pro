@@ -130,9 +130,6 @@ export function ConversationThread({
                     <h2 className="truncate text-[14px] font-bold text-[#221712] md:text-[15px]">
                       {getConversationTitle(activeConversation)}
                     </h2>
-                    <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#3f82ff] text-[8px] font-bold text-[#3f82ff] md:h-4 md:w-4 md:text-[9px]">
-                      ✓
-                    </span>
                   </div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] md:text-[11px]">
                     <span
@@ -154,13 +151,6 @@ export function ConversationThread({
               </div>
 
               <div className="flex items-center gap-1 md:gap-1.5">
-                <button
-                  type="button"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#ff6a00] transition hover:bg-[#fff3eb] md:h-8 md:w-8"
-                  aria-label="Appeler"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                </button>
                 <button
                   type="button"
                   className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#af7144] transition hover:bg-[#fff3eb] md:h-8 md:w-8"
