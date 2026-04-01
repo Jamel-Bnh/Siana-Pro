@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { label: "Profil", href: "/profile", icon: User, badge: null },
   {
     label: "Messages",
-    href: "/profile/messages",
+    href: "/messages",
     icon: MessageSquare,
     badge: 2,
   },
