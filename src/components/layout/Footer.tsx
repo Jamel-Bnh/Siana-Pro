@@ -1,7 +1,19 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 
-const serviceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
+import { apiClient } from "@/lib/api-client";
+import type { ApiListResponse, PublicCategory } from "@/types/public-services";
+
+const fallbackServiceLinks = [
+  { label: "Plomberie", href: "/service-page" },
+  { label: "Électricité", href: "/service-page" },
+  { label: "Climatisation", href: "/service-page" },
+  { label: "Peinture", href: "/service-page" },
+  { label: "Jardinage", href: "/service-page" },
+];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
@@ -16,7 +28,35 @@ const supportLinks = [
   { label: "Sécurité", href: "/securite" },
 ];
 
+async function fetchCategories(): Promise<PublicCategory[]> {
+  const res = await apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category");
+  const { data, status } = res.data;
+  return status === "success" && Array.isArray(data) ? data : [];
+}
+
 export default function Footer() {
+  const { data: categories = [] } = useQuery({
+    queryKey: ["public", "categories", "footer"],
+    queryFn: fetchCategories,
+    staleTime: 10 * 60 * 1000,
+  });
+
+  const serviceLinks =
+    categories.length > 0
+      ? [...categories]
+          .sort((a, b) => {
+            if (a.position !== b.position) {
+              return a.position - b.position;
+            }
+            return a.name.localeCompare(b.name, "fr");
+          })
+          .slice(0, 6)
+          .map((category) => ({
+            label: category.name,
+            href: `/service-page?category_id=${category.id}`,
+          }))
+      : fallbackServiceLinks;
+
   return (
     <footer className="bg-white text-gray-600">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
@@ -55,10 +95,10 @@ export default function Footer() {
           <div>
             <h4 className="text-gray-900 font-semibold text-sm mb-4">Services</h4>
             <ul className="space-y-2.5">
-              {serviceLinks.map((s) => (
-                <li key={s}>
-                  <Link href="/service-page" className="text-gray-500 text-sm hover:text-blue-600 transition-colors">
-                    {s}
+              {serviceLinks.map((serviceLink) => (
+                <li key={serviceLink.label}>
+                  <Link href={serviceLink.href} className="text-gray-500 text-sm hover:text-blue-600 transition-colors">
+                    {serviceLink.label}
                   </Link>
                 </li>
               ))}

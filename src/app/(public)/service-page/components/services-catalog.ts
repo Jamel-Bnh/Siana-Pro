@@ -22,7 +22,7 @@ export type ServiceCard = {
 
 export const categoryLabels: Record<ServiceKey, string> = {
   plomberie: "Plomberie",
-  electricite: "Electricite",
+  electricite: "Électricité",
   climatisation: "Climatisation",
   peinture: "Peinture",
   bricolage: "Bricolage",
@@ -69,7 +69,7 @@ export const categoryIcons: Record<ServiceKey, string | null> = {
 
 export const fallbackCategories: PublicCategory[] = [
   { id: 1, name: "Plomberie", slug: "plomberie", icon: "", image: "", description: "", position: 1, status: "active" },
-  { id: 2, name: "Electricite", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
+  { id: 2, name: "Électricité", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
   { id: 3, name: "Climatisation", slug: "climatisation", icon: "", image: "", description: "", position: 3, status: "active" },
   { id: 4, name: "Peinture", slug: "peinture", icon: "", image: "", description: "", position: 4, status: "active" },
   { id: 5, name: "Bricolage", slug: "bricolage", icon: "", image: "", description: "", position: 5, status: "active" },
@@ -78,7 +78,7 @@ export const fallbackCategories: PublicCategory[] = [
 
 export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name" | "description">> = {
   plomberie: { name: "Plomberie", description: fallbackDescriptions.plomberie },
-  electricite: { name: "Electricite", description: fallbackDescriptions.electricite },
+  electricite: { name: "Électricité", description: fallbackDescriptions.electricite },
   climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
   peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
   bricolage: { name: "Bricolage", description: fallbackDescriptions.bricolage },

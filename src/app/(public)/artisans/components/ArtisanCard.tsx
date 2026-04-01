@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
+import Link from "next/link";
+
 interface ArtisanCardProps {
   id: number;
   coverImage?: string;
@@ -156,9 +158,12 @@ export default function ArtisanCard({
               {priceFrom.toLocaleString("fr-TN")} TND
             </p>
           </div>
-          <button className="h-9.5 min-w-25 rounded-xl bg-[#E7ECF8] px-4 text-[15px] font-semibold text-[#135FDD] transition-colors hover:bg-[#DCE5F7]">
+          <Link
+            href={`/artisans/${id}`}
+            className="inline-flex h-9.5 min-w-25 items-center justify-center rounded-xl bg-[#E7ECF8] px-4 text-[15px] font-semibold text-[#135FDD] transition-colors hover:bg-[#DCE5F7]"
+          >
             Contacter
-          </button>
+          </Link>
         </div>
       </div>
     </article>
