@@ -24,7 +24,7 @@ const NAV_ITEMS = [
     label: "Messages",
     href: "/profile/messages",
     icon: MessageSquare,
-    badge: 0,
+    badge: 2,
   },
   {
     label: "Réservations",
@@ -46,15 +46,16 @@ const NAV_ITEMS = [
     badge: null,
   },
 ];
+
 export default function ProfileSidebar({ profile }: Props) {
   const pathname = usePathname();
 
   const firstName = profile?.names?.split(" ")[0] || profile?.username || "...";
 
   return (
-    <aside className="w-70 bg-[#F6F7F9] rounded-3xl p-6 shadow-lg flex flex-col gap-8">
+    <aside className="w-64 shrink-0 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex flex-col">
       {/* ================= WELCOME ================= */}
-      <div className="bg-[#ECEFF4] rounded-2xl p-4 flex items-center gap-3">
+      <div className="flex items-center gap-3 mb-6 px-1">
         {profile?.avatar ? (
           <Image
             src={profile.avatar}
@@ -82,7 +83,7 @@ export default function ProfileSidebar({ profile }: Props) {
       </div>
 
       {/* ================= MENU ================= */}
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1 mb-6">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -92,46 +93,48 @@ export default function ProfileSidebar({ profile }: Props) {
               key={item.href}
               href={item.href}
               className={`
-        flex items-center justify-between
-        px-5 py-3 rounded-xl transition
-        ${
-          isActive
-            ? "bg-blue-600 text-white shadow-md"
-            : "text-black hover:text-white hover:bg-blue-600"
-        }
-      `}
+                flex items-center justify-between
+                px-4 py-2.5 rounded-xl transition
+                ${
+                  isActive
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "text-gray-700 hover:bg-gray-50"
+                }
+              `}
             >
               <div className="flex items-center gap-3">
                 <Icon
-                  size={20}
+                  size={18}
                   className={isActive ? "text-white" : "text-gray-400"}
                 />
-                <span className="font-medium">{item.label}</span>
+                <span className="text-sm font-medium">{item.label}</span>
               </div>
 
-              {item.badge && (
-                <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
+              {item.badge ? (
+                <span className="bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
                   {item.badge}
                 </span>
-              )}
+              ) : null}
             </Link>
           );
         })}
       </div>
 
       {/* ================= HELP ================= */}
-      <div className="bg-linear-to-br from-blue-600 to-blue-700 rounded-2xl p-5 text-white">
-        <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center mb-3">
-          ?
+      <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-5 text-white mt-auto">
+        <div className="w-10 h-10 rounded-full bg-blue-500/60 flex items-center justify-center mb-3">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
         </div>
 
-        <p className="font-bold mb-1">Besoin d&apos;aide ?</p>
+        <p className="font-semibold text-sm mb-1">Besoin d&apos;aide ?</p>
 
-        <p className="text-sm text-blue-100 mb-4">
+        <p className="text-xs text-blue-100 mb-4">
           Contactez notre support client disponible 24/7.
         </p>
 
-        <button className="w-full bg-white text-blue-600 font-semibold py-2 rounded-xl">
+        <button className="w-full bg-white text-blue-600 font-semibold py-2 rounded-xl text-sm">
           Contacter
         </button>
       </div>

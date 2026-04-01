@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import {
   isAuthenticatedRequest,
+  getAccessTokenFromRequest,
   getRefreshTokenFromRequest,
   ACCESS_TOKEN_COOKIE,
   ACCESS_TOKEN_READABLE_COOKIE,
@@ -26,6 +27,27 @@ export async function proxy(request: NextRequest) {
   }
 
   const isAuthenticated = isAuthenticatedRequest(request);
+  const accessToken = getAccessTokenFromRequest(request);
+  const readableAccessToken = request.cookies.get(ACCESS_TOKEN_READABLE_COOKIE)?.value;
+
+  const isProduction = process.env.NODE_ENV === "production";
+  const secure = isProduction || process.env.AUTH_COOKIE_SECURE === "true";
+
+  const attachReadableAccessTokenCookie = (response: NextResponse): NextResponse => {
+    if (!accessToken || readableAccessToken === accessToken) {
+      return response;
+    }
+
+    response.cookies.set(ACCESS_TOKEN_READABLE_COOKIE, accessToken, {
+      httpOnly: false,
+      secure,
+      sameSite: "lax",
+      path: "/",
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
+
+    return response;
+  };
 
   const isProtectedRoute = isRouteMatch(pathname, PROTECTED_ROUTES);
   const isAuthRoute = isRouteMatch(pathname, AUTH_ROUTES);
@@ -41,8 +63,6 @@ export async function proxy(request: NextRequest) {
         if (ok && data.tokens) {
           // Build a response that continues to the page + sets new cookies
           const response = NextResponse.next();
-          const isProduction = process.env.NODE_ENV === "production";
-          const secure = isProduction || process.env.AUTH_COOKIE_SECURE === "true";
 
           response.cookies.set(ACCESS_TOKEN_COOKIE, data.tokens.access_token, {
             httpOnly: true,
@@ -68,7 +88,7 @@ export async function proxy(request: NextRequest) {
             maxAge: REFRESH_TOKEN_MAX_AGE,
           });
 
-          return response;
+          return attachReadableAccessTokenCookie(response);
         }
       } catch {
         // Refresh failed — fall through to redirect
@@ -85,10 +105,12 @@ export async function proxy(request: NextRequest) {
 
   // ── Redirect authenticated users away from auth routes ──
   if (isAuthRoute && isAuthenticated) {
-    return NextResponse.redirect(new URL(DEFAULT_AUTH_REDIRECT, request.url));
+    return attachReadableAccessTokenCookie(
+      NextResponse.redirect(new URL(DEFAULT_AUTH_REDIRECT, request.url)),
+    );
   }
 
-  return NextResponse.next();
+  return attachReadableAccessTokenCookie(NextResponse.next());
 }
 
 export const config = {

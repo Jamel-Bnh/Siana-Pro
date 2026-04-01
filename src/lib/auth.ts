@@ -72,6 +72,12 @@ export async function setAuthCookies(
       maxAge: ACCESS_TOKEN_MAX_AGE,
     });
 
+    cookieStore.set(ACCESS_TOKEN_READABLE_COOKIE, accessToken, {
+      ...COOKIE_BASE,
+      httpOnly: false,
+      maxAge: ACCESS_TOKEN_MAX_AGE,
+    });
+
     cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {
       ...COOKIE_BASE,
       maxAge: REFRESH_TOKEN_MAX_AGE,
@@ -87,6 +93,7 @@ export async function clearAuthCookies() {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(ACCESS_TOKEN_COOKIE);
+    cookieStore.delete(ACCESS_TOKEN_READABLE_COOKIE);
     cookieStore.delete(REFRESH_TOKEN_COOKIE);
   } catch (error) {
     if (!isCookieMutationNotAllowedError(error)) {

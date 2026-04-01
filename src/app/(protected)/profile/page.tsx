@@ -43,38 +43,37 @@ function ProfilePageInner() {
   }
 
   return (
-    <div className="flex gap-6 items-start">
+    <div className="flex gap-8 items-start max-w-[1400px] mx-auto">
       {/* Sidebar */}
       <ProfileSidebar profile={profile} loading={loading} />
 
       {/* Main content */}
       <main className="flex-1 min-w-0">
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-1">
+        <h1 className="text-2xl font-bold text-gray-900 mb-1">
           Informations Personnelles
         </h1>
-        <p className="text-gray-500 text-sm mb-6">
+        <p className="text-gray-500 text-sm mb-8">
           Gérez vos informations personnelles et vos préférences de contact.
         </p>
 
-        <div className="flex flex-col gap-5">
-          <AvatarUploader
-            avatar={profile?.avatar}
-            name={profile?.names || profile?.username || ""}
-            onUpload={uploadAvatar}
-            onRemove={removeAvatar}
-          />
-
-          <ProfileForm
-            profile={profile}
-            loading={loading}
-            districts={districts}
-            locationsLoading={locationsLoading}
-            saveStatus={saveStatus}
-            saveError={saveError}
-            onSave={handleSave}
-            onCancel={handleCancel}
-          />
-        </div>
+        <ProfileForm
+          profile={profile}
+          loading={loading}
+          districts={districts}
+          locationsLoading={locationsLoading}
+          saveStatus={saveStatus}
+          saveError={saveError}
+          onSave={handleSave}
+          onCancel={handleCancel}
+          avatarSection={
+            <AvatarUploader
+              avatar={profile?.avatar}
+              name={profile?.names || profile?.username || ""}
+              onUpload={uploadAvatar}
+              onRemove={removeAvatar}
+            />
+          }
+        />
       </main>
     </div>
   );

@@ -24,6 +24,7 @@ export interface ApiClientError {
 
 class APIClient {
   private static readonly REFRESH_ENDPOINT = "/api/auth/refresh";
+  private static readonly READABLE_ACCESS_TOKEN_COOKIE = "access_token_readable";
 
   private static authHeader(token?: string | null): Record<string, string> {
     return token ? { Authorization: `Bearer ${token}` } : {};
@@ -31,6 +32,48 @@ class APIClient {
 
   private static isBrowser(): boolean {
     return typeof window !== "undefined";
+  }
+
+  private static getReadableAccessToken(): string | null {
+    if (!this.isBrowser()) {
+      return null;
+    }
+
+    const cookies = document.cookie ? document.cookie.split(";") : [];
+    for (const cookie of cookies) {
+      const [rawName, ...rawValue] = cookie.trim().split("=");
+      if (rawName !== this.READABLE_ACCESS_TOKEN_COOKIE) {
+        continue;
+      }
+
+      const value = rawValue.join("=");
+      if (!value) {
+        return null;
+      }
+
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return value;
+      }
+    }
+
+    return null;
+  }
+
+  private static withLatestBrowserAuth(options: RequestInit): RequestInit {
+    const token = this.getReadableAccessToken();
+    if (!token) {
+      return options;
+    }
+
+    const headers = new Headers(options.headers ?? {});
+    headers.set("Authorization", `Bearer ${token}`);
+
+    return {
+      ...options,
+      headers,
+    };
   }
 
   private static canAutoRefresh(
@@ -63,9 +106,10 @@ class APIClient {
     hasRetried = false,
   ): Promise<ReturnData<T>> {
     let response: Response;
+    const requestOptions = this.withLatestBrowserAuth(options);
     try {
       response = await fetch(api + url, {
-        ...options,
+        ...requestOptions,
         credentials: "include",
       });
     } catch (error) {

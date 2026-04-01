@@ -83,7 +83,7 @@ export default function AvatarUploader({
   const busy = uploading || removing;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 flex items-center gap-6">
+    <div className="flex items-start gap-6">
       {/* Avatar preview */}
       <div className="relative shrink-0">
         <div className="w-20 h-20 rounded-full overflow-hidden bg-[#8B9E8E] border-2 border-gray-200">
@@ -111,7 +111,7 @@ export default function AvatarUploader({
       <div className="flex-1 min-w-0">
         <p className="font-bold text-gray-900 text-base mb-1">Photo de profil</p>
         <p className="text-gray-400 text-sm mb-3 leading-snug">
-          Cette photo sera visible par les prestataires. Images max 10MB.
+          Cette photo sera visible par les prestataires. PNG, JPG ou GIF (Max. 2MB).
         </p>
         {error && <p className="text-red-500 text-xs mb-2">{error}</p>}
         <div className="flex items-center gap-4">
@@ -119,7 +119,7 @@ export default function AvatarUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="px-4 py-2 border border-[rgba(17,82,212,0.1)] rounded-lg text-sm font-semibold text-blue-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="px-4 py-2 border border-[rgba(17,82,212,0.15)] rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors disabled:opacity-50"
           >
             {uploading ? "Telechargement..." : "Changer la photo"}
           </button>
@@ -129,7 +129,7 @@ export default function AvatarUploader({
               void handleRemove();
             }}
             disabled={busy || !avatar}
-            className="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors "
+            className="text-sm font-semibold text-red-500 hover:text-red-600 transition-colors"
           >
             {removing ? "Suppression..." : "Supprimer"}
           </button>

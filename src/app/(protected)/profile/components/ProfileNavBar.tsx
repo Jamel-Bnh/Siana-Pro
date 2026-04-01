@@ -1,16 +1,65 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+
+import { logoutAction } from "@/app/(auth)/actions";
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
 import type { UserProfile } from "../hooks/useProfile";
 
 interface ProfileNavBarProps {
-  profile: UserProfile | null;
-  unreadCount: number;
-  onLogout: () => void;
+  profile?: UserProfile | null;
+  unreadCount?: number;
+  onLogout?: () => void | Promise<void>;
 }
 
-export default function ProfileNavBar({ profile, unreadCount, onLogout }: ProfileNavBarProps) {
-  const displayName = profile?.names?.trim() || profile?.username || "";
-  const roleLabel   = profile?.role?.name === "partner" ? "Prestataire" : "Client Particulier";
+function getRoleLabel(role?: string): string {
+  return role === "partner" ? "Prestataire" : "Client Particulier";
+}
+
+export default function ProfileNavBar({
+  profile = null,
+  unreadCount = 0,
+  onLogout,
+}: ProfileNavBarProps) {
+  const router = useRouter();
+  const sessionUser = useSessionUser();
+
+  const sessionFirstName = sessionUser?.firstName || sessionUser?.first_name || "";
+  const sessionLastName = sessionUser?.lastName || sessionUser?.last_name || "";
+  const sessionNames = `${sessionFirstName} ${sessionLastName}`.trim();
+
+  const displayName =
+    profile?.names?.trim() ||
+    profile?.username ||
+    sessionUser?.fullName ||
+    sessionUser?.name ||
+    sessionNames ||
+    sessionUser?.username ||
+    "";
+
+  const avatarUrl =
+    profile?.avatar ||
+    sessionUser?.avatar ||
+    sessionUser?.image ||
+    sessionUser?.photo ||
+    "";
+
+  const roleLabel = getRoleLabel(
+    profile?.role?.name || sessionUser?.role || sessionUser?.type || sessionUser?.userType,
+  );
+
+  async function handleLogout() {
+    if (onLogout) {
+      await onLogout();
+      return;
+    }
+
+    await logoutAction();
+    router.replace("/login");
+    router.refresh();
+  }
 
   return (
     <header className="w-full bg-white border-b border-gray-100">
@@ -31,7 +80,10 @@ export default function ProfileNavBar({ profile, unreadCount, onLogout }: Profil
         <div className="flex-1" />
 
         {/* Bell */}
-        <button className="relative flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-700 transition-colors">
+        <button
+          type="button"
+          className="relative flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-700 transition-colors"
+        >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
               d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -43,10 +95,10 @@ export default function ProfileNavBar({ profile, unreadCount, onLogout }: Profil
 
         {/* Avatar + name */}
         <div className="flex items-center gap-2.5">
-          {profile?.avatar ? (
+          {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={profile.avatar}
+              src={avatarUrl}
               alt={displayName}
               className="w-8 h-8 rounded-full object-cover border border-gray-200 shrink-0"
             />
@@ -69,7 +121,10 @@ export default function ProfileNavBar({ profile, unreadCount, onLogout }: Profil
 
         {/* Logout */}
         <button
-          onClick={onLogout}
+          type="button"
+          onClick={() => {
+            void handleLogout();
+          }}
           className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-500 transition-colors font-medium whitespace-nowrap"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

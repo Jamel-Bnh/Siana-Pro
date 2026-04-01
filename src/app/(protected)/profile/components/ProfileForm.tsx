@@ -201,7 +201,8 @@
     saveError,
     onSave,
     onCancel,
-  }: ProfileFormProps) {
+    avatarSection,
+  }: ProfileFormProps & { avatarSection?: React.ReactNode }) {
     const { firstName: initFirst, lastName: initLast } = splitNames(
       profile?.names ?? "",
     );
@@ -310,7 +311,14 @@
     }
 
     return (
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+        {/* Avatar Section */}
+        {avatarSection && (
+          <div className="mb-8">
+            {avatarSection}
+          </div>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field label="Nom" icon={PersonIcon}>
             <input
@@ -322,7 +330,7 @@
             />
           </Field>
 
-          <Field label="Prenom" icon={PersonIcon}>
+          <Field label="Prénom" icon={PersonIcon}>
             <input
               type="text"
               value={firstName}
@@ -342,7 +350,7 @@
             />
           </Field>
 
-          <Field label="Numero de telephone" icon={PhoneIcon}>
+          <Field label="Numéro de téléphone" icon={PhoneIcon}>
             <input
               type="tel"
               value={phone}
@@ -353,7 +361,7 @@
           </Field>
 
           <div className="md:col-span-2">
-            <Field label="Adresse complete" icon={HomeIcon}>
+            <Field label="Adresse Complète" icon={HomeIcon}>
               <input
                 type="text"
                 value={address}
@@ -364,7 +372,7 @@
             </Field>
           </div>
 
-          <Field label="Gouvernorat" icon={DistrictIcon}>
+          <Field label="Ville" icon={DistrictIcon}>
             <select
               value={districtId}
               onChange={(event) => handleDistrictChange(event.target.value)}
@@ -380,28 +388,9 @@
                 </option>
               ))}
             </select>
-          </Field>
-
-          <Field label="Ville / Delegation" icon={DelegationIcon}>
-            <select
-              value={delegationId}
-              onChange={(event) => setDelegationId(event.target.value)}
-              disabled={locationsLoading || !selectedDistrict}
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent appearance-none border-none focus:ring-0 cursor-pointer disabled:text-gray-400 pr-6"
-            >
-              <option value="">
-                {locationsLoading
-                  ? "Chargement..."
-                  : selectedDistrict
-                    ? "Aucune delegation"
-                    : "Choisissez un gouvernorat"}
-              </option>
-              {selectedDistrict?.delegations.map((delegation) => (
-                <option key={delegation.id} value={delegation.id}>
-                  {delegation.name}
-                </option>
-              ))}
-            </select>
+            <svg className="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
           </Field>
 
           <Field label="Code Postal" icon={PostalIcon}>

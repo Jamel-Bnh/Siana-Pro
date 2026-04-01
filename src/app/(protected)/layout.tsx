@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 import { getCurrentSessionUser } from "@/lib/auth-session";
 import { SessionUserProvider } from "@/components/auth/SessionUserProvider";
+import ProfileNavBar from "./profile/components/ProfileNavBar";
 
 export default async function ProtectedLayout({
   children,
@@ -14,9 +15,9 @@ export default async function ProtectedLayout({
 
   return (
     <SessionUserProvider user={user}>
-      {/* Global Navbar is rendered by the root layout — no second Navbar here */}
       <div className="min-h-screen bg-[#f4f6fb]">
-        <div className="w-full px-6 lg:px-10 py-8">
+        <ProfileNavBar />
+        <div className="w-full px-4 lg:px-8 py-6">
           {children}
         </div>
       </div>

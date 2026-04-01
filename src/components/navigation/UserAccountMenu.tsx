@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import {
   Bell,
   CalendarDays,
-  ChevronDown,
   Heart,
   InfoIcon,
   LogOut,
@@ -29,7 +28,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
 const menuItems = [
-  { href: "/profil", label: "Profil", icon: UserRound },
+  { href: "/profile", label: "Profil", icon: UserRound },
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/favoris", label: "Mes favoris", icon: Heart },
   { href: "/reservations", label: "Mes reservations", icon: CalendarDays },
@@ -139,7 +138,7 @@ export default function UserAccountMenu({ className }: { className?: string }) {
             />
           </span>
 
-          <span className="hidden min-w-0 text-left !gap-[-10px] sm:block">
+          <span className="hidden min-w-0 text-left gap-[-10px]! sm:block">
             <span className="block truncate text-base font-semibold text-slate-900">
               {displayName}
             </span>
