@@ -12,14 +12,12 @@ import type {
 import {
   categoryImages,
   categoryIcons,
-  categoryLabels,
   fallbackCategories,
   fallbackServiceByKey,
   normalizeText,
   resolveServiceKey,
   type CategoryWithKey,
   type ServiceCard,
-  type ServiceKey,
 } from "../components/services-catalog";
 
 export function useServicesCatalog() {
@@ -38,19 +36,20 @@ export function useServicesCatalog() {
 
     async function loadPublicData() {
       try {
-        const [categoryRes, serviceRes] = await Promise.all([
+        const [categoryResult, serviceResult] = await Promise.allSettled([
           apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category"),
           apiClient.get<ApiListResponse<PublicService>>("/api/public/services"),
         ]);
 
         if (!mounted) return;
 
-        setCategories(categoryRes.data.data ?? []);
-        setServices(serviceRes.data.data ?? []);
-      } catch {
-        if (!mounted) return;
-        setCategories([]);
-        setServices([]);
+        const loadedCategories =
+          categoryResult.status === "fulfilled" ? categoryResult.value.data.data ?? [] : [];
+        const loadedServices =
+          serviceResult.status === "fulfilled" ? serviceResult.value.data.data ?? [] : [];
+
+        setCategories(loadedCategories);
+        setServices(loadedServices);
       } finally {
         if (mounted) {
           setLoading(false);
@@ -65,32 +64,21 @@ export function useServicesCatalog() {
     };
   }, []);
 
-  const categoriesByKey = useMemo(() => {
-    const mapped = new Map<ServiceKey, PublicCategory>();
-    const ordered = [...categories].sort((a, b) => a.position - b.position);
-
-    for (const category of ordered) {
-      const key = resolveServiceKey(`${category.slug} ${category.name}`);
-      if (!mapped.has(key)) {
-        mapped.set(key, category);
-      }
+  const categoriesToShow = useMemo<CategoryWithKey[]>(() => {
+    if (categories.length > 0) {
+      return [...categories]
+        .sort((a, b) => a.position - b.position)
+        .map((category) => ({
+          ...category,
+          key: resolveServiceKey(`${category.slug} ${category.name}`),
+        }));
     }
 
-    return mapped;
+    return fallbackCategories.map((fallbackCategory) => ({
+      ...fallbackCategory,
+      key: resolveServiceKey(`${fallbackCategory.slug} ${fallbackCategory.name}`),
+    }));
   }, [categories]);
-
-  const categoriesToShow = useMemo<CategoryWithKey[]>(() => {
-    return fallbackCategories.map((fallbackCategory) => {
-      const key = resolveServiceKey(`${fallbackCategory.slug} ${fallbackCategory.name}`);
-      const apiCategory = categoriesByKey.get(key);
-
-      return {
-        ...(apiCategory ?? fallbackCategory),
-        key,
-        name: categoryLabels[key],
-      };
-    });
-  }, [categoriesByKey]);
 
   useEffect(() => {
     const categoryId = searchParams.get("category_id");
@@ -110,44 +98,37 @@ export function useServicesCatalog() {
     setSelectedCategory(exists ? parsedCategoryId : "all");
   }, [categoriesToShow, searchParams]);
 
-  const serviceByKey = useMemo(() => {
-    const mapped = new Map<ServiceKey, PublicService>();
-    const categoriesById = new Map<number, PublicCategory>();
-
-    for (const category of categories) {
-      categoriesById.set(category.id, category);
-    }
-
+  const serviceByCategoryID = useMemo(() => {
+    const mapped = new Map<number, PublicService>();
     for (const service of services) {
-      const relatedCategory = categoriesById.get(service.category_id);
-      const keySource = relatedCategory
-        ? `${relatedCategory.slug} ${relatedCategory.name}`
-        : `${service.category?.name ?? ""} ${service.name}`;
-      const key = resolveServiceKey(keySource);
-
-      if (!mapped.has(key)) {
-        mapped.set(key, service);
+      if (!mapped.has(service.category_id)) {
+        mapped.set(service.category_id, service);
       }
     }
-
     return mapped;
-  }, [categories, services]);
+  }, [services]);
 
   const cards = useMemo<ServiceCard[]>(() => {
     return categoriesToShow.map((category) => {
+      const service = serviceByCategoryID.get(category.id);
       const fallbackService = fallbackServiceByKey[category.key];
-      const service = serviceByKey.get(category.key);
+      const categoryDescription = category.description?.trim();
+      const categoryImage = category.image?.trim();
+      const categoryIcon = category.icon?.trim();
 
       return {
         categoryId: category.id,
         categoryName: category.name,
-        serviceName: service?.name ?? fallbackService.name,
-        description: service?.description?.trim() || fallbackService.description,
-        image: categoryImages[category.key],
-        icon: categoryIcons[category.key],
+        serviceName: service?.name?.trim() || category.name || fallbackService.name,
+        description:
+          service?.description?.trim() ||
+          categoryDescription ||
+          fallbackService.description,
+        image: categoryImage || categoryImages[category.key],
+        icon: categoryIcon || categoryIcons[category.key],
       };
     });
-  }, [categoriesToShow, serviceByKey]);
+  }, [categoriesToShow, serviceByCategoryID]);
 
   const filteredCards = useMemo(() => {
     const normalizedSearch = normalizeText(searchValue);

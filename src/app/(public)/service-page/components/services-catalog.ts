@@ -3,10 +3,10 @@ import type { PublicCategory, PublicService } from "@/types/public-services";
 export type ServiceKey =
   | "plomberie"
   | "electricite"
-  | "climatisation"
   | "peinture"
-  | "bricolage"
-  | "jardinage"
+  | "menuiserie"
+  | "climatisation"
+  | "serrurerie"
   | "autre";
 
 export type CategoryWithKey = PublicCategory & { key: ServiceKey };
@@ -22,11 +22,11 @@ export type ServiceCard = {
 
 export const categoryLabels: Record<ServiceKey, string> = {
   plomberie: "Plomberie",
-  electricite: "Electricite",
-  climatisation: "Climatisation",
+  electricite: "Électricité",
   peinture: "Peinture",
-  bricolage: "Bricolage",
-  jardinage: "Jardinage",
+  menuiserie: "Menuiserie",
+  climatisation: "Climatisation",
+  serrurerie: "Serrurerie",
   autre: "Autres services",
 };
 
@@ -35,14 +35,14 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
     "Reparation de fuites, debouchage de canalisations, installation sanitaire et maintenance chauffe-eau.",
   electricite:
     "Installation complete, mise aux normes, depannage electrique et pose de luminaires.",
-  climatisation:
-    "Entretien annuel, installation de climatiseurs split, diagnostic et recharge de gaz.",
   peinture:
     "Peinture interieure et exterieure, enduit, papier peint et finitions decoratives soignees.",
-  bricolage:
-    "Petits travaux divers, montage de meubles, fixation d'etageres et reparations courantes.",
-  jardinage:
-    "Tonte de pelouse, taille de haies, entretien des plantes et nettoyage d'exterieur.",
+  menuiserie:
+    "Fabrication et reparation de meubles, pose d'elements en bois et ajustements sur mesure.",
+  climatisation:
+    "Entretien annuel, installation de climatiseurs split, diagnostic et recharge de gaz.",
+  serrurerie:
+    "Ouverture de portes, remplacement de serrures et renforcement de la securite.",
   autre:
     "Service professionnel disponible avec diagnostic, intervention planifiee et suivi qualite.",
 };
@@ -50,39 +50,39 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
 export const categoryImages: Record<ServiceKey, string | null> = {
   plomberie: "/Service-P/Plombier.jpg",
   electricite: "/Service-P/Electrician.avif",
-  climatisation: "/Service-P/technicien.avif",
   peinture: "/Service-P/painteur.jpg",
-  bricolage: "/Service-P/bricolage.jpg",
-  jardinage: "/Service-P/jardinier.jpg",
+  menuiserie: "/Service-P/bricolage.jpg",
+  climatisation: "/Service-P/technicien.avif",
+  serrurerie: "/Service-P/bricolage.jpg",
   autre: null,
 };
 
 export const categoryIcons: Record<ServiceKey, string | null> = {
   plomberie: "/Service-P/icons/plomberie.svg",
   electricite: "/Service-P/icons/electricite.svg",
-  climatisation: "/Service-P/icons/climatisation.svg",
   peinture: "/Service-P/icons/peinture.svg",
-  bricolage: "/Service-P/icons/bricolage.svg",
-  jardinage: "/Service-P/icons/jardinage.svg",
+  menuiserie: "/Service-P/icons/bricolage.svg",
+  climatisation: "/Service-P/icons/climatisation.svg",
+  serrurerie: "/Service-P/icons/bricolage.svg",
   autre: null,
 };
 
 export const fallbackCategories: PublicCategory[] = [
   { id: 1, name: "Plomberie", slug: "plomberie", icon: "", image: "", description: "", position: 1, status: "active" },
-  { id: 2, name: "Electricite", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
-  { id: 3, name: "Climatisation", slug: "climatisation", icon: "", image: "", description: "", position: 3, status: "active" },
-  { id: 4, name: "Peinture", slug: "peinture", icon: "", image: "", description: "", position: 4, status: "active" },
-  { id: 5, name: "Bricolage", slug: "bricolage", icon: "", image: "", description: "", position: 5, status: "active" },
-  { id: 6, name: "Jardinage", slug: "jardinage", icon: "", image: "", description: "", position: 6, status: "active" },
+  { id: 2, name: "Électricité", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
+  { id: 3, name: "Peinture", slug: "peinture", icon: "", image: "", description: "", position: 3, status: "active" },
+  { id: 4, name: "Menuiserie", slug: "menuiserie", icon: "", image: "", description: "", position: 4, status: "active" },
+  { id: 5, name: "Climatisation", slug: "climatisation", icon: "", image: "", description: "", position: 5, status: "active" },
+  { id: 6, name: "Serrurerie", slug: "serrurerie", icon: "", image: "", description: "", position: 6, status: "active" },
 ];
 
 export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name" | "description">> = {
   plomberie: { name: "Plomberie", description: fallbackDescriptions.plomberie },
-  electricite: { name: "Electricite", description: fallbackDescriptions.electricite },
-  climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
+  electricite: { name: "Électricité", description: fallbackDescriptions.electricite },
   peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
-  bricolage: { name: "Bricolage", description: fallbackDescriptions.bricolage },
-  jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
+  menuiserie: { name: "Menuiserie", description: fallbackDescriptions.menuiserie },
+  climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
+  serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },
   autre: { name: "Service", description: fallbackDescriptions.autre },
 };
 
@@ -97,39 +97,26 @@ export function normalizeText(value: string): string {
 export function resolveServiceKey(value: string): ServiceKey {
   const normalized = normalizeText(value);
 
-  if (normalized.includes("plomb") || normalized.includes("plumber") || normalized.includes("plumbing")) {
+  if (normalized.includes("plomb")) {
     return "plomberie";
   }
 
-  if (normalized.includes("elect")) return "electricite";
+  if (normalized.includes("electri")) return "electricite";
 
-  if (normalized.includes("clim") || normalized.includes("hvac") || normalized.includes("air condition")) {
-    return "climatisation";
-  }
-
-  if (normalized.includes("peint") || normalized.includes("paint") || normalized.includes("painter")) {
+  if (normalized.includes("peint")) {
     return "peinture";
   }
 
-  if (
-    normalized.includes("menuis") ||
-    normalized.includes("carpent") ||
-    normalized.includes("lock") ||
-    normalized.includes("serru") ||
-    normalized.includes("bricol") ||
-    normalized.includes("renov") ||
-    normalized.includes("meubl")
-  ) {
-    return "bricolage";
+  if (normalized.includes("menuis")) {
+    return "menuiserie";
   }
 
-  if (
-    normalized.includes("garden") ||
-    normalized.includes("jardin") ||
-    normalized.includes("pelouse") ||
-    normalized.includes("haie")
-  ) {
-    return "jardinage";
+  if (normalized.includes("clim")) {
+    return "climatisation";
+  }
+
+  if (normalized.includes("serr")) {
+    return "serrurerie";
   }
 
   return "autre";

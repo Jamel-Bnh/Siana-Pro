@@ -30,7 +30,7 @@ export default function FavoritesFiltersDrawer({
         className={`absolute inset-0 bg-black/45 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
       />
 
-      <aside className={`absolute right-0 top-0 h-full w-full max-w-[380px] overflow-y-auto bg-[#fffdf9] px-6 py-7 shadow-[-20px_0_60px_rgba(0,0,0,0.25)] transition-transform ${open ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`absolute right-0 top-0 h-full w-full max-w-95 overflow-y-auto bg-[#fffdf9] px-6 py-7 shadow-[-20px_0_60px_rgba(0,0,0,0.25)] transition-transform ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="mb-7 flex items-center justify-between">
           <div>
             <p className="text-[24px] font-bold text-[#1f130f]">Filtres</p>
