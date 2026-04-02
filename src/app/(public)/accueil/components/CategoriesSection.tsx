@@ -72,9 +72,25 @@ function buildDisplayCategories(categories: PublicCategory[] | undefined): Displ
 
 export default function CategoriesSection() {
   const { categories } = useFetchCategories();
-  const displayCategories = buildDisplayCategories(categories);
-  const topCategories = displayCategories.slice(0, 6);
-  const featuredCategories = displayCategories.slice(0, 4);
+  const categoriesList = (
+    categories && categories.length > 0 ? categories : fallbackCategories
+  ).map((category) => {
+    const key = resolveServiceKey(`${category.slug} ${category.name}`);
+    const originalName = category.name?.trim() || "";
+    const displayName =
+      key === "autre"
+        ? originalName || categoryLabels.autre
+        : categoryLabels[key];
+
+    return {
+      ...category,
+      name: displayName,
+      icon: categoryIcons[key] || category.icon?.trim() || "",
+      image: categoryImages[key] || category.image?.trim() || "",
+      description:
+        category.description?.trim() || fallbackDescriptions[key] || "",
+    };
+  });
 
   return (
     <section className="py-16 lg:py-20 bg-[#F8F8FC]">
@@ -126,18 +142,24 @@ export default function CategoriesSection() {
                 whileHover={{ y: -3, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
               >
-                <div className={`relative w-12 h-12 rounded-full overflow-hidden flex items-center justify-center ${iconTheme.iconBgClass}`}>
-                  {iconSrc ? (
-                    <Image
-                      src={iconSrc}
-                      alt={`${category.name} icon`}
-                      width={18}
-                      height={18}
-                      className="relative z-10 object-contain w-auto h-auto"
-                    />
-                  ) : (
-                    <Bug className={`h-4.5 w-4.5 ${iconTheme.iconColorClass}`} />
-                  )}
+                <div className="relative w-12 h-12 rounded-full overflow-hidden bg-gray-50 flex items-center justify-center">
+                  {cat.icon ? (
+                    <>
+                      <Image
+                        src={cat.icon}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        className="object-contain scale-[1.8] blur-md opacity-20"
+                      />
+                      <Image
+                        src={cat.icon}
+                        alt={`${cat.name} icon`}
+                        fill
+                        className="relative bg-transparent object-contain"
+                      />
+                    </>
+                  ) : null}
                 </div>
                 <span className="text-[11px] font-semibold text-gray-700 text-center truncate w-full">
                   {category.name}
