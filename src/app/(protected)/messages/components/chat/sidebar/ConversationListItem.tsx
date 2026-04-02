@@ -155,7 +155,7 @@ export function ConversationListItem({
                       ease: "easeInOut",
                     }
               }
-              className="h-2 w-2 rounded-full border border-white bg-[#0bcf64]"
+              className="h-2 w-2 rounded-full  border border-white bg-[#0bcf64]"
             />
           ) : null}
           <span className="truncate">{context}</span>

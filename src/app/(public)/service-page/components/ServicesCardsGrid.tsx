@@ -43,7 +43,7 @@ export default function ServicesCardsGrid({
       {cards.map((card) => (
         <Card
           key={`${card.categoryName}-${card.categoryId}`}
-          className="group overflow-hidden border-[#DCE3EE] shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/60 hover:border-blue-200"
+          className="group  cursor-pointer overflow-hidden border-[#DCE3EE] shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/60 hover:border-blue-200"
         >
           <div className="relative h-52 bg-[#E8EDF5] overflow-hidden">
             {card.image ? (
