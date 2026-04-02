@@ -87,7 +87,7 @@ export function ConversationListItem({
           alt={title}
           height={40}
           width={40}
-          className="h-10 w-10 rounded-full border border-[#e6ddd5] object-cover md:h-10 md:w-10"
+          className="h-9 w-9 rounded-full border border-[#e6ddd5] object-cover md:h-12 md:w-12"
         />
       </div>
 

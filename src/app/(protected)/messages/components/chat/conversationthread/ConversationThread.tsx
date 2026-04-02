@@ -104,7 +104,7 @@ export function ConversationThread({
               duration: reduceMotion ? 0 : 0.34,
               ease: EASE_SMOOTH,
             }}
-            className="relative shrink-0 overflow-hidden border-b border-[#ede3da] bg-white px-2.5 py-2 md:px-3 md:py-2.5 lg:px-4"
+            className="relative shrink-0 overflow-hidden border-b border-[#ede3da] bg-white px-2.5 py-2 md:px-3 md:py-3 lg:px-4"
           >
             <div className="flex items-center justify-between gap-2.5">
               <motion.div
@@ -140,7 +140,7 @@ export function ConversationThread({
                   <motion.img
                     src={getChatUserAvatarUrl(activeConversation.counterpart)}
                     alt={getConversationTitle(activeConversation)}
-                    className="h-9 w-9 rounded-full object-cover md:h-10 md:w-10"
+                    className="h-9 w-9 rounded-full cursor-pointer object-cover md:h-12 md:w-12"
                     whileHover={reduceMotion ? undefined : { opacity: 0.92 }}
                     transition={{
                       duration: reduceMotion ? 0 : 0.18,
@@ -169,12 +169,12 @@ export function ConversationThread({
                     ease: "easeOut",
                   }}
                 >
-                  <div className="flex items-center gap-1">
-                    <h2 className="truncate text-[14px] font-bold text-[#221712] md:text-[15px]">
+                  <div className="flex items-center cursor-pointer ">
+                    <h2 className="truncate text-[14px] font-semibold text-[#221712] md:text-[16px]">
                       {getConversationTitle(activeConversation)}
                     </h2>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] md:text-[11px]">
+                  <div className=" flex flex-wrap items-center gap-1 text-[10px] md:text-[12px]">
                     <span
                       className={cn(
                         "font-medium",
@@ -204,16 +204,17 @@ export function ConversationThread({
                       ? undefined
                       : {
                           opacity: 0.85,
+                          backgroundColor: "var(--chat-accent-soft-bg)",
                           boxShadow:
                             "0 14px 26px -24px var(--chat-accent-glow)",
                         }
                   }
                   whileTap={reduceMotion ? undefined : { opacity: 0.62 }}
                   style={{ color: "var(--chat-accent-soft-text)" }}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition hover:bg-[#fff3eb] md:h-8 md:w-8"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-transparent transition md:h-8 md:w-8"
                   aria-label="Informations"
                 >
-                  <Info className="h-3.5 w-3.5" />
+                  <Info className="h-4 w-4" />
                 </motion.button>
                 <motion.button
                   type="button"
@@ -222,16 +223,17 @@ export function ConversationThread({
                       ? undefined
                       : {
                           opacity: 0.85,
+                          backgroundColor: "var(--chat-accent-soft-bg)",
                           boxShadow:
                             "0 14px 26px -24px var(--chat-accent-glow)",
                         }
                   }
                   whileTap={reduceMotion ? undefined : { opacity: 0.62 }}
                   style={{ color: "var(--chat-accent-soft-text)" }}
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition hover:bg-[#fff3eb] md:h-8 md:w-8"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-transparent transition md:h-8 md:w-8"
                   aria-label="Plus d'actions"
                 >
-                  <MoreVertical className="h-3.5 w-3.5" />
+                  <MoreVertical className="h-4 w-4" />
                 </motion.button>
               </div>
             </div>
@@ -273,8 +275,14 @@ export function ConversationThread({
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={index}
+                    style={{
+                      backgroundColor:
+                        index % 2 === 0
+                          ? "var(--chat-skeleton-base)"
+                          : "var(--chat-skeleton-highlight)",
+                    }}
                     className={cn(
-                      "h-13 w-48 animate-pulse rounded-2xl bg-white/70",
+                      "h-13 w-48 animate-pulse rounded-2xl",
                       index % 2 === 0 ? "" : "ml-auto",
                     )}
                   />

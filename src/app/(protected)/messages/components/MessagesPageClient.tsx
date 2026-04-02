@@ -64,6 +64,8 @@ export default function MessagesPageClient() {
         "--chat-accent-muted": chatTheme.accentMuted,
         "--chat-accent-glow": chatTheme.accentGlow,
         "--chat-accent-glow-strong": chatTheme.accentGlowStrong,
+        "--chat-skeleton-base": chatTheme.skeletonBase,
+        "--chat-skeleton-highlight": chatTheme.skeletonHighlight,
       }) as CSSProperties,
     [chatTheme],
   );

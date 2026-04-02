@@ -116,7 +116,13 @@ export function ConversationSidebar({
                         ease: "easeInOut",
                       }
                 }
-                className="mx-1 h-16 rounded-2xl bg-[#f5ede7]"
+                style={{
+                  backgroundColor:
+                    index % 2 === 0
+                      ? "var(--chat-skeleton-base)"
+                      : "var(--chat-skeleton-highlight)",
+                }}
+                className="mx-1 h-16 rounded-2xl"
               />
             ))}
           </div>

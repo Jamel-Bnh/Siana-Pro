@@ -12,6 +12,8 @@ export type ChatTheme = {
   accentMuted: string;
   accentGlow: string;
   accentGlowStrong: string;
+  skeletonBase: string;
+  skeletonHighlight: string;
 };
 
 const ARTISAN_THEME: ChatTheme = {
@@ -24,6 +26,8 @@ const ARTISAN_THEME: ChatTheme = {
   accentMuted: "#9e755f",
   accentGlow: "rgba(240, 104, 56, 0.45)",
   accentGlowStrong: "rgba(240, 104, 56, 0.8)",
+  skeletonBase: "rgba(240, 104, 56, 0.14)",
+  skeletonHighlight: "rgba(240, 104, 56, 0.22)",
 };
 
 const USER_THEME: ChatTheme = {
@@ -36,6 +40,8 @@ const USER_THEME: ChatTheme = {
   accentMuted: "#61779f",
   accentGlow: "rgba(28, 95, 212, 0.42)",
   accentGlowStrong: "rgba(28, 95, 212, 0.76)",
+  skeletonBase: "rgba(28, 95, 212, 0.14)",
+  skeletonHighlight: "rgba(28, 95, 212, 0.22)",
 };
 function normalizeRole(user: UserLike) {
   const raw = user?.role ?? user?.type ?? user?.userType ?? "";
