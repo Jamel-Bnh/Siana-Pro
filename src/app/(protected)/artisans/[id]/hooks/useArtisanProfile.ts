@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
 
@@ -49,6 +50,7 @@ export type ArtisanReview = {
 };
 
 export function useArtisanProfile(artisanId: number | null) {
+  const router = useRouter();
   const [artisan, setArtisan] = useState<PublicArtisan | null>(null);
   const [pricing, setPricing] = useState<ArtisanPricing[]>([]);
   const [reviews, setReviews] = useState<ArtisanReview[]>([]);
@@ -165,13 +167,21 @@ export function useArtisanProfile(artisanId: number | null) {
         },
       });
 
-      setBookingMessage("Demande envoyee avec succes.");
-    } catch {
-      setBookingMessage("Echec de l'envoi. Veuillez reessayer.");
+      setBookingMessage("Demande envoyee avec succes. Redirection en cours...");
+      // Navigate to reservations page to show the new booking
+      setTimeout(() => {
+        router.push("/reservations");
+      }, 1500);
+    } catch (error) {
+      const message =
+        error && typeof error === "object" && "message" in error
+          ? String((error as { message?: unknown }).message || "")
+          : "";
+      setBookingMessage(message || "Echec de l'envoi. Veuillez reessayer.");
     } finally {
       setBookingBusy(false);
     }
-  }, [artisan, effectiveBasePrice, selectedDate, selectedSlot, viewer?.address]);
+  }, [artisan, effectiveBasePrice, selectedDate, selectedSlot, viewer?.address, router]);
 
   return {
     artisan,

@@ -133,7 +133,7 @@ export default function CategoriesSection() {
                       alt={`${category.name} icon`}
                       width={18}
                       height={18}
-                      className="relative z-10 object-contain"
+                      className="relative z-10 object-contain w-auto h-auto"
                     />
                   ) : (
                     <Bug className={`h-4.5 w-4.5 ${iconTheme.iconColorClass}`} />

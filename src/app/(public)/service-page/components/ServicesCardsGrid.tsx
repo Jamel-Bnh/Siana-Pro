@@ -52,12 +52,13 @@ export default function ServicesCardsGrid({ loading, cards }: ServicesCardsGridP
               </div>
             )}
             {card.icon ? (
-              <img
+              <Image
                 src={card.icon}
                 alt={`${card.categoryName} icon`}
                 width={40}
                 height={40}
-                className="absolute bottom-4 left-4 h-10 w-10 object-contain"
+                className="absolute bottom-4 left-4 object-contain"
+                style={{ width: 40, height: 40 }}
               />
             ) : null}
           </div>

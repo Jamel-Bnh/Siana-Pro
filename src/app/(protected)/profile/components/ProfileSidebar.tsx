@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   },
   {
     label: "Réservations",
-    href: "/profile/reservations",
+    href: "/reservations",
     icon: Calendar,
     badge: null,
   },

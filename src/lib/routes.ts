@@ -1,7 +1,7 @@
 export const DEFAULT_AUTH_REDIRECT = "/";
 
 export const AUTH_ROUTES = ["/login", "/inscription"] as const;
-export const PROTECTED_ROUTES = ["/dashboard", "/settings", "/devenir-pro", "/profile", "/favoris"] as const;
+export const PROTECTED_ROUTES = ["/dashboard", "/settings", "/devenir-pro", "/profile", "/favoris", "/reservations"] as const;
 
 export function isRouteMatch(pathname: string, routes: readonly string[]): boolean {
   return routes.some(
