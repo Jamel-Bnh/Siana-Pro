@@ -172,8 +172,12 @@ export function useArtisanProfile(artisanId: number | null) {
       setTimeout(() => {
         router.push("/reservations");
       }, 1500);
-    } catch {
-      setBookingMessage("Echec de l'envoi. Veuillez reessayer.");
+    } catch (error) {
+      const message =
+        error && typeof error === "object" && "message" in error
+          ? String((error as { message?: unknown }).message || "")
+          : "";
+      setBookingMessage(message || "Echec de l'envoi. Veuillez reessayer.");
     } finally {
       setBookingBusy(false);
     }
