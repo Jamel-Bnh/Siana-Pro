@@ -8,12 +8,20 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Navbar from "@/components/navigation/Navbar";
 import { ConversationSidebar } from "./chat/sidebar/ConversationSidebar";
 import { ConversationThread } from "./chat/conversationthread/ConversationThread";
-import { resolveChatTheme } from "./chat/chat-theme";
+import { resolveChatTheme, resolveClientChatTheme } from "./chat/chat-theme";
 import { useChat } from "../hooks/useChat";
 
 const EASE_SMOOTH = [0.16, 1, 0.3, 1] as const;
 
-export default function MessagesPageClient() {
+type MessagesPageClientProps = {
+  embedded?: boolean;
+  forceClientTheme?: boolean;
+};
+
+export default function MessagesPageClient({
+  embedded = false,
+  forceClientTheme = false,
+}: MessagesPageClientProps) {
   const {
     sessionUser,
     currentUserId,
@@ -50,7 +58,18 @@ export default function MessagesPageClient() {
   const [mobileConversationOpen, setMobileConversationOpen] =
     useState(shouldAutoOpenThread);
   const reduceMotion = useReducedMotion();
-  const chatTheme = useMemo(() => resolveChatTheme(sessionUser), [sessionUser]);
+  const chatTheme = useMemo(
+    () =>
+      forceClientTheme
+        ? resolveClientChatTheme()
+        : resolveChatTheme(sessionUser),
+    [forceClientTheme, sessionUser],
+  );
+  const topOffsetClass = embedded ? "top-4 md:top-4" : "top-18 md:top-20";
+  const shellSurfaceClass = embedded ? "bg-[#edf2fb]" : "bg-[#f3efea]";
+  const contentSurfaceClass = embedded
+    ? "border-[#dbe6fa] bg-[#eef4ff]"
+    : "border-[#e9ded4] bg-[#f3efea]";
 
   const chatThemeStyle = useMemo(
     () =>
@@ -91,9 +110,9 @@ export default function MessagesPageClient() {
   return (
     <div
       style={chatThemeStyle}
-      className="relative flex h-dvh flex-col overflow-hidden bg-[#f3efea]"
+      className={`relative flex ${embedded ? "h-full min-h-0" : "h-dvh"} ${shellSurfaceClass} flex-col overflow-hidden`}
     >
-      <Navbar />
+      {!embedded ? <Navbar /> : null}
 
       <motion.div
         aria-hidden="true"
@@ -118,7 +137,7 @@ export default function MessagesPageClient() {
           background:
             "radial-gradient(ellipse at center, var(--chat-accent-glow), transparent 72%)",
         }}
-        className="pointer-events-none absolute inset-x-0 top-20 z-0 h-24 blur-2xl"
+        className={`pointer-events-none absolute inset-x-0 ${embedded ? "top-6" : "top-20"} z-0 h-24 blur-2xl`}
       />
 
       <AnimatePresence>
@@ -131,7 +150,7 @@ export default function MessagesPageClient() {
               duration: reduceMotion ? 0 : 0.26,
               ease: EASE_SMOOTH,
             }}
-            className="pointer-events-none fixed inset-x-0 top-18 z-50 flex justify-center px-4 md:top-20"
+            className={`pointer-events-none fixed inset-x-0 ${topOffsetClass} z-50 flex justify-center px-4`}
           >
             <motion.div
               initial={
@@ -167,7 +186,7 @@ export default function MessagesPageClient() {
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.42, ease: EASE_SMOOTH }}
-        className="relative z-10 flex min-h-0 flex-1 overflow-hidden border-t border-[#e9ded4] bg-[#f3efea]"
+        className={`relative z-10 flex min-h-0 flex-1 overflow-hidden  ${contentSurfaceClass}`}
       >
         <ConversationSidebar
           searchValue={searchValue}

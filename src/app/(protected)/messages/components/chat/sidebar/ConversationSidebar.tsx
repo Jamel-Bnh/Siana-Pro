@@ -50,12 +50,12 @@ export function ConversationSidebar({
   return (
     <aside
       className={cn(
-        "flex w-full shrink-0 flex-col border-r border-[#ede3da] bg-white md:w-97.5 lg:w-105 xl:w-110",
+        "flex w-full shrink-0 flex-col border-r border-[#dce7fb] bg-white md:w-97.5 lg:w-105 xl:w-110",
         mobileConversationOpen ? "hidden md:flex" : "flex",
       )}
     >
-      <div className="border-b border-[#f1e7df] px-4 pb-4 pt-4 md:px-5 md:pb-5 md:pt-5 lg:px-6">
-        <h1 className="text-[24px] font-extrabold tracking-[-0.04em] text-[#221712] md:text-[26px]">
+      <div className="border-b border-[#e3ecfb] px-4 pb-4 pt-4 md:px-5 md:pb-5 md:pt-5 lg:px-6">
+        <h1 className="text-[24px] font-extrabold tracking-[-0.04em] text-[#1f3d7a] md:text-[26px]">
           Vos Discussions
         </h1>
 
@@ -69,7 +69,7 @@ export function ConversationSidebar({
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
             placeholder="Rechercher un artisan..."
-            className="h-11 w-full cursor-text rounded-2xl border border-[#f2ebe3] bg-white pl-10 pr-3 text-[14px] text-[#2c211c] transition-[border-color,box-shadow] outline-none placeholder:text-[#9a816f] focus:border-[#dfd1c6] focus:shadow-[0_16px_34px_-28px_rgba(28,95,212,0.28)] md:h-12 md:pl-11 md:pr-4 md:text-[15px]"
+            className="h-11 w-full cursor-text rounded-2xl border border-[#dce7fb] bg-white pl-10 pr-3 text-[14px] text-[#1d2f56] transition-[border-color,box-shadow] outline-none placeholder:text-[#7f92ba] focus:border-[#b8ccf1] focus:shadow-[0_16px_34px_-28px_rgba(28,95,212,0.28)] md:h-12 md:pl-11 md:pr-4 md:text-[15px]"
           />
         </div>
       </div>
@@ -84,7 +84,7 @@ export function ConversationSidebar({
               duration: reduceMotion ? 0 : 0.24,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="mx-1 mb-2 flex items-center gap-2 rounded-2xl border border-[#f1e2d8] bg-white px-3 py-2 text-xs text-[#7f5f4d]"
+            className="mx-1 mb-2 flex items-center gap-2 rounded-2xl border border-[#dce7fb] bg-white px-3 py-2 text-xs text-[#5e729c]"
           >
             <LoaderCircle
               className="h-3.5 w-3.5 animate-spin"

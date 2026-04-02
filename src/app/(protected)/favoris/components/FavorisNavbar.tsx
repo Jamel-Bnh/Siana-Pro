@@ -69,13 +69,13 @@ export default function FavorisNavbar({
             Services
           </Link>
           <Link
-            href="/profile/reservations"
+            href="/espace-client/reservations"
             className="text-[15px] font-medium text-gray-700 transition-colors hover:text-[#ff6b00]"
           >
             Mes Réservations
           </Link>
           <Link
-            href="/favoris"
+            href="/espace-client/favoris"
             className="text-[15px] font-semibold text-[#ff6b00]"
           >
             Mes Favoris
@@ -84,7 +84,7 @@ export default function FavorisNavbar({
 
         {/* Avatar + Mon Compte */}
         <Link
-          href="/profile"
+          href="/espace-client/profile"
           className="flex shrink-0 items-center gap-2.5 ml-2"
         >
           <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#ff6b00] bg-white overflow-hidden">

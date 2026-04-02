@@ -28,11 +28,15 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
 const menuItems = [
-  { href: "/profile", label: "Profil", icon: UserRound },
-  { href: "/messages", label: "Messages", icon: MessageSquare },
-  { href: "/favoris", label: "Mes favoris", icon: Heart },
-  { href: "/reservations", label: "Mes reservations", icon: CalendarDays },
-  { href: "/settings", label: "Parametres", icon: Settings },
+  { href: "/espace-client/profile", label: "Profil", icon: UserRound },
+  { href: "/espace-client/messages", label: "Messages", icon: MessageSquare },
+  { href: "/espace-client/favoris", label: "Mes favoris", icon: Heart },
+  {
+    href: "/espace-client/reservations",
+    label: "Mes reservations",
+    icon: CalendarDays,
+  },
+  { href: "/espace-client/parametres", label: "Parametres", icon: Settings },
   { href: "/a-propos", label: "À propos", icon: InfoIcon },
 ] as const;
 

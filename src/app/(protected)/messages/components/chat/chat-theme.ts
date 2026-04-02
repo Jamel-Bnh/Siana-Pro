@@ -61,3 +61,7 @@ export function resolveChatTheme(user: UserLike) {
   const role = normalizeRole(user);
   return isArtisanRole(role) ? ARTISAN_THEME : USER_THEME;
 }
+
+export function resolveClientChatTheme() {
+  return USER_THEME;
+}

@@ -1,5 +1,5 @@
-import MessagesPageClient from "./components/MessagesPageClient";
+import { redirect } from "next/navigation";
 
 export default function MessagesPage() {
-  return <MessagesPageClient />;
+  redirect("/espace-client/messages");
 }

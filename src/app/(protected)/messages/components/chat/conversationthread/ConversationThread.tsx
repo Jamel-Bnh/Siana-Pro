@@ -88,7 +88,7 @@ export function ConversationThread({
   return (
     <section
       className={cn(
-        "min-w-0 flex-1 flex-col overflow-hidden bg-[#f5f0eb]",
+        "min-w-0 flex-1 flex-col overflow-hidden bg-[#eef4ff]",
         mobileConversationOpen ? "flex" : "hidden md:flex",
       )}
     >
@@ -104,7 +104,7 @@ export function ConversationThread({
               duration: reduceMotion ? 0 : 0.34,
               ease: EASE_SMOOTH,
             }}
-            className="relative shrink-0 overflow-hidden border-b border-[#ede3da] bg-white px-2.5 py-2 md:px-3 md:py-3 lg:px-4"
+            className="relative shrink-0 overflow-hidden border-b border-[#dce7fb] bg-white px-2.5 py-2 md:px-3 md:py-3 lg:px-4"
           >
             <div className="flex items-center justify-between gap-2.5">
               <motion.div
@@ -170,7 +170,7 @@ export function ConversationThread({
                   }}
                 >
                   <div className="flex items-center cursor-pointer ">
-                    <h2 className="truncate text-[14px] font-semibold text-[#221712] md:text-[16px]">
+                    <h2 className="truncate text-[14px] font-semibold text-[#1f3d7a] md:text-[16px]">
                       {getConversationTitle(activeConversation)}
                     </h2>
                   </div>
@@ -180,12 +180,12 @@ export function ConversationThread({
                         "font-medium",
                         activeConversation.presence?.is_online
                           ? "text-[#2a8c52]"
-                          : "text-[#9a7965]",
+                          : "text-[#7b8fb8]",
                       )}
                     >
                       {formatPresenceLabel(activeConversation.presence)}
                     </span>
-                    <span className="text-[#d1b9a9]">•</span>
+                    <span className="text-[#c2d3f1]">•</span>
                     <span
                       style={{ color: "var(--chat-accent-soft-text)" }}
                       className="truncate"
@@ -310,7 +310,7 @@ export function ConversationThread({
                         borderColor: "var(--chat-accent-soft-border)",
                         color: "var(--chat-accent-soft-text)",
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border bg-white px-2.5 py-1 text-[11px] font-medium transition hover:bg-[#fff7f1] disabled:cursor-wait disabled:opacity-70"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border bg-white px-2.5 py-1 text-[11px] font-medium transition hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
                     >
                       {loadingOlder ? (
                         <LoaderCircle className="h-3 w-3 animate-spin" />

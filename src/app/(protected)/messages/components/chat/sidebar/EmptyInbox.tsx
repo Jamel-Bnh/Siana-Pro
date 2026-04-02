@@ -15,10 +15,16 @@ export function EmptyInbox() {
       >
         <Search className="h-8 w-8" />
       </div>
-      <h2 className="mt-5 text-2xl font-semibold text-[#221712]">
+      <h2
+        style={{ color: "var(--chat-accent-strong)" }}
+        className="mt-5 text-2xl font-semibold"
+      >
         Aucune discussion
       </h2>
-      <p className="mt-2 max-w-md text-[15px] leading-7 text-[#84695a]">
+      <p
+        style={{ color: "var(--chat-accent-muted)" }}
+        className="mt-2 max-w-md text-[15px] leading-7"
+      >
         Commencez depuis la fiche d&apos;un artisan avec le bouton{" "}
         <span style={{ color: "var(--chat-accent)" }} className="font-semibold">
           Contacter
