@@ -60,7 +60,7 @@ export default function PageTransitionProvider({
           initial="initial"
           animate="animate"
           exit="exit"
-            style={{ willChange: "opacity" }}
+          style={{ willChange: "opacity" }}
         >
           {children}
         </motion.div>
