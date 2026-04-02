@@ -105,7 +105,7 @@ export default function ArtisansSection() {
                 const initials = getInitials(artisan.name);
                 const ratingLabel = artisan.rating !== undefined ? artisan.rating.toFixed(1) : "N/A";
                 const reviewsLabel = `${artisan.reviews} avis`;
-                const specialty = artisan.specialty?.trim() || "Services varies";
+              const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
                 return (
                   <div
@@ -159,7 +159,7 @@ export default function ArtisansSection() {
                     ) : null}
 
                     <Link
-                      href="/artisans"
+                      href={`/artisans/${artisan.id}`}
                       className="block mt-5 text-center text-gray-900 text-sm font-semibold border border-gray-200 rounded-lg py-2.5 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
                     >
                       Voir Profil

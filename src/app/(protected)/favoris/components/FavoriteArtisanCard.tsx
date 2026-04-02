@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
+import Link from "next/link";
 import type { PublicArtisan } from "@/types/public-services";
 import { Heart, MapPin, Star } from "lucide-react";
 
@@ -8,32 +9,6 @@ interface FavoriteArtisanCardProps {
   busy?: boolean;
   onRemove: (artisanId: number) => void | Promise<void>;
   onReserve: (artisan: PublicArtisan) => void;
-}
-
-const SPECIALTY_FR: Record<string, string> = {
-  plumber:      "Plombier",
-  electrician:  "Électricien",
-  painter:      "Peintre",
-  carpenter:    "Menuisier",
-  hvac:         "Climatisation",
-  locksmith:    "Serrurier",
-  gardener:     "Jardinier",
-  mason:        "Maçon",
-  cleaner:      "Nettoyage",
-  welder:       "Soudeur",
-};
-
-function toFrenchSpecialty(specialty?: string): string {
-  if (!specialty) return "Artisan";
-  const key = specialty.trim().toLowerCase();
-  // Direct key match
-  if (SPECIALTY_FR[key]) return SPECIALTY_FR[key];
-  // Partial match
-  for (const [en, fr] of Object.entries(SPECIALTY_FR)) {
-    if (key.includes(en)) return fr;
-  }
-  // Return as-is if no match found (backend may already send French)
-  return specialty.trim();
 }
 
 function getSpecialtyTheme(specialty?: string) {
@@ -64,7 +39,7 @@ export default function FavoriteArtisanCard({
       ? artisan.reviews
       : 0;
 
-  const specialty  = toFrenchSpecialty(artisan.specialty);
+  const specialty = artisan.specialty?.trim() || "Artisan";
   const priceLabel =
     artisan.base_price && artisan.base_price > 0
       ? `Dès ${Math.round(artisan.base_price)} TND/h`
@@ -139,13 +114,21 @@ export default function FavoriteArtisanCard({
         {/* Price + Reserve */}
         <div className="flex items-center justify-between gap-3">
           <div className="text-[14px] font-medium text-[#22150f]">{priceLabel}</div>
-          <button
-            type="button"
-            onClick={() => onReserve(artisan)}
-            className="rounded-full bg-[#ff6b00] px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#e55f00]"
-          >
-            Réserver
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/artisans/${artisan.id}`}
+              className="rounded-full border border-[#ffd6b8] bg-[#fff4ea] px-4 py-2 text-[13px] font-semibold text-[#d95e00] transition-colors hover:bg-[#ffecdd]"
+            >
+              Profil
+            </Link>
+            <button
+              type="button"
+              onClick={() => onReserve(artisan)}
+              className="rounded-full bg-[#ff6b00] px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#e55f00]"
+            >
+              Reserver
+            </button>
+          </div>
         </div>
       </div>
     </article>

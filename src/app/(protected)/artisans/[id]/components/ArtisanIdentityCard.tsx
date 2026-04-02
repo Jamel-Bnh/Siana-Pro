@@ -1,0 +1,77 @@
+/* eslint-disable @next/next/no-img-element */
+
+import { Briefcase, MapPin, Star } from "lucide-react";
+import type { PublicArtisan } from "@/types/public-services";
+
+type ArtisanIdentityCardProps = {
+  artisan: PublicArtisan;
+  tags: string[];
+};
+
+export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCardProps) {
+  const name = artisan.name || "Artisan";
+  const specialty = artisan.specialty?.trim() || "Artisan professionnel";
+  const location = artisan.location?.trim() || "Tunisie";
+  const reviewsCount = artisan.reviews ?? 0;
+  const rating = artisan.rating && artisan.rating > 0 ? artisan.rating.toFixed(1) : "0.0";
+
+  return (
+    <section className="rounded-2xl border border-[#e1e6ef] bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.05)]">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div className="flex min-w-0 items-start gap-4">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-[#f5f7fb] bg-[#d7deeb]">
+            {artisan.avatar?.trim() ? (
+              <img src={artisan.avatar} alt={name} className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-xl font-bold text-[#2e4b89]">
+                {name.slice(0, 1).toUpperCase()}
+              </div>
+            )}
+            <span className="absolute bottom-1 right-0 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#17c964] text-white">
+              ✓
+            </span>
+          </div>
+
+          <div className="min-w-0">
+            <h1 className="truncate text-[32px] leading-tight font-extrabold text-[#111a2d]">
+              {name}
+            </h1>
+            <p className="mt-1 text-sm font-medium text-[#3f5f9d]">
+              {specialty} · {location}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-[#4d5f7f]">
+              <span className="inline-flex items-center gap-1 text-[#1f4fbf] font-semibold">
+                <Star className="h-4 w-4 fill-[#f5b100] text-[#f5b100]" /> {rating}
+                <span className="font-normal text-[#4d5f7f]">({reviewsCount} avis)</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Briefcase className="h-4 w-4 text-[#1f4fbf]" />
+                10 ans d&apos;experience
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-4 w-4 text-[#1f4fbf]" />
+                {location}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <span className="inline-flex h-8 items-center rounded-full border border-[#b8cffb] bg-[#eaf2ff] px-3 text-xs font-semibold text-[#1f4fbf]">
+          PRO
+        </span>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span
+            key={tag}
+            className="inline-flex rounded-md border border-[#e4e8ef] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#52627f]"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+}
