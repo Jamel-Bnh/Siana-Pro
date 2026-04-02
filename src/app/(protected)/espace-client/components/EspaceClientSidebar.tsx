@@ -15,7 +15,11 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { label: "Profil", href: "/espace-client/profile", icon: User },
-  { label: "Mes reservations", href: "/espace-client/reservations", icon: Calendar },
+  {
+    label: "Mes reservations",
+    href: "/espace-client/reservations",
+    icon: Calendar,
+  },
   { label: "Messages", href: "/espace-client/messages", icon: MessageSquare },
   { label: "Favoris", href: "/espace-client/favoris", icon: Heart },
   { label: "Paiement", href: "/espace-client/paiement", icon: CreditCard },
@@ -30,7 +34,7 @@ export default function EspaceClientSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-full flex-col rounded-2xl bg-white p-4 shadow-[0_14px_32px_-26px_rgba(28,95,212,0.42)] lg:sticky lg:top-4 lg:min-h-[calc(100dvh-7rem)] lg:w-72 lg:self-start">
+    <aside className="flex w-full flex-col rounded-2xl bg-white p-4 lg:min-h-[calc(100dvh-260px)] lg:w-full lg:max-w-72 lg:self-start lg:border-r lg:border-[#e1eaf9] lg:shadow-none">
       <div className="px-1 pb-4">
         <h2 className="text-[21px] font-extrabold leading-tight text-[#224186]">
           Tableau de bord
@@ -56,7 +60,9 @@ export default function EspaceClientSidebar() {
               <Icon
                 className={cn(
                   "h-4 w-4",
-                  active ? "text-[#1d448f]" : "text-[#6278a1] group-hover:text-[#1d448f]",
+                  active
+                    ? "text-[#1d448f]"
+                    : "text-[#6278a1] group-hover:text-[#1d448f]",
                 )}
               />
               <span>{label}</span>
@@ -66,7 +72,9 @@ export default function EspaceClientSidebar() {
       </nav>
 
       <div className="mt-8 rounded-2xl bg-white p-3 lg:mt-auto">
-        <p className="text-[10px] uppercase tracking-[0.08em] text-[#7f93bc]">Besoin d&apos;aide ?</p>
+        <p className="text-[10px] uppercase tracking-[0.08em] text-[#7f93bc]">
+          Besoin d&apos;aide ?
+        </p>
         <p className="mt-2 text-[11px] leading-4 text-[#5f739b]">
           Consultez notre centre d&apos;assistance pour toute question.
         </p>
