@@ -1,0 +1,223 @@
+"use client";
+
+import Link from "next/link";
+import { Suspense, useMemo, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  CalendarDays,
+  CreditCard,
+  FileText,
+  MapPin,
+  RotateCcw,
+  UserCircle2,
+  XCircle,
+} from "lucide-react";
+import ReservationsNavbar from "../components/ReservationsNavbar";
+import ReservationsFooter from "../components/ReservationsFooter";
+import { useReservationDetails } from "../hooks/useReservationDetails";
+
+function formatDate(unixTimestamp: number) {
+  if (!unixTimestamp || unixTimestamp <= 0) {
+    return "-";
+  }
+
+  return new Date(unixTimestamp * 1000).toLocaleString("fr-TN", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function ReservationDetailsInner() {
+  const router = useRouter();
+  const params = useParams<{ id: string }>();
+  const reservationId = Number(params?.id || 0);
+
+  const {
+    reservation,
+    artisan,
+    invoice,
+    loading,
+    error,
+    busy,
+    cancelReservation,
+    payReservation,
+    rebookReservation,
+  } = useReservationDetails(Number.isFinite(reservationId) ? reservationId : null);
+
+  const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+
+  const isPaid = useMemo(() => reservation?.payment_status === "paid", [reservation?.payment_status]);
+
+  return (
+    <div className="min-h-screen bg-[#f4f4f5]">
+      <ReservationsNavbar profile={null} />
+
+      {feedbackMessage ? (
+        <div className="fixed right-6 top-24 z-50 rounded-xl bg-[#111827] px-5 py-3 text-sm text-white shadow-xl">
+          {feedbackMessage}
+        </div>
+      ) : null}
+
+      <main className="mx-auto w-full max-w-360 px-7 py-8">
+        <button
+          type="button"
+          onClick={() => router.push("/reservations")}
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#475467] hover:text-[#ff6b00]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Retour aux réservations
+        </button>
+
+        {loading ? (
+          <div className="mt-6 h-90 animate-pulse rounded-2xl bg-[#e9eaee]" />
+        ) : error || !reservation ? (
+          <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+            {error || "Réservation introuvable."}
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
+            <section className="rounded-2xl border border-[#e4e7ec] bg-white p-6">
+              <h1 className="text-3xl font-semibold text-[#101828]">Réservation #{reservation.id}</h1>
+              <p className="mt-2 text-sm text-[#667085]">Statut: {reservation.status}</p>
+
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="rounded-xl bg-[#f8fafc] p-4">
+                  <p className="text-xs font-medium text-[#667085]">Artisan</p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#eef2f7]">
+                      {artisan?.avatar ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={artisan.avatar} alt={artisan.name || "Artisan"} className="h-full w-full object-cover" />
+                      ) : (
+                        <UserCircle2 className="h-6 w-6 text-[#98a2b3]" />
+                      )}
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#1f2a44]">{artisan?.name || reservation.partner?.username || "Non attribué"}</p>
+                      <p className="text-xs text-[#667085]">{artisan?.specialty || "Service"}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-[#f8fafc] p-4">
+                  <p className="text-xs font-medium text-[#667085]">Montant</p>
+                  <p className="mt-2 text-2xl font-semibold text-[#101828]">{reservation.total_price.toFixed(0)} TND</p>
+                  <p className="mt-1 text-xs text-[#667085]">Paiement: {reservation.payment_status}</p>
+                </div>
+
+                <div className="rounded-xl bg-[#f8fafc] p-4">
+                  <p className="inline-flex items-center gap-2 text-xs font-medium text-[#667085]">
+                    <CalendarDays className="h-4 w-4" />
+                    Date d&apos;intervention
+                  </p>
+                  <p className="mt-2 text-sm text-[#344054]">{formatDate(reservation.scheduled_at)}</p>
+                </div>
+
+                <div className="rounded-xl bg-[#f8fafc] p-4">
+                  <p className="inline-flex items-center gap-2 text-xs font-medium text-[#667085]">
+                    <MapPin className="h-4 w-4" />
+                    Adresse
+                  </p>
+                  <p className="mt-2 text-sm text-[#344054]">{reservation.address || "-"}</p>
+                </div>
+              </div>
+
+              {reservation.notes ? (
+                <div className="mt-5 rounded-xl border border-[#e4e7ec] p-4">
+                  <p className="text-xs font-medium text-[#667085]">Notes</p>
+                  <p className="mt-2 text-sm text-[#344054]">{reservation.notes}</p>
+                </div>
+              ) : null}
+            </section>
+
+            <aside className="space-y-4 rounded-2xl border border-[#e4e7ec] bg-white p-6">
+              <h2 className="text-lg font-semibold text-[#101828]">Actions</h2>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  void cancelReservation()
+                    .then(() => setFeedbackMessage("Réservation annulée."))
+                    .catch((cancelError) => {
+                      setFeedbackMessage(cancelError instanceof Error ? cancelError.message : "Annulation impossible.");
+                    });
+                }}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#fda29b] text-sm font-semibold text-[#d92d20] hover:bg-[#fff5f5] disabled:opacity-60"
+              >
+                <XCircle className="h-4 w-4" />
+                Annuler la réservation
+              </button>
+
+              <button
+                type="button"
+                disabled={busy || isPaid}
+                onClick={() => {
+                  void payReservation()
+                    .then(() => setFeedbackMessage("Paiement enregistré."))
+                    .catch((payError) => {
+                      setFeedbackMessage(payError instanceof Error ? payError.message : "Paiement impossible.");
+                    });
+                }}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#ff6b00] text-sm font-semibold text-white hover:bg-[#e86000] disabled:opacity-60"
+              >
+                <CreditCard className="h-4 w-4" />
+                {isPaid ? "Déjà payé" : "Payer"}
+              </button>
+
+              {invoice ? (
+                <div className="rounded-xl border border-[#d0d5dd] p-3 text-sm text-[#475467]">
+                  <p className="font-semibold text-[#1f2a44]">Facture</p>
+                  <p className="mt-1">N° {invoice.invoice_number}</p>
+                  <p className="mt-1">Émise le {formatDate(invoice.issued_at)}</p>
+                  <p className="mt-2 inline-flex items-center gap-2 text-[#344054]">
+                    <FileText className="h-4 w-4" />
+                    Montant {invoice.amount} TND
+                  </p>
+                </div>
+              ) : null}
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  void rebookReservation()
+                    .then(() => setFeedbackMessage("Nouvelle réservation créée."))
+                    .catch((rebookError) => {
+                      setFeedbackMessage(rebookError instanceof Error ? rebookError.message : "Action impossible.");
+                    });
+                }}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#ff6b00] text-sm font-semibold text-[#ff6b00] hover:bg-[#fff3ea] disabled:opacity-60"
+              >
+                <RotateCcw className="h-4 w-4" />
+                Réserver à nouveau
+              </button>
+
+              <Link
+                href="/reservations"
+                className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-[#d0d5dd] text-sm font-medium text-[#475467] hover:bg-[#f8fafc]"
+              >
+                Retour à la liste
+              </Link>
+            </aside>
+          </div>
+        )}
+      </main>
+
+      <ReservationsFooter />
+    </div>
+  );
+}
+
+export default function ReservationDetailsPage() {
+  return (
+    <Suspense>
+      <ReservationDetailsInner />
+    </Suspense>
+  );
+}

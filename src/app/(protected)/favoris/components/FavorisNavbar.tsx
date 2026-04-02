@@ -69,7 +69,7 @@ export default function FavorisNavbar({
             Services
           </Link>
           <Link
-            href="/profile/reservations"
+            href="/reservations"
             className="text-[15px] font-medium text-gray-700 transition-colors hover:text-[#ff6b00]"
           >
             Mes Réservations

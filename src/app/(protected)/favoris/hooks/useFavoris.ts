@@ -271,12 +271,16 @@ export function useFavoris() {
           total_price: payload.totalPrice,
         },
       });
+      // Navigate to reservations page to show the new booking
+      setTimeout(() => {
+        router.push("/reservations");
+      }, 1500);
     } catch (error) {
       throw new Error(getErrorMessage(error, "Impossible de creer cette reservation."));
     } finally {
       setBookingBusy(false);
     }
-  }, []);
+  }, [router]);
 
   const hasMore = artisans.length < total;
   const activeFiltersCount = useMemo(() => {
