@@ -7,11 +7,12 @@ import {
   useRef,
   useState,
 } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ImagePlus, LoaderCircle, SendHorizonal, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 type ComposerAttachment = {
   fileName: string;
@@ -42,8 +43,10 @@ export function ChatComposer({
 }: ChatComposerProps) {
   const [draft, setDraft] = useState("");
   const [attachment, setAttachment] = useState<ComposerAttachment | null>(null);
+  const [isFocused, setIsFocused] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const uploadRequestRef = useRef(0);
+  const reduceMotion = useReducedMotion();
 
   const clearAttachment = useCallback(() => {
     setAttachment((previous) => {
@@ -153,50 +156,70 @@ export function ChatComposer({
     }
   };
 
+  const canSend = Boolean(draft.trim() || attachment?.uploadedUrl);
+
   return (
     <div className="shrink-0 border-t border-[#ece1d7] bg-[#faf7f3] px-2.5 py-2.5 md:px-4 md:py-3">
-      {attachment ? (
-        <div className="mb-2 rounded-2xl border border-[#efe1d5] bg-[#fff8f2] p-2">
-          <div className="flex items-start gap-2">
-            <div className="relative h-12 w-12 overflow-hidden rounded-xl bg-[#f4ebe3]">
-              <Image
-                height={48}
-                width={48}
-                src={attachment.previewUrl}
-                alt={attachment.fileName}
-                className="h-full w-full object-cover"
-              />
-              {attachment.uploading ? (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <LoaderCircle className="h-3.5 w-3.5 animate-spin text-white" />
-                </div>
-              ) : null}
-            </div>
+      <AnimatePresence initial={false}>
+        {attachment ? (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+            style={{
+              borderColor: "var(--chat-accent-soft-border)",
+              backgroundColor: "var(--chat-accent-soft-bg)",
+            }}
+            className="mb-2 rounded-2xl border p-2"
+          >
+            <div className="flex items-start gap-2">
+              <div className="relative h-12 w-12 overflow-hidden rounded-xl bg-[#f4ebe3]">
+                <Image
+                  height={48}
+                  width={48}
+                  src={attachment.previewUrl}
+                  alt={attachment.fileName}
+                  className="h-full w-full object-cover"
+                />
+                {attachment.uploading ? (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                    <LoaderCircle className="h-3.5 w-3.5 animate-spin text-white" />
+                  </div>
+                ) : null}
+              </div>
 
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-semibold text-[#241812] md:text-xs">
-                {attachment.fileName}
-              </p>
-              <p className="mt-0.5 text-[10px] text-[#9a7965] md:text-[11px]">
-                {attachment.uploading
-                  ? "Téléversement en cours..."
-                  : attachment.error
-                    ? attachment.error
-                    : "Image prête à être envoyée"}
-              </p>
-            </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[11px] font-semibold text-[#241812] md:text-xs">
+                  {attachment.fileName}
+                </p>
+                <p className="mt-0.5 text-[10px] text-[#9a7965] md:text-[11px]">
+                  {attachment.uploading
+                    ? "Téléversement en cours..."
+                    : attachment.error
+                      ? attachment.error
+                      : "Image prête à être envoyée"}
+                </p>
+              </div>
 
-            <button
-              type="button"
-              onClick={clearAttachment}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#ecd7c9] bg-white text-[#aa7755] transition hover:bg-[#fff1e7]"
-              aria-label="Supprimer l'image"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          </div>
-        </div>
-      ) : null}
+              <motion.button
+                type="button"
+                onClick={clearAttachment}
+                whileHover={reduceMotion ? undefined : { opacity: 0.82 }}
+                whileTap={reduceMotion ? undefined : { opacity: 0.64 }}
+                style={{
+                  borderColor: "var(--chat-accent-soft-border)",
+                  color: "var(--chat-accent-soft-text)",
+                }}
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border bg-white transition hover:bg-[#f4efe9]"
+                aria-label="Supprimer l'image"
+              >
+                <X className="h-3 w-3" />
+              </motion.button>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div className="flex items-center gap-2 md:gap-2.5">
         <input
@@ -209,11 +232,23 @@ export function ChatComposer({
           }}
         />
 
-        <button
+        <motion.button
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploadingImage}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-transparent text-[#b06f44] transition hover:text-[#f06924] disabled:cursor-wait disabled:opacity-70 md:h-10 md:w-10"
+          style={{ color: "var(--chat-accent-soft-text)" }}
+          whileHover={
+            reduceMotion || uploadingImage
+              ? undefined
+              : {
+                  opacity: 0.82,
+                  boxShadow: "0 14px 28px -24px var(--chat-accent-glow)",
+                }
+          }
+          whileTap={
+            reduceMotion || uploadingImage ? undefined : { opacity: 0.64 }
+          }
+          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center bg-transparent transition hover:text-[#2f2f2f] disabled:cursor-wait disabled:opacity-70 md:h-10 md:w-10"
           aria-label="Ajouter une image"
         >
           {uploadingImage ? (
@@ -221,27 +256,65 @@ export function ChatComposer({
           ) : (
             <ImagePlus className="h-5 w-5" />
           )}
-        </button>
+        </motion.button>
 
-        <div className="flex-1 rounded-2xl bg-[#fdfaf7] px-3 shadow-[inset_0_0_0_1px_rgba(237,226,215,0.8)] md:px-4">
+        <div
+          style={
+            isFocused
+              ? {
+                  boxShadow:
+                    "inset 0 0 0 1px var(--chat-accent-soft-border), 0 18px 34px -28px var(--chat-accent-glow-strong)",
+                }
+              : undefined
+          }
+          className={cn(
+            "flex-1 rounded-2xl bg-[#fdfaf7] px-3 transition-shadow md:px-4",
+            isFocused ? "" : "shadow-[inset_0_0_0_1px_rgba(237,226,215,0.8)]",
+          )}
+        >
           <Input
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={handleComposerKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             placeholder="Écrivez votre message..."
-            className="h-10 w-full border-none bg-transparent p-0 text-[13px] leading-5 text-[#2c211c] placeholder:text-[#b47649] shadow-none focus-visible:ring-0 md:h-11 md:text-[14px]"
+            className="h-10 w-full cursor-text border-none bg-transparent p-0 text-[13px] leading-5 text-[#2c211c] placeholder:text-[#9a816f] shadow-none focus-visible:ring-0 md:h-11 md:text-[14px]"
           />
         </div>
 
-        <Button
+        <motion.button
           type="button"
           onClick={() => void handleSend()}
-          disabled={
-            sendingMessage ||
-            attachment?.uploading ||
-            (!draft.trim() && !attachment?.uploadedUrl)
+          disabled={sendingMessage || attachment?.uploading || !canSend}
+          whileHover={
+            reduceMotion || sendingMessage || !canSend || attachment?.uploading
+              ? undefined
+              : {
+                  opacity: 0.9,
+                  boxShadow: "0 20px 34px -16px var(--chat-accent-glow-strong)",
+                }
           }
-          className="h-10 w-10 shrink-0 rounded-full bg-[#ff6a00] p-0 text-white shadow-[0_16px_30px_-12px_rgba(255,106,0,0.8)] transition hover:bg-[#ef6200] disabled:bg-[#f1c8ae] md:h-11 md:w-11"
+          whileTap={
+            reduceMotion || sendingMessage || !canSend || attachment?.uploading
+              ? undefined
+              : { opacity: 0.75 }
+          }
+          transition={{
+            duration: reduceMotion ? 0 : 0.18,
+            ease: "easeOut",
+          }}
+          style={{
+            backgroundColor:
+              sendingMessage || attachment?.uploading || !canSend
+                ? "#d8dde5"
+                : "var(--chat-accent)",
+            boxShadow:
+              sendingMessage || attachment?.uploading || !canSend
+                ? "none"
+                : "0 18px 32px -14px var(--chat-accent-glow-strong)",
+          }}
+          className="h-10 w-10 shrink-0 cursor-pointer rounded-full p-0 text-white transition disabled:cursor-not-allowed md:h-11 md:w-11"
           aria-label="Envoyer le message"
         >
           {sendingMessage ? (
@@ -249,7 +322,7 @@ export function ChatComposer({
           ) : (
             <SendHorizonal className="h-4.5 w-4.5" />
           )}
-        </Button>
+        </motion.button>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
+import { motion, useReducedMotion } from "framer-motion";
 import { CheckCheck } from "lucide-react";
 
 import {
@@ -24,43 +23,87 @@ export function MessageBubble({
   own,
   showAvatar,
 }: MessageBubbleProps) {
+  const reduceMotion = useReducedMotion();
   const avatarUrl = getChatUserAvatarUrl(message.sender);
   const displayName = getChatUserDisplayName(message.sender);
   const hasImage = Boolean(message.media_url);
 
   return (
     <div className={cn("flex w-full", own ? "justify-end" : "justify-start")}>
-      <div
+      <motion.div
         className={cn(
           "flex max-w-[84%] items-end gap-2 md:max-w-[68%]",
           own ? "flex-row-reverse" : "flex-row",
         )}
+        whileHover={
+          reduceMotion
+            ? undefined
+            : {
+                opacity: 0.97,
+              }
+        }
+        transition={{
+          duration: reduceMotion ? 0 : 0.18,
+          ease: "easeOut",
+        }}
       >
         {showAvatar ? (
-          <img
+          <motion.img
             src={avatarUrl}
             alt={displayName}
             className="h-6 w-6 shrink-0 rounded-full object-cover"
+            whileHover={reduceMotion ? undefined : { opacity: 0.88 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.18,
+              ease: "easeOut",
+            }}
           />
         ) : (
           <div className="h-6 w-6 shrink-0" />
         )}
 
-        <div className={cn("min-w-0", own ? "text-right" : "text-left")}>
-          <div
-            className={cn(
-              "rounded-xl px-3.5 py-2",
+        <motion.div
+          className={cn("min-w-0", own ? "text-right" : "text-left")}
+          transition={{
+            duration: reduceMotion ? 0 : 0.18,
+            ease: "easeOut",
+          }}
+        >
+          <motion.div
+            style={
               own
-                ? "rounded-br-sm bg-[#ff6908] text-white"
+                ? {
+                    backgroundColor: "var(--chat-accent)",
+                  }
+                : undefined
+            }
+            className={cn(
+              "rounded-xl px-3.5 py-2 transition-shadow",
+              own
+                ? "rounded-br-sm text-white"
                 : "rounded-bl-sm border border-[#eee4db] bg-white text-[#2b1f19] shadow-[0_2px_8px_rgba(38,25,18,0.06)]",
             )}
+            whileHover={
+              reduceMotion
+                ? undefined
+                : {
+                    boxShadow: own
+                      ? "0 18px 34px -26px var(--chat-accent-glow-strong)"
+                      : "0 18px 36px -28px rgba(38, 25, 18, 0.24)",
+                  }
+            }
           >
             {hasImage ? (
               <div className="overflow-hidden rounded-xl bg-black/10">
-                <img
+                <motion.img
                   src={resolveChatMediaUrl(message.media_url)}
                   alt={message.content || "Image envoyée"}
                   className="max-h-64 w-full object-cover"
+                  whileHover={reduceMotion ? undefined : { opacity: 0.94 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.24,
+                    ease: "easeOut",
+                  }}
                 />
               </div>
             ) : null}
@@ -75,19 +118,20 @@ export function MessageBubble({
                 {message.content}
               </p>
             ) : null}
-          </div>
+          </motion.div>
 
           <div
+            style={{ color: "var(--chat-accent-muted)" }}
             className={cn(
-              "mt-0.5 flex items-center gap-1 px-1 text-[9px] text-[#bf7d55]",
+              "mt-0.5 flex items-center gap-1 px-1 text-[9px]",
               own ? "justify-end" : "justify-start",
             )}
           >
             <span>{formatMessageTime(message.created_at)}</span>
             {own ? <CheckCheck className="h-3 w-3" /> : null}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

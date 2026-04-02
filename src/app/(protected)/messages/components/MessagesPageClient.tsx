@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useSearchParams } from "next/navigation";
 import { CircleAlert } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import Navbar from "@/components/navigation/Navbar";
 import { ConversationSidebar } from "./chat/sidebar/ConversationSidebar";
 import { ConversationThread } from "./chat/conversationthread/ConversationThread";
+import { resolveChatTheme } from "./chat/chat-theme";
 import { useChat } from "../hooks/useChat";
+
+const EASE_SMOOTH = [0.16, 1, 0.3, 1] as const;
 
 export default function MessagesPageClient() {
   const {
+    sessionUser,
     currentUserId,
     searchValue,
     setSearchValue,
@@ -46,6 +50,23 @@ export default function MessagesPageClient() {
   const [mobileConversationOpen, setMobileConversationOpen] =
     useState(shouldAutoOpenThread);
   const reduceMotion = useReducedMotion();
+  const chatTheme = useMemo(() => resolveChatTheme(sessionUser), [sessionUser]);
+
+  const chatThemeStyle = useMemo(
+    () =>
+      ({
+        "--chat-accent": chatTheme.accent,
+        "--chat-accent-strong": chatTheme.accentStrong,
+        "--chat-accent-soft-bg": chatTheme.accentSoftBg,
+        "--chat-accent-soft-bg-hover": chatTheme.accentSoftBgHover,
+        "--chat-accent-soft-border": chatTheme.accentSoftBorder,
+        "--chat-accent-soft-text": chatTheme.accentSoftText,
+        "--chat-accent-muted": chatTheme.accentMuted,
+        "--chat-accent-glow": chatTheme.accentGlow,
+        "--chat-accent-glow-strong": chatTheme.accentGlowStrong,
+      }) as CSSProperties,
+    [chatTheme],
+  );
 
   useEffect(() => {
     if (!actionError) {
@@ -66,25 +87,85 @@ export default function MessagesPageClient() {
   }, [pageError, clearPageError]);
 
   return (
-    <div className="relative flex h-dvh flex-col overflow-hidden bg-[#f3efea]">
+    <div
+      style={chatThemeStyle}
+      className="relative flex h-dvh flex-col overflow-hidden bg-[#f3efea]"
+    >
       <Navbar />
 
-      {(pageError || actionError) && (
-        <div className="pointer-events-none fixed inset-x-0 top-18 z-50 flex justify-center px-4 md:top-20">
-          <div className="max-w-xl rounded-2xl border border-[#f3d4c2] bg-white/95 px-4 py-3 text-sm text-[#6b4a38] shadow-[0_18px_40px_-30px_rgba(31,20,14,0.5)] backdrop-blur">
-            <div className="flex items-start gap-2">
-              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#f06924]" />
-              <span>{actionError || pageError}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                opacity: [0.2, 0.34, 0.2],
+              }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : {
+                duration: 5.6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
+        style={{
+          background:
+            "radial-gradient(ellipse at center, var(--chat-accent-glow), transparent 72%)",
+        }}
+        className="pointer-events-none absolute inset-x-0 top-20 z-0 h-24 blur-2xl"
+      />
+
+      <AnimatePresence>
+        {pageError || actionError ? (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.26,
+              ease: EASE_SMOOTH,
+            }}
+            className="pointer-events-none fixed inset-x-0 top-18 z-50 flex justify-center px-4 md:top-20"
+          >
+            <motion.div
+              initial={
+                reduceMotion ? false : { opacity: 0, filter: "blur(6px)" }
+              }
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              exit={
+                reduceMotion ? undefined : { opacity: 0, filter: "blur(4px)" }
+              }
+              transition={{
+                duration: reduceMotion ? 0 : 0.3,
+                ease: EASE_SMOOTH,
+              }}
+              style={{
+                borderColor: "var(--chat-accent-soft-border)",
+                color: "var(--chat-accent-soft-text)",
+              }}
+              className="max-w-xl rounded-2xl border bg-white/95 px-4 py-3 text-sm shadow-[0_18px_40px_-30px_rgba(31,20,14,0.5)] backdrop-blur"
+            >
+              <div className="flex items-start gap-2">
+                <CircleAlert
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  style={{ color: "var(--chat-accent)" }}
+                />
+                <span>{actionError || pageError}</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.28, ease: "easeOut" }}
-        className="flex min-h-0 flex-1 overflow-hidden border-t border-[#e9ded4] bg-[#f3efea]"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.42, ease: EASE_SMOOTH }}
+        className="relative z-10 flex min-h-0 flex-1 overflow-hidden border-t border-[#e9ded4] bg-[#f3efea]"
       >
         <ConversationSidebar
           searchValue={searchValue}

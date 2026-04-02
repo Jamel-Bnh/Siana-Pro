@@ -5,7 +5,10 @@ import { ArrowLeft } from "lucide-react";
 export function EmptyThread() {
   return (
     <div className="flex h-full flex-col items-center justify-center bg-[#f5f0eb] px-8 text-center">
-      <div className="rounded-full bg-white p-4 text-[#f06924] shadow-sm">
+      <div
+        style={{ color: "var(--chat-accent)" }}
+        className="rounded-full bg-white p-4 shadow-sm"
+      >
         <ArrowLeft className="h-8 w-8" />
       </div>
       <h2 className="mt-5 text-2xl font-semibold text-[#221712]">

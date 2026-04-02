@@ -1,12 +1,28 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
 import { LoaderCircle, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import type { ChatConversationSummary } from "@/types/chat";
 import { ConversationListItem } from "./ConversationListItem";
 import { EmptyInbox } from "./EmptyInbox";
+
+const listVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.045,
+      delayChildren: 0.04,
+    },
+  },
+};
 
 type ConversationSidebarProps = {
   searchValue: string;
@@ -29,10 +45,12 @@ export function ConversationSidebar({
   mobileConversationOpen,
   onSelectConversation,
 }: ConversationSidebarProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <aside
       className={cn(
-        "flex w-full shrink-0 flex-col border-r border-[#ede3da] bg-[#fffdfb] md:w-97.5 lg:w-105 xl:w-110",
+        "flex w-full shrink-0 flex-col border-r border-[#ede3da] bg-white md:w-97.5 lg:w-105 xl:w-110",
         mobileConversationOpen ? "hidden md:flex" : "flex",
       )}
     >
@@ -42,31 +60,63 @@ export function ConversationSidebar({
         </h1>
 
         <div className="relative mt-3 md:mt-4">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#b47145] md:h-5 md:w-5" />
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 md:h-5 md:w-5"
+            style={{ color: "var(--chat-accent-soft-text)" }}
+          />
           <input
             type="search"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
             placeholder="Rechercher un artisan..."
-            className="h-11 w-full rounded-2xl border border-[#f2ebe3] bg-[#fbf7f4] pl-10 pr-3 text-[14px] text-[#2c211c] placeholder:text-[#b67447] md:h-12 md:pl-11 md:pr-4 md:text-[15px]"
+            className="h-11 w-full cursor-text rounded-2xl border border-[#f2ebe3] bg-white pl-10 pr-3 text-[14px] text-[#2c211c] transition-[border-color,box-shadow] outline-none placeholder:text-[#9a816f] focus:border-[#dfd1c6] focus:shadow-[0_16px_34px_-28px_rgba(28,95,212,0.28)] md:h-12 md:pl-11 md:pr-4 md:text-[15px]"
           />
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-2.5 py-2.5 md:px-3 md:py-3">
         {creatingConversation ? (
-          <div className="mx-1 mb-2 flex items-center gap-2 rounded-2xl border border-[#f1e2d8] bg-white px-3 py-2 text-xs text-[#7f5f4d]">
-            <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#f06924]" />
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.24,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mx-1 mb-2 flex items-center gap-2 rounded-2xl border border-[#f1e2d8] bg-white px-3 py-2 text-xs text-[#7f5f4d]"
+          >
+            <LoaderCircle
+              className="h-3.5 w-3.5 animate-spin"
+              style={{ color: "var(--chat-accent)" }}
+            />
             Ouverture de la conversation...
-          </div>
+          </motion.div>
         ) : null}
 
         {conversationsLoading ? (
           <div className="space-y-1.5">
             {Array.from({ length: 6 }).map((_, index) => (
-              <div
+              <motion.div
                 key={index}
-                className="mx-1 h-16 animate-pulse rounded-2xl bg-[#f5ede7]"
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        opacity: [0.45, 0.9, 0.45],
+                      }
+                }
+                transition={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        duration: 1.35,
+                        repeat: Infinity,
+                        delay: index * 0.08,
+                        ease: "easeInOut",
+                      }
+                }
+                className="mx-1 h-16 rounded-2xl bg-[#f5ede7]"
               />
             ))}
           </div>
@@ -74,7 +124,13 @@ export function ConversationSidebar({
           <EmptyInbox />
         ) : (
           <AnimatePresence initial={false}>
-            <motion.div layout className="space-y-2">
+            <motion.div
+              layout
+              className="space-y-2"
+              variants={listVariants}
+              initial={reduceMotion ? false : "hidden"}
+              animate="visible"
+            >
               {conversations.map((conversation) => (
                 <ConversationListItem
                   key={conversation.id}
