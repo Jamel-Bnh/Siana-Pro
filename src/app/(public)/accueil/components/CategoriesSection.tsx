@@ -15,26 +15,25 @@ import {
 
 export default function CategoriesSection() {
   const { categories } = useFetchCategories();
-  const categoriesList =
-    (categories && categories.length > 0 ? categories : fallbackCategories).map(
-      (category) => {
-        const key = resolveServiceKey(`${category.slug} ${category.name}`);
-        const originalName = category.name?.trim() || "";
-        const displayName =
-          key === "autre"
-            ? (originalName || categoryLabels.autre)
-            : categoryLabels[key];
+  const categoriesList = (
+    categories && categories.length > 0 ? categories : fallbackCategories
+  ).map((category) => {
+    const key = resolveServiceKey(`${category.slug} ${category.name}`);
+    const originalName = category.name?.trim() || "";
+    const displayName =
+      key === "autre"
+        ? originalName || categoryLabels.autre
+        : categoryLabels[key];
 
-        return {
-          ...category,
-          name: displayName,
-          icon: categoryIcons[key] || category.icon?.trim() || "",
-          image: categoryImages[key] || category.image?.trim() || "",
-          description:
-            category.description?.trim() || fallbackDescriptions[key] || "",
-        };
-      },
-    );
+    return {
+      ...category,
+      name: displayName,
+      icon: categoryIcons[key] || category.icon?.trim() || "",
+      image: categoryImages[key] || category.image?.trim() || "",
+      description:
+        category.description?.trim() || fallbackDescriptions[key] || "",
+    };
+  });
 
   return (
     <section className="py-16 lg:py-20 bg-[#F8F8FC]">
@@ -96,9 +95,8 @@ export default function CategoriesSection() {
                       <Image
                         src={cat.icon}
                         alt={`${cat.name} icon`}
-                        width={18}
-                        height={18}
-                        className="relative z-10 object-contain"
+                        fill
+                        className="relative bg-transparent object-contain"
                       />
                     </>
                   ) : null}

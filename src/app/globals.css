@@ -50,6 +50,17 @@ body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
+.route-transition-stack {
+  display: grid;
+  min-height: 100%;
+  isolation: isolate;
+}
+
+.route-transition-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
 /* Remove orange browser focus ring on all interactive elements */
 input:focus,
 input:focus-visible,
