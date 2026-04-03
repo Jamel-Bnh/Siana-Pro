@@ -2,10 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Bug } from "lucide-react";
 import type { PublicCategory } from "@/types/public-services";
 import { useFetchCategories } from "../hooks/fetchCategories";
 import {
+  categoryLabels,
   categoryIcons,
   categoryImages,
   fallbackCategories,
@@ -54,8 +54,11 @@ const ICON_THEME_BY_KEY: Record<ServiceKey, IconTheme> = {
   },
 };
 
-function buildDisplayCategories(categories: PublicCategory[] | undefined): DisplayCategory[] {
-  const source = categories && categories.length > 0 ? categories : fallbackCategories;
+function buildDisplayCategories(
+  categories: PublicCategory[] | undefined,
+): DisplayCategory[] {
+  const source =
+    categories && categories.length > 0 ? categories : fallbackCategories;
 
   return [...source]
     .sort((a, b) => {
@@ -72,10 +75,8 @@ function buildDisplayCategories(categories: PublicCategory[] | undefined): Displ
 
 export default function CategoriesSection() {
   const { categories } = useFetchCategories();
-  const categoriesList = (
-    categories && categories.length > 0 ? categories : fallbackCategories
-  ).map((category) => {
-    const key = resolveServiceKey(`${category.slug} ${category.name}`);
+  const categoriesList = buildDisplayCategories(categories).map((category) => {
+    const key = category.key;
     const originalName = category.name?.trim() || "";
     const displayName =
       key === "autre"
@@ -91,6 +92,7 @@ export default function CategoriesSection() {
         category.description?.trim() || fallbackDescriptions[key] || "",
     };
   });
+  const featuredCategories = categoriesList.slice(0, 4);
 
   return (
     <section className="py-16 lg:py-20 bg-[#F8F8FC]">
@@ -128,45 +130,55 @@ export default function CategoriesSection() {
 
         {/* Category Icons */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-          {topCategories.map((category) => {
-            const iconSrc = category.icon?.trim() || categoryIcons[category.key];
-            const iconTheme = ICON_THEME_BY_KEY[category.key] ?? ICON_THEME_BY_KEY.autre;
+          {categoriesList.map((category) => {
+            const iconSrc =
+              category.icon?.trim() || categoryIcons[category.key] || "";
+            const iconTheme =
+              ICON_THEME_BY_KEY[category.key] ?? ICON_THEME_BY_KEY.autre;
             return (
-            <Link
-              key={`${category.id}-${category.slug}`}
-              href={`/service-page?category_id=${category.id}`}
-              className="group"
-            >
-              <motion.div
-                className="flex flex-col items-center justify-center gap-2 rounded-xl border h-32.5 border-gray-100 bg-white px-3 py-4 shadow-sm hover:shadow-md transition-shadow"
-                whileHover={{ y: -3, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              <Link
+                key={`${category.id}-${category.slug}`}
+                href={`/service-page?category_id=${category.id}`}
+                className="group"
               >
-                <div className="relative w-12 h-12 rounded-full overflow-hidden bg-gray-50 flex items-center justify-center">
-                  {cat.icon ? (
-                    <>
-                      <Image
-                        src={cat.icon}
-                        alt=""
-                        fill
-                        sizes="48px"
-                        className="object-contain scale-[1.8] blur-md opacity-20"
-                      />
-                      <Image
-                        src={cat.icon}
-                        alt={`${cat.name} icon`}
-                        fill
-                        className="relative bg-transparent object-contain"
-                      />
-                    </>
-                  ) : null}
-                </div>
-                <span className="text-[11px] font-semibold text-gray-700 text-center truncate w-full">
-                  {category.name}
-                </span>
-              </motion.div>
-            </Link>
-          );
+                <motion.div
+                  className="flex flex-col items-center justify-center gap-2 rounded-xl border h-32.5 border-gray-100 bg-white px-3 py-4 shadow-sm hover:shadow-md transition-shadow"
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                >
+                  <div
+                    className={`relative w-12 h-12 rounded-full overflow-hidden flex items-center justify-center ${iconTheme.iconBgClass}`}
+                  >
+                    {iconSrc ? (
+                      <>
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          fill
+                          sizes="48px"
+                          className="object-contain scale-[1.8] blur-md opacity-20"
+                        />
+                        <Image
+                          src={iconSrc}
+                          alt={`${category.name} icon`}
+                          fill
+                          className="relative bg-transparent object-contain"
+                        />
+                      </>
+                    ) : (
+                      <span
+                        className={`text-sm font-semibold uppercase ${iconTheme.iconColorClass}`}
+                      >
+                        {category.name.slice(0, 1)}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[11px] font-semibold text-gray-700 text-center truncate w-full">
+                    {category.name}
+                  </span>
+                </motion.div>
+              </Link>
+            );
           })}
         </div>
 
@@ -174,44 +186,46 @@ export default function CategoriesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {featuredCategories.map((category) => {
             const description =
-              category.description?.trim() || fallbackDescriptions[category.key];
-            const cardImage = category.image?.trim() || categoryImages[category.key];
+              category.description?.trim() ||
+              fallbackDescriptions[category.key];
+            const cardImage =
+              category.image?.trim() || categoryImages[category.key];
 
             return (
-            <Link
-              key={`featured-${category.id}-${category.slug}`}
-              href={`/service-page?category_id=${category.id}`}
-              className="group"
-            >
-              <motion.div
-                className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-                whileHover={{ y: -4, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              <Link
+                key={`featured-${category.id}-${category.slug}`}
+                href={`/service-page?category_id=${category.id}`}
+                className="group"
               >
-                {cardImage ? (
-                  <Image
-                    src={cardImage}
-                    alt={category.name}
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-[#dfe7f7]" />
-                )}
+                <motion.div
+                  className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                >
+                  {cardImage ? (
+                    <Image
+                      src={cardImage}
+                      alt={category.name}
+                      fill
+                      className="object-cover"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-[#dfe7f7]" />
+                  )}
 
-                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/0" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/0" />
 
-                <div className="absolute inset-x-0 bottom-0 p-4">
-                  <h3 className="text-white font-semibold text-3xl truncate">
-                    {category.name}
-                  </h3>
-                  <p className="text-white/85 text-sm mt-1 truncate">
-                    {description}
-                  </p>
-                </div>
-              </motion.div>
-            </Link>
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <h3 className="text-white font-semibold text-3xl truncate">
+                      {category.name}
+                    </h3>
+                    <p className="text-white/85 text-sm mt-1 truncate">
+                      {description}
+                    </p>
+                  </div>
+                </motion.div>
+              </Link>
             );
           })}
         </div>
