@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const NAV_LINKS = [
   { href: "/service-page", label: "Services" },
@@ -20,7 +21,7 @@ export default function ArtisanProfileNavbar() {
       <div className="mx-auto flex w-full max-w-330 items-center justify-between px-6 py-3 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
           <Image
-            src="/Container%20(1).png"
+            src={getStaticAssetUrl("/Container%20(1).png")}
             alt="Siana Pro"
             width={120}
             height={26}

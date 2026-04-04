@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, Plus } from "lucide-react";
 import type { ViewerProfile } from "../hooks/useReservations";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 interface ReservationsNavbarProps {
   profile: ViewerProfile | null;
@@ -15,7 +16,13 @@ export default function ReservationsNavbar({ profile }: ReservationsNavbarProps)
     <header className="border-b border-[#e6e6e8] bg-white">
       <div className="mx-auto flex w-full max-w-360 items-center justify-between px-7 py-3">
         <Link href="/" className="flex items-center gap-2.5">
-          <Image src="/logo.png" alt="Siana Pro" width={140} height={38} className="h-9 w-auto" />
+          <Image
+            src={getStaticAssetUrl("/logo.png")}
+            alt="Siana Pro"
+            width={140}
+            height={38}
+            className="h-9 w-auto"
+          />
           <span className="text-xl font-bold text-[#1e2a4a] tracking-tight">Siana Pro</span>
         </Link>
 

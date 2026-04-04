@@ -11,6 +11,7 @@ import ArtisanIdentityCard from "./components/ArtisanIdentityCard";
 import BookingSidebar from "./components/BookingSidebar";
 import ReviewsPanel from "./components/ReviewsPanel";
 import { useArtisanProfile } from "./hooks/useArtisanProfile";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const DEFAULT_TAGS = [
   "Reparation de fuites",
@@ -67,9 +68,9 @@ export default function ProtectedArtisanProfilePage() {
   const portfolioImages = useMemo(() => {
     const seeded = [
       artisan?.cover_image || "",
-      "/Service-P/Plombier.jpg",
-      "/Service-P/technicien.avif",
-      "/accueil/service-plomberie.png",
+      getStaticAssetUrl("/Service-P/Plombier.jpg"),
+      getStaticAssetUrl("/Service-P/technicien.avif"),
+      getStaticAssetUrl("/accueil/service-plomberie.png"),
     ];
 
     const unique = seeded.filter((src, index) => src && seeded.indexOf(src) === index);

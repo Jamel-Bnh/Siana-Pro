@@ -13,6 +13,7 @@ import Pagination from "./components/Pagination";
 import { useArtisans } from "./hooks/useArtisans";
 import type { ArtisanSortMode } from "./hooks/useArtisans";
 import { isFavoriteAuthError, redirectToLoginWithReturn, setArtisanFavorite } from "@/lib/favorite-artisans";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 type ArtisanCardData = {
   id: number;
@@ -122,7 +123,7 @@ function ArtisansPageInner() {
             className="flex items-center gap-1 text-gray-500 hover:text-blue-600 transition-colors"
           >
             <Image
-              src="/Icon_1.png"
+              src={getStaticAssetUrl("/Icon_1.png")}
               alt="Accueil"
               width={16}
               height={16}

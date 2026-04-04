@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import type { ViewerProfile } from "../hooks/useFavoris";
 import Image from "next/image";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 interface FavorisNavbarProps {
   profile: ViewerProfile | null;
@@ -26,7 +27,7 @@ export default function FavorisNavbar({
         {/* Logo — far left */}
         <Link href="/" className="flex items-center gap-2.5">
           <Image
-            src="/logo.png"
+            src={getStaticAssetUrl("/logo.png")}
             alt="Siana Pro"
             width={140}
             height={40}

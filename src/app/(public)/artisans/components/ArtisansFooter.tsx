@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const serviceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
 const entrepriseLinks = [
@@ -26,7 +27,7 @@ export default function ArtisansFooter() {
           <div>
             <Link href="/" className="flex items-center mb-3 w-fit hover:opacity-80 transition-opacity">
               <Image
-                src="/Container%20(1).png"
+                src={getStaticAssetUrl("/Container%20(1).png")}
                 alt="Siana Pro"
                 width={120}
                 height={25}

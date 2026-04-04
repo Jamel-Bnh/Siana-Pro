@@ -1,15 +1,16 @@
 import Image from "next/image";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const teamMembers = [
   {
     name: "Sarah Ben Ali",
     role: "Responsable Opérations",
-    photo: "/apropos/avatar1.png",
+    photo: getStaticAssetUrl("/apropos/avatar1.png"),
   },
   {
     name: "Amine Kallel",
     role: "Directeur Technique",
-    photo: "/apropos/avatar2.png",
+    photo: getStaticAssetUrl("/apropos/avatar2.png"),
   },
 ];
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useFetchCategories } from "../hooks/fetchCategories";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const entrepriseLinks = [
   { label: "À propos", href: "/a-propos" },
@@ -30,7 +31,7 @@ export default function AboutFooter() {
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Image
-                src="/Container.png"
+                src={getStaticAssetUrl("/Container.png")}
                 alt="Siana Pro"
                 width={32}
                 height={32}

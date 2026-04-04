@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import { useSessionUser } from "@/components/auth/SessionUserProvider";
 import UserAccountMenu from "@/components/navigation/UserAccountMenu";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
@@ -17,7 +18,7 @@ function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
       <Image
-        src="/Container%20(1).png"
+        src={getStaticAssetUrl("/Container%20(1).png")}
         alt="Siana Pro"
         width={120}
         height={25}

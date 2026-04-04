@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 interface ArtisanCardProps {
   id: number;
@@ -136,7 +137,7 @@ export default function ArtisanCard({
             </div>
             {/* Verified badge */}
             <img
-              src="/verifier.png"
+              src={getStaticAssetUrl("/verifier.png")}
               alt="Vérifié"
               className="absolute -bottom-0.5 -right-0.5 h-5 w-5 object-contain"
             />

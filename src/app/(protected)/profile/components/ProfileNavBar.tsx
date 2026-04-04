@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { logoutAction } from "@/app/(auth)/actions";
 import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 import type { UserProfile } from "../hooks/useProfile";
 
 interface ProfileNavBarProps {
@@ -68,7 +69,7 @@ export default function ProfileNavBar({
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/Container%20(1).png"
+            src={getStaticAssetUrl("/Container%20(1).png")}
             alt="Siana Pro"
             width={120}
             height={25}

@@ -2,13 +2,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/providers/providers";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
+
+const siteIcon = getStaticAssetUrl("/logo.png");
 
 export const metadata: Metadata = {
   title: "Siana Pro - Plateforme pour professionnels",
   description:
     "La plus grande communauté de professionnels de la maintenance en Tunisie",
   icons: {
-    icon: "/logo.png",
+    icon: siteIcon,
   },
 };
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 export default function ServicesFooter() {
   return (
@@ -7,7 +8,7 @@ export default function ServicesFooter() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-8 py-8 text-sm text-[#667085] lg:flex-row lg:items-center lg:justify-between">
         <Link href="/" className="flex items-center">
           <Image
-            src="/Container%20(1).png"
+            src={getStaticAssetUrl("/Container%20(1).png")}
             alt="Siana Pro"
             width={120}
             height={25}

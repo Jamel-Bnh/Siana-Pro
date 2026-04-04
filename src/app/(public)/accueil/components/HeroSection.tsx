@@ -1,4 +1,5 @@
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getStaticBackgroundImage } from "@/lib/cloudinary-static-assets";
 
 export default function HeroSection() {
   return (
@@ -7,7 +8,7 @@ export default function HeroSection() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/accueil/homepage.png')",
+          backgroundImage: getStaticBackgroundImage("/accueil/homepage.png"),
         }}
       />
       {/* Dark overlay */}

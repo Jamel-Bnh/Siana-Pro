@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 import type { ApiListResponse, PublicCategory } from "@/types/public-services";
 
 const fallbackServiceLinks = [
@@ -65,7 +66,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center mb-3">
               <Image
-                src="/Container%20(1).png"
+                src={getStaticAssetUrl("/Container%20(1).png")}
                 alt="Siana Pro"
                 width={120}
                 height={25}

@@ -1,4 +1,5 @@
 import type { PublicCategory, PublicService } from "@/types/public-services";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 export type ServiceKey =
   | "plomberie"
@@ -48,22 +49,22 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
 };
 
 export const categoryImages: Record<ServiceKey, string | null> = {
-  plomberie: "/Service-P/Plombier.jpg",
-  electricite: "/Service-P/Electrician.avif",
-  peinture: "/Service-P/painteur.jpg",
-  menuiserie: "/Service-P/bricolage.jpg",
-  climatisation: "/Service-P/technicien.avif",
-  serrurerie: "/Service-P/bricolage.jpg",
+  plomberie: getStaticAssetUrl("/Service-P/Plombier.jpg"),
+  electricite: getStaticAssetUrl("/Service-P/Electrician.avif"),
+  peinture: getStaticAssetUrl("/Service-P/painteur.jpg"),
+  menuiserie: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+  climatisation: getStaticAssetUrl("/Service-P/technicien.avif"),
+  serrurerie: getStaticAssetUrl("/Service-P/bricolage.jpg"),
   autre: null,
 };
 
 export const categoryIcons: Record<ServiceKey, string | null> = {
-  plomberie: "/Service-P/icons/plomberie.svg",
-  electricite: "/Service-P/icons/electricite.svg",
-  peinture: "/Service-P/icons/peinture.svg",
-  menuiserie: "/Service-P/icons/bricolage.svg",
-  climatisation: "/Service-P/icons/climatisation.svg",
-  serrurerie: "/Service-P/icons/bricolage.svg",
+  plomberie: getStaticAssetUrl("/Service-P/icons/plomberie.svg"),
+  electricite: getStaticAssetUrl("/Service-P/icons/electricite.svg"),
+  peinture: getStaticAssetUrl("/Service-P/icons/peinture.svg"),
+  menuiserie: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
+  climatisation: getStaticAssetUrl("/Service-P/icons/climatisation.svg"),
+  serrurerie: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
   autre: null,
 };
 

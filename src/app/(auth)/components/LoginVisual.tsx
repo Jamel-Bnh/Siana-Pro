@@ -1,25 +1,29 @@
 import Image from "next/image";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 const avatars = [
-  { src: "/avatar1.jpg", alt: "Professional 1" },
-  { src: "/avatar2.jpg", alt: "Professional 2" },
-  { src: "/avatar3.jpg", alt: "Professional 3" },
+  { src: getStaticAssetUrl("/apropos/avatar1.png"), alt: "Professional 1" },
+  { src: getStaticAssetUrl("/apropos/avatar2.png"), alt: "Professional 2" },
+  { src: getStaticAssetUrl("/apropos/avatar1.png"), alt: "Professional 3" },
 ];
+
+const loginHeroImage = getStaticAssetUrl("/login.png");
 
 export default function LoginVisual() {
   return (
     <div className="relative w-full h-full overflow-hidden">
       {/* Background image */}
       <Image
-        src="/login.png"
+        src={loginHeroImage}
         alt="Professionnel de la maintenance"
         fill
-        className=""
+        className="object-cover"
+        sizes="(min-width: 1024px) 50vw, 100vw"
         priority
       />
 
       {/* Dark gradient overlay for readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
 
       {/* Content overlay */}
       <div className="absolute inset-0 flex flex-col justify-end p-8 pb-10">

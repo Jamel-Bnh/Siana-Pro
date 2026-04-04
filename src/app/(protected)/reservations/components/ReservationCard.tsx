@@ -12,6 +12,7 @@ import {
   Trash2,
   UserCircle2,
 } from "lucide-react";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 import type { PublicArtisan } from "@/types/public-services";
 import type { ReservationOrder } from "../hooks/useReservations";
 
@@ -126,7 +127,7 @@ export default function ReservationCard({
   const displayName = artisan?.name || reservation.partner?.username || "En attente d'attribution";
   const rating = Number(artisan?.rating ?? 0);
   const reviews = Number(artisan?.reviews ?? 0);
-  const image = artisan?.cover_image || "/Service-P/technicien.avif";
+  const image = artisan?.cover_image || getStaticAssetUrl("/Service-P/technicien.avif");
   const avatar = artisan?.avatar;
   const title = serviceTitle(reservation, artisan);
   const isCompleted = reservation.status === "completed";
