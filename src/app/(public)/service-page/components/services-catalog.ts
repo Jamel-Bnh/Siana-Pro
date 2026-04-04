@@ -5,9 +5,9 @@ export type ServiceKey =
   | "plomberie"
   | "electricite"
   | "peinture"
-  | "menuiserie"
+  | "jardinage"
   | "climatisation"
-  | "serrurerie"
+  | "desinfection"
   | "autre";
 
 export type CategoryWithKey = PublicCategory & { key: ServiceKey };
@@ -25,9 +25,9 @@ export const categoryLabels: Record<ServiceKey, string> = {
   plomberie: "Plomberie",
   electricite: "Électricité",
   peinture: "Peinture",
-  menuiserie: "Menuiserie",
+  jardinage: "Jardinage",
   climatisation: "Climatisation",
-  serrurerie: "Serrurerie",
+  desinfection: "Désinfection",
   autre: "Autres services",
 };
 
@@ -38,12 +38,12 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
     "Installation complete, mise aux normes, depannage electrique et pose de luminaires.",
   peinture:
     "Peinture interieure et exterieure, enduit, papier peint et finitions decoratives soignees.",
-  menuiserie:
-    "Fabrication et reparation de meubles, pose d'elements en bois et ajustements sur mesure.",
+  jardinage:
+    "Entretien des jardins, taille, tonte et amenagement d'espaces verts a domicile.",
   climatisation:
     "Entretien annuel, installation de climatiseurs split, diagnostic et recharge de gaz.",
-  serrurerie:
-    "Ouverture de portes, remplacement de serrures et renforcement de la securite.",
+  desinfection:
+    "Desinfection preventive et curative des espaces residentiels et professionnels.",
   autre:
     "Service professionnel disponible avec diagnostic, intervention planifiee et suivi qualite.",
 };
@@ -52,9 +52,9 @@ export const categoryImages: Record<ServiceKey, string | null> = {
   plomberie: getStaticAssetUrl("/Service-P/Plombier.jpg"),
   electricite: getStaticAssetUrl("/Service-P/Electrician.avif"),
   peinture: getStaticAssetUrl("/Service-P/painteur.jpg"),
-  menuiserie: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+  jardinage: getStaticAssetUrl("/Service-P/jardinier.jpg"),
   climatisation: getStaticAssetUrl("/Service-P/technicien.avif"),
-  serrurerie: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+  desinfection: getStaticAssetUrl("/Service-P/technicien.avif"),
   autre: null,
 };
 
@@ -62,9 +62,9 @@ export const categoryIcons: Record<ServiceKey, string | null> = {
   plomberie: getStaticAssetUrl("/Service-P/icons/plomberie.svg"),
   electricite: getStaticAssetUrl("/Service-P/icons/electricite.svg"),
   peinture: getStaticAssetUrl("/Service-P/icons/peinture.svg"),
-  menuiserie: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
+  jardinage: getStaticAssetUrl("/Service-P/icons/jardinage.svg"),
   climatisation: getStaticAssetUrl("/Service-P/icons/climatisation.svg"),
-  serrurerie: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
+  desinfection: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
   autre: null,
 };
 
@@ -72,18 +72,18 @@ export const fallbackCategories: PublicCategory[] = [
   { id: 1, name: "Plomberie", slug: "plomberie", icon: "", image: "", description: "", position: 1, status: "active" },
   { id: 2, name: "Électricité", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
   { id: 3, name: "Peinture", slug: "peinture", icon: "", image: "", description: "", position: 3, status: "active" },
-  { id: 4, name: "Menuiserie", slug: "menuiserie", icon: "", image: "", description: "", position: 4, status: "active" },
+  { id: 4, name: "Jardinage", slug: "jardinage", icon: "", image: "", description: "", position: 4, status: "active" },
   { id: 5, name: "Climatisation", slug: "climatisation", icon: "", image: "", description: "", position: 5, status: "active" },
-  { id: 6, name: "Serrurerie", slug: "serrurerie", icon: "", image: "", description: "", position: 6, status: "active" },
+  { id: 6, name: "Désinfection", slug: "desinfection", icon: "", image: "", description: "", position: 6, status: "active" },
 ];
 
 export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name" | "description">> = {
   plomberie: { name: "Plomberie", description: fallbackDescriptions.plomberie },
   electricite: { name: "Électricité", description: fallbackDescriptions.electricite },
   peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
-  menuiserie: { name: "Menuiserie", description: fallbackDescriptions.menuiserie },
+  jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
   climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
-  serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },
+  desinfection: { name: "Désinfection", description: fallbackDescriptions.desinfection },
   autre: { name: "Service", description: fallbackDescriptions.autre },
 };
 
@@ -108,16 +108,21 @@ export function resolveServiceKey(value: string): ServiceKey {
     return "peinture";
   }
 
-  if (normalized.includes("menuis")) {
-    return "menuiserie";
+  if (normalized.includes("jardin") || normalized.includes("menuis")) {
+    return "jardinage";
   }
 
   if (normalized.includes("clim")) {
     return "climatisation";
   }
 
-  if (normalized.includes("serr")) {
-    return "serrurerie";
+  if (
+    normalized.includes("desinfect") ||
+    normalized.includes("desinfe") ||
+    normalized.includes("disinfect") ||
+    normalized.includes("serr")
+  ) {
+    return "desinfection";
   }
 
   return "autre";
