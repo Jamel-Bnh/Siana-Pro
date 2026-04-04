@@ -29,7 +29,7 @@ export default function ReservationsNavbar({ profile }: ReservationsNavbarProps)
         <nav className="hidden items-center gap-8 md:flex">
           <Link href="/" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Accueil</Link>
           <Link href="/service-page" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Services</Link>
-          <Link href="/reservations" className="text-[15px] font-semibold text-[#ff6b00]">Mes Réservations</Link>
+          <Link href="/espace-client/reservations" className="text-[15px] font-semibold text-[#ff6b00]">Mes Réservations</Link>
           <Link href="/profile" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Profil</Link>
         </nav>
 

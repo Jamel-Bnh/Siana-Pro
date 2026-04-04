@@ -66,7 +66,7 @@ function ReservationDetailsInner() {
       <main className="mx-auto w-full max-w-360 px-7 py-8">
         <button
           type="button"
-          onClick={() => router.push("/reservations")}
+          onClick={() => router.push("/espace-client/reservations")}
           className="inline-flex items-center gap-2 text-sm font-medium text-[#475467] hover:text-[#ff6b00]"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -199,7 +199,7 @@ function ReservationDetailsInner() {
               </button>
 
               <Link
-                href="/reservations"
+                href="/espace-client/reservations"
                 className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-[#d0d5dd] text-sm font-medium text-[#475467] hover:bg-[#f8fafc]"
               >
                 Retour à la liste

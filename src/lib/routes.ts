@@ -9,6 +9,7 @@ export const PROTECTED_ROUTES = [
   "/espace-artisan",
   "/profile",
   "/favoris",
+  "/reservations",
   "/messages",
 ] as const;
 
