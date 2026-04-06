@@ -135,15 +135,18 @@ export function ChatComposer({
       return;
     }
 
+    const pendingSend = sendMessage({
+      content: trimmedDraft,
+      mediaUrl: uploadedUrl || undefined,
+      messageType: uploadedUrl ? "image" : "text",
+    });
+
+    setDraft("");
+    clearAttachment();
+    onMessageSent();
+
     try {
-      await sendMessage({
-        content: trimmedDraft,
-        mediaUrl: uploadedUrl || undefined,
-        messageType: uploadedUrl ? "image" : "text",
-      });
-      setDraft("");
-      clearAttachment();
-      onMessageSent();
+      await pendingSend;
     } catch {
       // handled by chat hook
     }
@@ -314,7 +317,7 @@ export function ChatComposer({
                 ? "none"
                 : "0 18px 32px -14px var(--chat-accent-glow-strong)",
           }}
-          className="h-10 w-10 shrink-0 cursor-pointer rounded-full p-0 text-white transition disabled:cursor-not-allowed md:h-11 md:w-11"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full p-0 text-white transition disabled:cursor-not-allowed md:h-11 md:w-11"
           aria-label="Envoyer le message"
         >
           {sendingMessage ? (

@@ -25,6 +25,8 @@ export interface ChatMessageReceipt {
 
 export interface ChatMessage {
   id: number;
+  client_id?: string;
+  local_status?: "sending" | "failed";
   conversation_id: number;
   sender_id: number;
   sender?: ChatUserBrief | null;

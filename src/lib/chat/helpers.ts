@@ -118,8 +118,66 @@ export function getConversationActivityAt(conversation: ChatConversationSummary)
   );
 }
 
+function getConversationSemanticKey(conversation: ChatConversationSummary) {
+  const counterpartId = Number(conversation.counterpart?.id ?? 0);
+  const orderId = Number(conversation.service_context?.order_id ?? 0);
+  const categoryId = Number(conversation.service_context?.category?.id ?? 0);
+  const contextLabel = String(
+    conversation.service_context?.context_label ?? "",
+  )
+    .trim()
+    .toLowerCase();
+  const preview = String(conversation.last_message_preview ?? "")
+    .trim()
+    .toLowerCase();
+  const activityAt = getConversationActivityAt(conversation);
+
+  return `${counterpartId}|${orderId}|${categoryId}|${contextLabel}|${preview}|${activityAt}`;
+}
+
+function pickLatestConversation(
+  left: ChatConversationSummary,
+  right: ChatConversationSummary,
+) {
+  const leftAt = getConversationActivityAt(left);
+  const rightAt = getConversationActivityAt(right);
+
+  if (leftAt !== rightAt) {
+    return leftAt > rightAt ? left : right;
+  }
+
+  if (left.updated_at !== right.updated_at) {
+    return left.updated_at > right.updated_at ? left : right;
+  }
+
+  return left.id > right.id ? left : right;
+}
+
+function dedupeConversations(conversations: ChatConversationSummary[]) {
+  const byId = new Map<number, ChatConversationSummary>();
+  for (const conversation of conversations) {
+    const existing = byId.get(conversation.id);
+    byId.set(
+      conversation.id,
+      existing ? pickLatestConversation(existing, conversation) : conversation,
+    );
+  }
+
+  const bySemantic = new Map<string, ChatConversationSummary>();
+  for (const conversation of byId.values()) {
+    const key = getConversationSemanticKey(conversation);
+    const existing = bySemantic.get(key);
+    bySemantic.set(
+      key,
+      existing ? pickLatestConversation(existing, conversation) : conversation,
+    );
+  }
+
+  return [...bySemantic.values()];
+}
+
 export function sortConversations(conversations: ChatConversationSummary[]) {
-  return [...conversations].sort((left, right) => {
+  return dedupeConversations(conversations).sort((left, right) => {
     const leftAt = getConversationActivityAt(left);
     const rightAt = getConversationActivityAt(right);
     if (leftAt !== rightAt) {

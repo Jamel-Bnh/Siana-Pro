@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { CheckCheck } from "lucide-react";
+import { CheckCheck, LoaderCircle } from "lucide-react";
 
 import {
   getChatUserAvatarUrl,
@@ -27,6 +27,7 @@ export function MessageBubble({
   const avatarUrl = getChatUserAvatarUrl(message.sender);
   const displayName = getChatUserDisplayName(message.sender);
   const hasImage = Boolean(message.media_url);
+  const isSending = message.local_status === "sending";
 
   return (
     <div className={cn("flex w-full", own ? "justify-end" : "justify-start")}>
@@ -128,7 +129,14 @@ export function MessageBubble({
             )}
           >
             <span>{formatMessageTime(message.created_at)}</span>
-            {own ? <CheckCheck className="h-3 w-3" /> : null}
+            {own && isSending ? (
+              <>
+                <LoaderCircle className="h-3 w-3 animate-spin" />
+                <span>Envoi...</span>
+              </>
+            ) : own ? (
+              <CheckCheck className="h-3 w-3" />
+            ) : null}
           </div>
         </motion.div>
       </motion.div>

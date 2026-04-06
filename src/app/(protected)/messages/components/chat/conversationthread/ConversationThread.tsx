@@ -97,7 +97,7 @@ export function ConversationThread({
       ) : (
         <>
           <motion.header
-            key={activeConversation.id}
+            key={`header-${activeConversation.id}`}
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
@@ -157,7 +157,7 @@ export function ConversationThread({
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border border-white bg-[#39b36b]"
+                      className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full border border-white bg-[#39b36b]"
                     />
                   ) : null}
                 </motion.div>
@@ -174,7 +174,7 @@ export function ConversationThread({
                       {getConversationTitle(activeConversation)}
                     </h2>
                   </div>
-                  <div className=" flex flex-wrap items-center gap-1 text-[10px] md:text-[12px]">
+                  <div className="flex flex-wrap items-center gap-1 leading-none text-[10px] md:text-[12px]">
                     <span
                       className={cn(
                         "font-medium",
@@ -341,7 +341,7 @@ export function ConversationThread({
 
                       return (
                         <motion.div
-                          key={message.id}
+                          key={`${message.id}-${message.sender_id}-${message.created_at}-${index}`}
                           initial={reduceMotion ? false : { opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={reduceMotion ? undefined : { opacity: 0 }}
@@ -429,7 +429,7 @@ export function ConversationThread({
           </div>
 
           <ChatComposer
-            key={activeConversation.id}
+            key={`composer-${activeConversation.id}`}
             sendMessage={sendMessage}
             sendingMessage={sendingMessage}
             uploadImage={uploadImage}
