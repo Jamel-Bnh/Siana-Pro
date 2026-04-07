@@ -252,7 +252,13 @@ export function usePaiement() {
       ]);
 
       if (invoiceRes.status !== "fulfilled") {
-        throw invoiceRes.reason;
+        const invoiceErrorMessage = getErrorMessage(
+          invoiceRes.reason,
+          "Impossible de charger la liste des factures.",
+        );
+        throw new Error(
+          `Erreur lors du chargement des factures: ${invoiceErrorMessage}`,
+        );
       }
 
       const listPayload = invoiceRes.value.data;

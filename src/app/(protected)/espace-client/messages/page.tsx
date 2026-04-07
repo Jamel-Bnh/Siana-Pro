@@ -1,9 +1,5 @@
-import MessagesPageClient from "../../messages/components/MessagesPageClient";
+import MessagesPageContent from "./components/MessagesPageContent";
 
 export default function EspaceClientMessagesPage() {
-  return (
-    <div className="h-[calc(100dvh-7rem)] overflow-hidden bg-[#edf2fb]">
-      <MessagesPageClient embedded forceClientTheme />
-    </div>
-  );
+  return <MessagesPageContent />;
 }

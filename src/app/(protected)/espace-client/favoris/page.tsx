@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import FavorisPageContent from "../components/FavorisPageContent";
+import FavorisPageContent from "./components/FavorisPageContent";
 
 export default function EspaceClientFavorisPage() {
   return (

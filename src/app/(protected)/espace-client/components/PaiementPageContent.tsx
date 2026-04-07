@@ -16,7 +16,7 @@ import {
 import { usePaiement, type FactureRow } from "../paiement/hooks/usePaiement";
 
 function formatAmount(amount: number) {
-  return Math.round(amount).toLocaleString("en-US");
+  return Math.round(amount).toLocaleString("fr-TN");
 }
 
 function statusMeta(status: FactureRow["paymentStatus"]) {
@@ -88,7 +88,7 @@ export default function PaiementPageContent() {
             Historique des Factures
           </h1>
           <p className="mt-1.5 text-[14px] font-medium leading-tight text-[#5f739b]">
-            Gerez et telechargez vos justificatifs de paiement pour vos services Siana Pro.
+            Gérez et téléchargez vos justificatifs de paiement pour vos services Siana Pro.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export default function PaiementPageContent() {
             className="inline-flex h-13 items-center gap-2.5 rounded-xl bg-[#163a92] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#132f75]"
           >
             <Printer className="h-4 w-4" />
-            Imprimer le releve
+            Imprimer le relevé
           </button>
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function PaiementPageContent() {
                             <span className="max-w-56 truncate font-medium">{row.artisanName}</span>
                           </div>
                         </td>
-                        <td className="px-6 py-5 text-[29px] font-black text-[#1f2a44]">
+                        <td className="px-6 py-5 text-[15px] font-black text-[#1f2a44]">
                           {formatAmount(row.amount)}
                         </td>
                         <td className="px-6 py-5">
@@ -240,7 +240,7 @@ export default function PaiementPageContent() {
               {!loading && rows.length === 0 ? (
                 <tr>
                   <td className="px-6 py-12 text-center text-[14px] text-[#6b82aa]" colSpan={6}>
-                    Aucune facture trouvee pour les filtres actuels.
+                    Aucune facture trouvée pour les filtres actuels.
                   </td>
                 </tr>
               ) : null}
@@ -250,7 +250,7 @@ export default function PaiementPageContent() {
 
         <div className="flex flex-col gap-3 border-t border-[#e4e9f5] px-6 py-4 text-[13px] font-medium text-[#8b95aa] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Affichage de {visibleStart} a {visibleEnd} sur {total} factures
+            Affichage de {visibleStart} à {visibleEnd} sur {total} factures
           </p>
 
           <div className="inline-flex items-center gap-2">

@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { useParametres } from "../parametres/hooks/useParametres";
+import { useParametres } from "@/app/(protected)/espace-client/parametres/hooks/useParametres";
 
 type NotificationKey = "reservation" | "messages" | "offers";
 type NotificationChannel = "email" | "sms" | "push";
@@ -195,7 +195,7 @@ export default function ParametresPageContent() {
                   Securite du compte
                 </h2>
                 <p className="text-[13px] text-[#5f739b]">
-                  Protegez l&apos;acces a votre espace Siana Pro.
+                  Protégez l&apos;accès à votre espace Siana Pro.
                 </p>
               </div>
             </div>
@@ -447,7 +447,7 @@ export default function ParametresPageContent() {
           <article className="min-h-29 rounded-xl border border-dashed border-[#f7b4ad] bg-[#fff8f8] p-4">
             <p className="text-[22px] font-semibold leading-none text-[#e3483f]">Zone de danger</p>
             <p className="mt-2 text-[12px] leading-relaxed text-[#e66f68]">
-              Une fois votre compte supprime, il n&apos;y a pas de retour en arriere.
+              Une fois votre compte supprimé, il n&apos;y a pas de retour en arrière.
               Soyez certain de votre choix.
             </p>
             <button
