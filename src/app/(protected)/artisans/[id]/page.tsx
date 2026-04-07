@@ -23,12 +23,21 @@ const DEFAULT_TAGS = [
 const SPECIALTY_TAGS: Record<string, string[]> = {
   plomberie: ["Reparation de fuites", "Installation sanitaire", "Chauffe-eau", "Debouchage"],
   electricite: ["Cablage", "Mise aux normes", "Eclairage", "Depannage"],
-  peinture: ["Peinture interieure", "Peinture exterieure", "Preparation", "Finition"],
-  jardinage: ["Entretien jardin", "Taille de haies", "Tonte", "Amenagement"],
-  menuiserie: ["Meuble sur mesure", "Reparation bois", "Pose", "Ajustement"],
+  chauffage: ["Installation", "Maintenance", "Depannage", "Reglage"],
   climatisation: ["Installation", "Maintenance", "Nettoyage", "Diagnostic"],
-  desinfection: ["Traitement complet", "Prevention sanitaire", "Nettoyage", "Urgence"],
+  peinture: ["Peinture interieure", "Peinture exterieure", "Preparation", "Finition"],
+  platrerie: ["Pose plaques", "Faux plafonds", "Enduit", "Cloisons"],
+  carrelage: ["Pose au sol", "Pose murale", "Jointoiement", "Finition"],
+  menuiserie: ["Meuble sur mesure", "Reparation bois", "Pose", "Ajustement"],
+  charpente: ["Structure bois", "Renforcement", "Montage", "Reparation"],
+  couverture: ["Toiture", "Remplacement", "Etancheite", "Entretien"],
+  maconnerie: ["Murs", "Chape", "Reprise", "Renovation"],
+  jardinage: ["Entretien jardin", "Taille de haies", "Tonte", "Amenagement"],
   serrurerie: ["Ouverture de porte", "Remplacement", "Securisation", "Urgence"],
+  vitrerie: ["Remplacement vitre", "Vitrage sur mesure", "Depannage", "Pose"],
+  isolation: ["Thermique", "Acoustique", "Combles", "Murale"],
+  etancheite: ["Toiture", "Terrasse", "Facade", "Protection"],
+  ramonnage: ["Conduit", "Cheminee", "Evacuation", "Entretien"],
 };
 
 function parseArtisanId(value: string | string[] | undefined) {

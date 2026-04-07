@@ -153,11 +153,21 @@ function inferServiceLabel(
   const text = (notes || "").toLowerCase();
   if (text.includes("plomb")) return "Plomberie";
   if (text.includes("elect") || text.includes("disjonct")) return "Electricite";
+  if (text.includes("chauff")) return "Chauffage";
   if (text.includes("clim")) return "Climatisation";
   if (text.includes("peint")) return "Peinture";
+  if (text.includes("platr") || text.includes("plaqu")) return "Platrerie";
+  if (text.includes("carrel")) return "Carrelage";
+  if (text.includes("menuis")) return "Menuiserie";
+  if (text.includes("charp")) return "Charpente";
+  if (text.includes("couv") || text.includes("toit")) return "Couverture";
+  if (text.includes("macon") || text.includes("maçon")) return "Maconnerie";
   if (text.includes("jardin")) return "Jardinage";
-  if (text.includes("desinf")) return "Desinfection";
-  if (text.includes("bricol")) return "Bricolage";
+  if (text.includes("serr")) return "Serrurerie";
+  if (text.includes("vitre")) return "Vitrerie";
+  if (text.includes("isol")) return "Isolation";
+  if (text.includes("etanch")) return "Etancheite";
+  if (text.includes("ramon")) return "Ramonnage";
 
   if (serviceId > 0) {
     return `Service #${serviceId}`;
@@ -171,10 +181,21 @@ function resolveServiceIcon(serviceLabel: string): string {
 
   if (label.includes("plomb")) return "/Service-P/icons/plomberie.svg";
   if (label.includes("elect")) return "/Service-P/icons/electricite.svg";
+  if (label.includes("chauff")) return "/Service-P/icons/chauffage.svg";
   if (label.includes("clim")) return "/Service-P/icons/climatisation.svg";
   if (label.includes("peint")) return "/Service-P/icons/peinture.svg";
+  if (label.includes("platr") || label.includes("plaqu")) return "/Service-P/icons/platrerie.svg";
+  if (label.includes("carrel")) return "/Service-P/icons/carrelage.svg";
+  if (label.includes("menuis")) return "/Service-P/icons/menuiserie.svg";
+  if (label.includes("charp")) return "/Service-P/icons/charpente.svg";
+  if (label.includes("couv") || label.includes("toit")) return "/Service-P/icons/couverture.svg";
+  if (label.includes("macon") || label.includes("maçon")) return "/Service-P/icons/maconnerie.svg";
   if (label.includes("jardin")) return "/Service-P/icons/jardinage.svg";
-  if (label.includes("desinf")) return "/Service-P/icons/desinfection.svg";
+  if (label.includes("serr")) return "/Service-P/icons/serrurerie.svg";
+  if (label.includes("vitre")) return "/Service-P/icons/vitrerie.svg";
+  if (label.includes("isol")) return "/Service-P/icons/isolation.svg";
+  if (label.includes("etanch")) return "/Service-P/icons/etancheite.svg";
+  if (label.includes("ramon")) return "/Service-P/icons/ramonnage.svg";
   return "/Service-P/icons/bricolage.svg";
 }
 

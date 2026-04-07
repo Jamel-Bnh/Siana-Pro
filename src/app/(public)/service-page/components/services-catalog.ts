@@ -1,14 +1,163 @@
 import type { PublicCategory, PublicService } from "@/types/public-services";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
-export type ServiceKey =
-  | "plomberie"
-  | "electricite"
-  | "peinture"
-  | "jardinage"
-  | "climatisation"
-  | "desinfection"
-  | "autre";
+const serviceDefinitions = [
+  {
+    key: "plomberie",
+    label: "Plomberie",
+    slug: "plomberie",
+    description:
+      "Reparation de fuites, debouchage, installation sanitaire et entretien des reseaux d'eau.",
+    image: getStaticAssetUrl("/Service-P/Plombier.jpg"),
+    icon: getStaticAssetUrl("/Service-P/icons/plomberie.svg"),
+  },
+  {
+    key: "electricite",
+    label: "Électricité",
+    slug: "electricite",
+    description:
+      "Mise aux normes, depannage, installation et securisation des circuits electriques.",
+    image: getStaticAssetUrl("/Service-P/Electrician.avif"),
+    icon: getStaticAssetUrl("/Service-P/icons/electricite.svg"),
+  },
+  {
+    key: "chauffage",
+    label: "Chauffage",
+    slug: "chauffage",
+    description:
+      "Installation, maintenance et depannage des systemes de chauffage domestiques.",
+    image: getStaticAssetUrl("/accueil/service-electricite.png"),
+    icon: "/Service-P/icons/chauffage.svg",
+  },
+  {
+    key: "climatisation",
+    label: "Climatisation",
+    slug: "climatisation",
+    description:
+      "Entretien annuel, installation de climatiseurs et diagnostic des pannes de froid.",
+    image: getStaticAssetUrl("/accueil/service-climatisation.png"),
+    icon: getStaticAssetUrl("/Service-P/icons/climatisation.svg"),
+  },
+  {
+    key: "peinture",
+    label: "Peinture",
+    slug: "peinture",
+    description:
+      "Peinture interieure et exterieure, finitions decoratives et travaux de renovation.",
+    image: getStaticAssetUrl("/Service-P/painteur.jpg"),
+    icon: getStaticAssetUrl("/Service-P/icons/peinture.svg"),
+  },
+  {
+    key: "platrerie",
+    label: "Plâtrerie / Plaquisterie",
+    slug: "platrerie",
+    description:
+      "Pose de plaques, faux plafonds, cloisons et enduits pour interieur propre et durable.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/platrerie.svg",
+  },
+  {
+    key: "carrelage",
+    label: "Carrelage",
+    slug: "carrelage",
+    description:
+      "Pose de carrelage mural et au sol, jointoiement et finitions soignées.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/carrelage.svg",
+  },
+  {
+    key: "menuiserie",
+    label: "Menuiserie",
+    slug: "menuiserie",
+    description:
+      "Fabrication et reparation de meubles, portes, placards et elements en bois.",
+    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    icon: "/Service-P/icons/menuiserie.svg",
+  },
+  {
+    key: "charpente",
+    label: "Charpente",
+    slug: "charpente",
+    description:
+      "Conception, renforcement et reparation de structures bois pour toitures et ossatures.",
+    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    icon: "/Service-P/icons/charpente.svg",
+  },
+  {
+    key: "couverture",
+    label: "Couverture (toiture)",
+    slug: "couverture",
+    description:
+      "Travaux de toiture, remplacement de couverture et entretien contre les infiltrations.",
+    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    icon: "/Service-P/icons/couverture.svg",
+  },
+  {
+    key: "maconnerie",
+    label: "Maçonnerie",
+    slug: "maconnerie",
+    description:
+      "Construction, reprise de murs, chapes, petits ouvrages et renovation de maçonnerie.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/maconnerie.svg",
+  },
+  {
+    key: "jardinage",
+    label: "Jardinage / Paysagisme",
+    slug: "jardinage",
+    description:
+      "Taille, tonte, entretien des jardins et amenagement d'espaces verts a domicile.",
+    image: getStaticAssetUrl("/Service-P/jardinier.jpg"),
+    icon: getStaticAssetUrl("/Service-P/icons/jardinage.svg"),
+  },
+  {
+    key: "serrurerie",
+    label: "Serrurerie",
+    slug: "serrurerie",
+    description:
+      "Ouverture de porte, remplacement de serrure et renforcement de la securite.",
+    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    icon: "/Service-P/icons/serrurerie.svg",
+  },
+  {
+    key: "vitrerie",
+    label: "Vitrerie",
+    slug: "vitrerie",
+    description:
+      "Pose et remplacement de vitres, vitrages sur mesure et depannage rapide.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/vitrerie.svg",
+  },
+  {
+    key: "isolation",
+    label: "Isolation",
+    slug: "isolation",
+    description:
+      "Isolation thermique et acoustique pour reduire les pertes d'energie et le bruit.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/isolation.svg",
+  },
+  {
+    key: "etancheite",
+    label: "Étanchéité",
+    slug: "etancheite",
+    description:
+      "Protection des toitures, terrasses et surfaces sensibles contre les infiltrations.",
+    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    icon: "/Service-P/icons/etancheite.svg",
+  },
+  {
+    key: "ramonnage",
+    label: "Ramonnage",
+    slug: "ramonnage",
+    description:
+      "Nettoyage de conduits, chemines et evacuations pour un usage securise et conforme.",
+    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    icon: "/Service-P/icons/ramonnage.svg",
+  },
+] as const;
+
+export type ServiceKey = (typeof serviceDefinitions)[number]["key"] | "autre";
 
 export type CategoryWithKey = PublicCategory & { key: ServiceKey };
 
@@ -24,66 +173,102 @@ export type ServiceCard = {
 export const categoryLabels: Record<ServiceKey, string> = {
   plomberie: "Plomberie",
   electricite: "Électricité",
-  peinture: "Peinture",
-  jardinage: "Jardinage",
+  chauffage: "Chauffage",
   climatisation: "Climatisation",
-  desinfection: "Désinfection",
+  peinture: "Peinture",
+  platrerie: "Plâtrerie / Plaquisterie",
+  carrelage: "Carrelage",
+  menuiserie: "Menuiserie",
+  charpente: "Charpente",
+  couverture: "Couverture (toiture)",
+  maconnerie: "Maçonnerie",
+  jardinage: "Jardinage / Paysagisme",
+  serrurerie: "Serrurerie",
+  vitrerie: "Vitrerie",
+  isolation: "Isolation",
+  etancheite: "Étanchéité",
+  ramonnage: "Ramonnage",
   autre: "Autres services",
 };
 
 export const fallbackDescriptions: Record<ServiceKey, string> = {
   plomberie:
-    "Reparation de fuites, debouchage de canalisations, installation sanitaire et maintenance chauffe-eau.",
+    "Reparation de fuites, debouchage et entretien des installations sanitaires.",
   electricite:
-    "Installation complete, mise aux normes, depannage electrique et pose de luminaires.",
-  peinture:
-    "Peinture interieure et exterieure, enduit, papier peint et finitions decoratives soignees.",
-  jardinage:
-    "Entretien des jardins, taille, tonte et amenagement d'espaces verts a domicile.",
+    "Installation, mise aux normes et depannage des reseaux electriques.",
+  chauffage:
+    "Installation, entretien et depannage des systemes de chauffage domestiques.",
   climatisation:
-    "Entretien annuel, installation de climatiseurs split, diagnostic et recharge de gaz.",
-  desinfection:
-    "Desinfection preventive et curative des espaces residentiels et professionnels.",
+    "Entretien, installation et depannage des climatisations et pompes a chaleur.",
+  peinture:
+    "Peinture interieur/exterieur, reprise de surfaces et finitions decoratives.",
+  platrerie:
+    "Pose de plaques, faux plafonds, cloisons et enduits de finition.",
+  carrelage:
+    "Pose de carrelage mural et au sol avec joints et finitions soignées.",
+  menuiserie:
+    "Travaux bois sur mesure, portes, placards, mobilier et ajustements.",
+  charpente:
+    "Reparation et montage de charpentes bois pour maisons et annexes.",
+  couverture:
+    "Travaux de toiture, remplacement de couverture et protection anti-fuites.",
+  maconnerie:
+    "Construction, reprise de murs et petits ouvrages de maçonnerie.",
+  jardinage:
+    "Entretien des jardins, taille, tonte et amenagement paysager.",
+  serrurerie:
+    "Ouverture de porte, changement de serrure et securisation.",
+  vitrerie:
+    "Remplacement de vitres, vitrage sur mesure et depannage rapide.",
+  isolation:
+    "Isolation thermique et acoustique pour maison ou local professionnel.",
+  etancheite:
+    "Etancheite des toitures, terrasses et surfaces exposees aux infiltrations.",
+  ramonnage:
+    "Nettoyage des conduits, chemines et evacuations pour un usage securise.",
   autre:
     "Service professionnel disponible avec diagnostic, intervention planifiee et suivi qualite.",
 };
 
-export const categoryImages: Record<ServiceKey, string | null> = {
-  plomberie: getStaticAssetUrl("/Service-P/Plombier.jpg"),
-  electricite: getStaticAssetUrl("/Service-P/Electrician.avif"),
-  peinture: getStaticAssetUrl("/Service-P/painteur.jpg"),
-  jardinage: getStaticAssetUrl("/Service-P/jardinier.jpg"),
-  climatisation: getStaticAssetUrl("/Service-P/technicien.avif"),
-  desinfection: getStaticAssetUrl("/Service-P/technicien.avif"),
-  autre: null,
-};
+export const categoryImages: Record<ServiceKey, string | null> = Object.fromEntries(
+  serviceDefinitions.map((definition) => [definition.key, definition.image]),
+) as Record<ServiceKey, string | null>;
 
-export const categoryIcons: Record<ServiceKey, string | null> = {
-  plomberie: getStaticAssetUrl("/Service-P/icons/plomberie.svg"),
-  electricite: getStaticAssetUrl("/Service-P/icons/electricite.svg"),
-  peinture: getStaticAssetUrl("/Service-P/icons/peinture.svg"),
-  jardinage: getStaticAssetUrl("/Service-P/icons/jardinage.svg"),
-  climatisation: getStaticAssetUrl("/Service-P/icons/climatisation.svg"),
-  desinfection: getStaticAssetUrl("/Service-P/icons/bricolage.svg"),
-  autre: null,
-};
+export const categoryIcons: Record<ServiceKey, string | null> = Object.fromEntries(
+  serviceDefinitions.map((definition) => [definition.key, definition.icon]),
+) as Record<ServiceKey, string | null>;
 
-export const fallbackCategories: PublicCategory[] = [
-  { id: 1, name: "Plomberie", slug: "plomberie", icon: "", image: "", description: "", position: 1, status: "active" },
-  { id: 2, name: "Électricité", slug: "electricite", icon: "", image: "", description: "", position: 2, status: "active" },
-  { id: 3, name: "Peinture", slug: "peinture", icon: "", image: "", description: "", position: 3, status: "active" },
-  { id: 4, name: "Jardinage", slug: "jardinage", icon: "", image: "", description: "", position: 4, status: "active" },
-  { id: 5, name: "Climatisation", slug: "climatisation", icon: "", image: "", description: "", position: 5, status: "active" },
-  { id: 6, name: "Désinfection", slug: "desinfection", icon: "", image: "", description: "", position: 6, status: "active" },
-];
+export const fallbackCategories: PublicCategory[] = serviceDefinitions.map(
+  (definition, index) => ({
+    id: index + 1,
+    name: definition.label,
+    slug: definition.slug,
+    icon: definition.icon || "",
+    image: definition.image || "",
+    description: definition.description,
+    position: index + 1,
+    status: "active",
+  }),
+);
 
 export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name" | "description">> = {
   plomberie: { name: "Plomberie", description: fallbackDescriptions.plomberie },
   electricite: { name: "Électricité", description: fallbackDescriptions.electricite },
-  peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
-  jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
+  chauffage: { name: "Chauffage", description: fallbackDescriptions.chauffage },
   climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
-  desinfection: { name: "Désinfection", description: fallbackDescriptions.desinfection },
+  peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
+  platrerie: { name: "Plâtrerie / Plaquisterie", description: fallbackDescriptions.platrerie },
+  carrelage: { name: "Carrelage", description: fallbackDescriptions.carrelage },
+  menuiserie: { name: "Menuiserie", description: fallbackDescriptions.menuiserie },
+  charpente: { name: "Charpente", description: fallbackDescriptions.charpente },
+  couverture: { name: "Couverture (toiture)", description: fallbackDescriptions.couverture },
+  maconnerie: { name: "Maçonnerie", description: fallbackDescriptions.maconnerie },
+  jardinage: { name: "Jardinage / Paysagisme", description: fallbackDescriptions.jardinage },
+  serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },
+  vitrerie: { name: "Vitrerie", description: fallbackDescriptions.vitrerie },
+  isolation: { name: "Isolation", description: fallbackDescriptions.isolation },
+  etancheite: { name: "Étanchéité", description: fallbackDescriptions.etancheite },
+  ramonnage: { name: "Ramonnage", description: fallbackDescriptions.ramonnage },
   autre: { name: "Service", description: fallbackDescriptions.autre },
 };
 
@@ -98,32 +283,23 @@ export function normalizeText(value: string): string {
 export function resolveServiceKey(value: string): ServiceKey {
   const normalized = normalizeText(value);
 
-  if (normalized.includes("plomb")) {
-    return "plomberie";
-  }
-
-  if (normalized.includes("electri")) return "electricite";
-
-  if (normalized.includes("peint")) {
-    return "peinture";
-  }
-
-  if (normalized.includes("jardin") || normalized.includes("menuis")) {
-    return "jardinage";
-  }
-
-  if (normalized.includes("clim")) {
-    return "climatisation";
-  }
-
-  if (
-    normalized.includes("desinfect") ||
-    normalized.includes("desinfe") ||
-    normalized.includes("disinfect") ||
-    normalized.includes("serr")
-  ) {
-    return "desinfection";
-  }
+  if (normalized.includes("plomb")) return "plomberie";
+  if (normalized.includes("elect")) return "electricite";
+  if (normalized.includes("chauff")) return "chauffage";
+  if (normalized.includes("clim")) return "climatisation";
+  if (normalized.includes("peint")) return "peinture";
+  if (normalized.includes("platr") || normalized.includes("plaqu")) return "platrerie";
+  if (normalized.includes("carrel")) return "carrelage";
+  if (normalized.includes("menuis")) return "menuiserie";
+  if (normalized.includes("charp")) return "charpente";
+  if (normalized.includes("couv") || normalized.includes("toit")) return "couverture";
+  if (normalized.includes("macon") || normalized.includes("maçon")) return "maconnerie";
+  if (normalized.includes("jardin") || normalized.includes("paysag")) return "jardinage";
+  if (normalized.includes("serr")) return "serrurerie";
+  if (normalized.includes("vitre") || normalized.includes("vitr")) return "vitrerie";
+  if (normalized.includes("isol")) return "isolation";
+  if (normalized.includes("etanch")) return "etancheite";
+  if (normalized.includes("ramon")) return "ramonnage";
 
   return "autre";
 }

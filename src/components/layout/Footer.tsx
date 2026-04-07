@@ -11,9 +11,10 @@ import type { PublicCategory } from "@/types/public-services";
 const fallbackServiceLinks = [
   { label: "Plomberie", href: "/service-page" },
   { label: "Électricité", href: "/service-page" },
+  { label: "Chauffage", href: "/service-page" },
   { label: "Climatisation", href: "/service-page" },
   { label: "Peinture", href: "/service-page" },
-  { label: "Jardinage", href: "/service-page" },
+  { label: "Plâtrerie / Plaquisterie", href: "/service-page" },
 ];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
