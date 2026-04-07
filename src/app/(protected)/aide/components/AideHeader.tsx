@@ -13,9 +13,6 @@ export default function AideHeader() {
 					<BrandLogo />
 
 					<nav className="hidden items-center gap-8 md:flex">
-						<Link href="/espace-client" className="text-[14px] font-medium text-[#6d7d9c] transition-colors hover:text-[#1f3d7a]">
-							Tableau de bord
-						</Link>
 						<Link
 							href="/aide"
 							className="border-b-2 border-[#ff8a1c] pb-2 text-[14px] font-semibold text-[#1f3d7a]"
