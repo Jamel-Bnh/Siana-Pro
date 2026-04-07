@@ -40,60 +40,62 @@ export default function ServicesCardsGrid({
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-      {cards.map((card) => (
-        <Card
-          key={`${card.categoryName}-${card.categoryId}`}
-          className="group  cursor-pointer overflow-hidden border-[#DCE3EE] shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/60 hover:border-blue-200"
-        >
-          <div className="relative h-52 bg-[#E8EDF5] overflow-hidden">
-            {card.image ? (
-              <Image
-                src={card.image}
-                alt={card.categoryName}
-                fill
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#E8EDF5] text-sm font-medium text-[#64748B]">
-                Image en attente
-              </div>
-            )}
-            {card.icon && (
-              <div className="absolute bottom-4 left-4 transition-transform duration-300 group-hover:scale-110">
+      {cards.map((card) => {
+        return (
+          <Card
+            key={`${card.categoryName}-${card.categoryId}`}
+            className="group cursor-pointer overflow-hidden border-[#DCE3EE] shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/60 hover:border-blue-200"
+          >
+            <div className="relative h-52 overflow-hidden bg-[#E8EDF5]">
+              {card.image ? (
+                <Image
+                  src={card.image}
+                  alt={card.categoryName}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-[#E8EDF5] text-sm font-medium text-[#64748B]">
+                  Image en attente
+                </div>
+              )}
+
+              {card.icon ? (
                 <Image
                   src={card.icon}
                   alt={`${card.categoryName} icon`}
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 object-contain"
+                  width={32}
+                  height={32}
+                  className="absolute bottom-4 left-4 z-10 h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110"
+                  sizes="32px"
                 />
-              </div>
-            )}
-          </div>
-
-          <CardContent className="space-y-4 p-5">
-            <div className="space-y-2">
-              <h3 className="text-3xl font-bold text-[#101828]">
-                {card.categoryName}
-              </h3>
-              <p className="text-sm leading-6 text-[#667085]">
-                {card.description}
-              </p>
+              ) : null}
             </div>
 
-            <Button
-              asChild
-              className="w-full h-12 rounded-xl bg-[#EAF0FF] text-[#1D4ED8] font-semibold hover:bg-[#1D4ED8] hover:text-white transition-all duration-200 shadow-none group/btn"
-            >
-              <Link href={`/artisans?category_id=${card.categoryId}`}>
-                En savoir plus
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-      ))}
+            <CardContent className="space-y-4 p-5">
+              <div className="space-y-2">
+                <h3 className="text-3xl font-bold text-[#101828]">
+                  {card.categoryName}
+                </h3>
+                <p className="text-sm leading-6 text-[#667085]">
+                  {card.description}
+                </p>
+              </div>
+
+              <Button
+                asChild
+                className="group/btn h-12 w-full rounded-xl bg-[#EAF0FF] font-semibold text-[#1D4ED8] shadow-none transition-all duration-200 hover:bg-[#1D4ED8] hover:text-white"
+              >
+                <Link href={`/artisans?category_id=${card.categoryId}`}>
+                  En savoir plus
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        );
+      })}
     </div>
   );
 }

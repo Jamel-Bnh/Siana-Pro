@@ -26,7 +26,7 @@ const serviceDefinitions = [
     slug: "chauffage",
     description:
       "Installation, maintenance et depannage des systemes de chauffage domestiques.",
-    image: getStaticAssetUrl("/accueil/service-electricite.png"),
+    image: getStaticAssetUrl("/Service-P/Chauffage.jpg"),
     icon: "/Service-P/icons/chauffage.svg",
   },
   {
@@ -53,7 +53,7 @@ const serviceDefinitions = [
     slug: "platrerie",
     description:
       "Pose de plaques, faux plafonds, cloisons et enduits pour interieur propre et durable.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Plâtrerie.jpg"),
     icon: "/Service-P/icons/platrerie.svg",
   },
   {
@@ -62,7 +62,7 @@ const serviceDefinitions = [
     slug: "carrelage",
     description:
       "Pose de carrelage mural et au sol, jointoiement et finitions soignées.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Carrelage.jpg"),
     icon: "/Service-P/icons/carrelage.svg",
   },
   {
@@ -80,7 +80,7 @@ const serviceDefinitions = [
     slug: "charpente",
     description:
       "Conception, renforcement et reparation de structures bois pour toitures et ossatures.",
-    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    image: getStaticAssetUrl("/Service-P/Charpente.jpg"),
     icon: "/Service-P/icons/charpente.svg",
   },
   {
@@ -89,7 +89,7 @@ const serviceDefinitions = [
     slug: "couverture",
     description:
       "Travaux de toiture, remplacement de couverture et entretien contre les infiltrations.",
-    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    image: getStaticAssetUrl("/Service-P/Couverture.jpg"),
     icon: "/Service-P/icons/couverture.svg",
   },
   {
@@ -98,12 +98,12 @@ const serviceDefinitions = [
     slug: "maconnerie",
     description:
       "Construction, reprise de murs, chapes, petits ouvrages et renovation de maçonnerie.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Maçonnerie.jpg"),
     icon: "/Service-P/icons/maconnerie.svg",
   },
   {
     key: "jardinage",
-    label: "Jardinage / Paysagisme",
+    label: "Jardinage",
     slug: "jardinage",
     description:
       "Taille, tonte, entretien des jardins et amenagement d'espaces verts a domicile.",
@@ -125,7 +125,7 @@ const serviceDefinitions = [
     slug: "vitrerie",
     description:
       "Pose et remplacement de vitres, vitrages sur mesure et depannage rapide.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Vitrerie.jpg"),
     icon: "/Service-P/icons/vitrerie.svg",
   },
   {
@@ -134,7 +134,7 @@ const serviceDefinitions = [
     slug: "isolation",
     description:
       "Isolation thermique et acoustique pour reduire les pertes d'energie et le bruit.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Isolation.jpg"),
     icon: "/Service-P/icons/isolation.svg",
   },
   {
@@ -143,7 +143,7 @@ const serviceDefinitions = [
     slug: "etancheite",
     description:
       "Protection des toitures, terrasses et surfaces sensibles contre les infiltrations.",
-    image: getStaticAssetUrl("/accueil/service-renovation.png"),
+    image: getStaticAssetUrl("/Service-P/Étanchéité.jpg"),
     icon: "/Service-P/icons/etancheite.svg",
   },
   {
@@ -152,7 +152,7 @@ const serviceDefinitions = [
     slug: "ramonnage",
     description:
       "Nettoyage de conduits, chemines et evacuations pour un usage securise et conforme.",
-    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    image: getStaticAssetUrl("/Service-P/Ramonnage.jpg"),
     icon: "/Service-P/icons/ramonnage.svg",
   },
 ] as const;
@@ -182,7 +182,7 @@ export const categoryLabels: Record<ServiceKey, string> = {
   charpente: "Charpente",
   couverture: "Couverture (toiture)",
   maconnerie: "Maçonnerie",
-  jardinage: "Jardinage / Paysagisme",
+  jardinage: "Jardinage",
   serrurerie: "Serrurerie",
   vitrerie: "Vitrerie",
   isolation: "Isolation",
@@ -263,7 +263,7 @@ export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name"
   charpente: { name: "Charpente", description: fallbackDescriptions.charpente },
   couverture: { name: "Couverture (toiture)", description: fallbackDescriptions.couverture },
   maconnerie: { name: "Maçonnerie", description: fallbackDescriptions.maconnerie },
-  jardinage: { name: "Jardinage / Paysagisme", description: fallbackDescriptions.jardinage },
+  jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
   serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },
   vitrerie: { name: "Vitrerie", description: fallbackDescriptions.vitrerie },
   isolation: { name: "Isolation", description: fallbackDescriptions.isolation },

@@ -65,19 +65,33 @@ export function useServicesCatalog() {
   }, []);
 
   const categoriesToShow = useMemo<CategoryWithKey[]>(() => {
-    if (categories.length > 0) {
-      return [...categories]
-        .sort((a, b) => a.position - b.position)
-        .map((category) => ({
-          ...category,
-          key: resolveServiceKey(`${category.slug} ${category.name}`),
-        }));
+    const fallbackBySlug = new Map(
+      fallbackCategories.map((fallbackCategory) => [fallbackCategory.slug, fallbackCategory]),
+    );
+
+    const mergedCategories = new Map<string, PublicCategory>();
+
+    for (const fallbackCategory of fallbackCategories) {
+      mergedCategories.set(fallbackCategory.slug, fallbackCategory);
     }
 
-    return fallbackCategories.map((fallbackCategory) => ({
-      ...fallbackCategory,
-      key: resolveServiceKey(`${fallbackCategory.slug} ${fallbackCategory.name}`),
-    }));
+    for (const category of categories) {
+      const fallbackCategory = fallbackBySlug.get(category.slug);
+      mergedCategories.set(category.slug, {
+        ...(fallbackCategory ?? category),
+        ...category,
+        icon: category.icon || fallbackCategory?.icon || "",
+        image: category.image || fallbackCategory?.image || "",
+        description: category.description || fallbackCategory?.description || "",
+      });
+    }
+
+    return [...mergedCategories.values()]
+      .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name, "fr"))
+      .map((category) => ({
+        ...category,
+        key: resolveServiceKey(`${category.slug} ${category.name}`),
+      }));
   }, [categories]);
 
   useEffect(() => {
@@ -132,6 +146,7 @@ export function useServicesCatalog() {
 
   const filteredCards = useMemo(() => {
     const normalizedSearch = normalizeText(searchValue);
+    const matchedSearchKey = normalizedSearch ? resolveServiceKey(normalizedSearch) : "autre";
 
     return cards.filter((card) => {
       const categoryMatch =
@@ -145,9 +160,13 @@ export function useServicesCatalog() {
         return true;
       }
 
-      const haystack = normalizeText(
-        `${card.categoryName} ${card.serviceName} ${card.description}`,
-      );
+      const cardKey = resolveServiceKey(`${card.categoryName} ${card.serviceName}`);
+
+      if (matchedSearchKey !== "autre") {
+        return cardKey === matchedSearchKey;
+      }
+
+      const haystack = normalizeText(`${card.categoryName} ${card.serviceName}`);
       return haystack.includes(normalizedSearch);
     });
   }, [cards, searchValue, selectedCategory]);
