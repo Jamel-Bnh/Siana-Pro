@@ -156,6 +156,7 @@ function inferServiceLabel(
   if (text.includes("clim")) return "Climatisation";
   if (text.includes("peint")) return "Peinture";
   if (text.includes("jardin")) return "Jardinage";
+  if (text.includes("desinf")) return "Desinfection";
   if (text.includes("bricol")) return "Bricolage";
 
   if (serviceId > 0) {
@@ -173,6 +174,7 @@ function resolveServiceIcon(serviceLabel: string): string {
   if (label.includes("clim")) return "/Service-P/icons/climatisation.svg";
   if (label.includes("peint")) return "/Service-P/icons/peinture.svg";
   if (label.includes("jardin")) return "/Service-P/icons/jardinage.svg";
+  if (label.includes("desinf")) return "/Service-P/icons/desinfection.svg";
   return "/Service-P/icons/bricolage.svg";
 }
 
