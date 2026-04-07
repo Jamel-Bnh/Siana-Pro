@@ -1,5 +1,5 @@
 import Navbar from "@/components/navigation/Navbar";
-import EspaceClientSidebar from "@/app/(protected)/espace-client/components/EspaceClientSidebar";
+import EspaceClientSidebar from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
 
 export default function EspaceClientLayout({
   children,

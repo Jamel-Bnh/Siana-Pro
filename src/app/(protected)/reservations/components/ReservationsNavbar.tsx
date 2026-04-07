@@ -30,7 +30,7 @@ export default function ReservationsNavbar({ profile }: ReservationsNavbarProps)
           <Link href="/" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Accueil</Link>
           <Link href="/service-page" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Services</Link>
           <Link href="/espace-client/reservations" className="text-[15px] font-semibold text-[#ff6b00]">Mes Réservations</Link>
-          <Link href="/profile" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Profil</Link>
+          <Link href="/espace-client/profile" className="text-[15px] font-medium text-[#5f667a] hover:text-[#ff6b00]">Profil</Link>
         </nav>
 
         <div className="flex items-center gap-4">
@@ -50,7 +50,7 @@ export default function ReservationsNavbar({ profile }: ReservationsNavbarProps)
             Réserver
           </Link>
 
-          <Link href="/profile" className="inline-flex items-center gap-2">
+          <Link href="/espace-client/profile" className="inline-flex items-center gap-2">
             <span className="hidden text-sm font-medium text-[#5f667a] lg:block">{displayName}</span>
             <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#d7dce4] bg-[#f6f8fb]">
               {avatarSrc ? (

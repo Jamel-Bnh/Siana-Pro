@@ -1,4 +1,6 @@
-import EspaceClientSidebar from "@/app/(protected)/espace-client/components/EspaceClientSidebar";
+"use client";
+
+import EspaceClientSidebar from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
 
 import AideHeader from "./AideHeader";
 import AideHero from "./AideHero";
@@ -9,7 +11,7 @@ import { useAide } from "../hooks/useAide";
 import StatsSection from "./StatsSection";
 import SupportFab from "./SupportFab";
 
-	export default function AidePageContent() {
+export default function AidePageContent() {
 	const { openFaq, toggleFaq, helpCategories, faqItems, stats } = useAide();
 
 	return (
