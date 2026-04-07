@@ -159,7 +159,7 @@ export function useParametres() {
 		markNotificationsAsRead: async () => {
 			setSaving(true);
 			try {
-				await apiClient.post("/api/notifications/mark-all-read");
+				await apiClient.post("/api/notifications/mark-all-read", { body: {} });
 				await refresh();
 			} finally {
 				setSaving(false);

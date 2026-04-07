@@ -7,9 +7,40 @@ import type { AideCategory } from "../hooks/useAide";
 
 type Props = {
 	helpCategories: AideCategory[];
+	loading?: boolean;
 };
 
-export default function HelpCategoriesSection({ helpCategories }: Props) {
+
+export default function HelpCategoriesSection({ helpCategories, loading }: Props) {
+	if (loading && helpCategories.length === 0) {
+		return (
+			<div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<article className="animate-pulse rounded-[22px] border border-[#edf1f7] bg-white p-5 shadow-[0_8px_22px_rgba(15,23,42,0.04)] lg:col-span-2 lg:p-6">
+					<div className="h-11 w-11 rounded-xl bg-[#eef4ff]" />
+					<div className="mt-4 h-6 w-3/5 rounded bg-[#eef2f8]" />
+					<div className="mt-3 h-4 w-full rounded bg-[#eef2f8]" />
+					<div className="mt-2 h-4 w-4/5 rounded bg-[#eef2f8]" />
+				</article>
+
+				{Array.from({ length: 4 }).map((_, index) => (
+					<article
+						key={index}
+						className="animate-pulse rounded-[22px] border border-[#edf1f7] bg-white p-5 shadow-[0_8px_22px_rgba(15,23,42,0.04)]"
+					>
+						<div className="h-11 w-11 rounded-xl bg-[#eef2f8]" />
+						<div className="mt-4 h-5 w-2/3 rounded bg-[#eef2f8]" />
+						<div className="mt-2 h-4 w-full rounded bg-[#eef2f8]" />
+						<div className="mt-4 h-4 w-1/3 rounded bg-[#eef2f8]" />
+					</article>
+				))}
+			</div>
+		);
+	}
+
+	if (helpCategories.length === 0) {
+		return null;
+	}
+
 	const highlighted = helpCategories[0];
 	const serviceCards = helpCategories.slice(1);
 	const HighlightIcon = highlighted.icon;

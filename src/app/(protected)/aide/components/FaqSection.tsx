@@ -9,9 +9,33 @@ type Props = {
 	faqItems: AideFaqItem[];
 	openFaq: number | null;
 	onToggleFaq: (index: number) => void;
+	loading?: boolean;
 };
 
-export default function FaqSection({ faqItems, openFaq, onToggleFaq }: Props) {
+
+export default function FaqSection({ faqItems, openFaq, onToggleFaq, loading }: Props) {
+	if (loading && faqItems.length === 0) {
+		return (
+			<>
+				<div className="mt-8 flex items-end justify-between gap-4">
+					<div className="h-6 w-56 rounded bg-[#eef2f8]" />
+					<div className="h-4 w-28 rounded bg-[#eef2f8]" />
+				</div>
+
+				<div className="mt-4 space-y-3">
+					{Array.from({ length: 3 }).map((_, index) => (
+						<div
+							key={index}
+							className="animate-pulse rounded-2xl border border-[#edf1f7] bg-white px-5 py-4 shadow-[0_8px_22px_rgba(15,23,42,0.03)]"
+						>
+							<div className="h-4 w-4/5 rounded bg-[#eef2f8]" />
+						</div>
+					))}
+				</div>
+			</>
+		);
+	}
+
 	return (
 		<>
 			<div className="mt-8 flex items-end justify-between gap-4">
