@@ -57,6 +57,20 @@ interface InvoiceSummaryResponse {
   data: InvoiceSummary;
 }
 
+function emptySummary(year: number): InvoiceSummary {
+  return {
+    year,
+    currency: "TND",
+    invoice_count: 0,
+    paid_invoice_count: 0,
+    pending_invoice_count: 0,
+    failed_invoice_count: 0,
+    total_paid_amount: 0,
+    siana_club_savings: 0,
+    savings_rate: 0,
+  };
+}
+
 interface SingleResponse<T> {
   status: string;
   data: T;
@@ -230,20 +244,27 @@ export function usePaiement() {
     }
 
     try {
-      const [invoiceRes, summaryRes] = await Promise.all([
+      const [invoiceRes, summaryRes] = await Promise.allSettled([
         apiClient.get<InvoiceListResponse>("/api/orders/my-invoices", { params }),
         apiClient.get<InvoiceSummaryResponse>("/api/orders/my-invoices/summary", {
           params: { year: summaryYear },
         }),
       ]);
 
-      const listPayload = invoiceRes.data;
-      const summaryPayload = summaryRes.data;
+      if (invoiceRes.status !== "fulfilled") {
+        throw invoiceRes.reason;
+      }
 
+      const listPayload = invoiceRes.value.data;
       const items = listPayload.data ?? [];
       setInvoices(items);
       setTotal(Number(listPayload.total ?? 0));
-      setSummary(summaryPayload.data ?? null);
+
+      if (summaryRes.status === "fulfilled") {
+        setSummary(summaryRes.value.data.data ?? emptySummary(summaryYear));
+      } else {
+        setSummary(emptySummary(summaryYear));
+      }
 
       const partnerIds = Array.from(new Set(items.map((item) => item.partner_id))).filter(
         (id) => Number.isFinite(id) && id > 0,
@@ -278,7 +299,7 @@ export function usePaiement() {
       );
       setInvoices([]);
       setTotal(0);
-      setSummary(null);
+      setSummary(emptySummary(summaryYear));
       setArtisanByPartnerId({});
     } finally {
       setLoading(false);
