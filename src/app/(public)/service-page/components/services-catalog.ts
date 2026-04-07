@@ -35,7 +35,7 @@ const serviceDefinitions = [
     slug: "climatisation",
     description:
       "Entretien annuel, installation de climatiseurs et diagnostic des pannes de froid.",
-    image: getStaticAssetUrl("/accueil/service-climatisation.png"),
+    image: getStaticAssetUrl("/Service-P/technicien.avif"),
     icon: getStaticAssetUrl("/Service-P/icons/climatisation.svg"),
   },
   {
@@ -116,7 +116,7 @@ const serviceDefinitions = [
     slug: "serrurerie",
     description:
       "Ouverture de porte, remplacement de serrure et renforcement de la securite.",
-    image: getStaticAssetUrl("/Service-P/bricolage.jpg"),
+    image: getStaticAssetUrl("/Service-P/Serrurerie.jpg"),
     icon: "/Service-P/icons/serrurerie.svg",
   },
   {
