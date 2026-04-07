@@ -49,7 +49,7 @@ const serviceDefinitions = [
   },
   {
     key: "platrerie",
-    label: "Plâtrerie / Plaquisterie",
+    label: "Plâtrerie",
     slug: "platrerie",
     description:
       "Pose de plaques, faux plafonds, cloisons et enduits pour interieur propre et durable.",
@@ -85,7 +85,7 @@ const serviceDefinitions = [
   },
   {
     key: "couverture",
-    label: "Couverture (toiture)",
+    label: "Couverture",
     slug: "couverture",
     description:
       "Travaux de toiture, remplacement de couverture et entretien contre les infiltrations.",
@@ -163,6 +163,8 @@ export type CategoryWithKey = PublicCategory & { key: ServiceKey };
 
 export type ServiceCard = {
   categoryId: number;
+  categoryKey: ServiceKey;
+  categorySlug: string;
   categoryName: string;
   serviceName: string;
   description: string;
@@ -176,11 +178,11 @@ export const categoryLabels: Record<ServiceKey, string> = {
   chauffage: "Chauffage",
   climatisation: "Climatisation",
   peinture: "Peinture",
-  platrerie: "Plâtrerie / Plaquisterie",
+  platrerie: "Plâtrerie",
   carrelage: "Carrelage",
   menuiserie: "Menuiserie",
   charpente: "Charpente",
-  couverture: "Couverture (toiture)",
+  couverture: "Couverture",
   maconnerie: "Maçonnerie",
   jardinage: "Jardinage",
   serrurerie: "Serrurerie",
@@ -257,11 +259,11 @@ export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name"
   chauffage: { name: "Chauffage", description: fallbackDescriptions.chauffage },
   climatisation: { name: "Climatisation", description: fallbackDescriptions.climatisation },
   peinture: { name: "Peinture", description: fallbackDescriptions.peinture },
-  platrerie: { name: "Plâtrerie / Plaquisterie", description: fallbackDescriptions.platrerie },
+  platrerie: { name: "Plâtrerie", description: fallbackDescriptions.platrerie },
   carrelage: { name: "Carrelage", description: fallbackDescriptions.carrelage },
   menuiserie: { name: "Menuiserie", description: fallbackDescriptions.menuiserie },
   charpente: { name: "Charpente", description: fallbackDescriptions.charpente },
-  couverture: { name: "Couverture (toiture)", description: fallbackDescriptions.couverture },
+  couverture: { name: "Couverture", description: fallbackDescriptions.couverture },
   maconnerie: { name: "Maçonnerie", description: fallbackDescriptions.maconnerie },
   jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
   serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },

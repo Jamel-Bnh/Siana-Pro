@@ -14,7 +14,7 @@ const fallbackServiceLinks = [
   { label: "Chauffage", href: "/service-page" },
   { label: "Climatisation", href: "/service-page" },
   { label: "Peinture", href: "/service-page" },
-  { label: "Plâtrerie / Plaquisterie", href: "/service-page" },
+  { label: "Plâtrerie", href: "/service-page" },
 ];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },

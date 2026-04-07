@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { fetchPublicCategories } from "@/lib/public-categories";
 
-const fallbackServiceLinks = ["Plomberie", "Électricité", "Chauffage", "Climatisation", "Peinture", "Plâtrerie / Plaquisterie"];
+const fallbackServiceLinks = ["Plomberie", "Électricité", "Chauffage", "Climatisation", "Peinture", "Plâtrerie"];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
