@@ -71,18 +71,18 @@ export default function EspaceClientSidebar() {
         })}
       </nav>
 
-      <div className="mt-8 rounded-2xl bg-white p-3 lg:mt-auto">
-        <p className="text-[10px] uppercase tracking-[0.08em] text-[#7f93bc]">
+      <div className="mt-8 rounded-2xl border border-[#fbd6b6] bg-[#fff4ea] p-3 lg:mt-auto">
+        <p className="text-[10px] uppercase tracking-[0.08em] text-[#d2691f]">
           Besoin d&apos;aide ?
         </p>
-        <p className="mt-2 text-[11px] leading-4 text-[#5f739b]">
-          Consultez notre centre d&apos;assistance pour toute question.
+        <p className="mt-2 text-[11px] leading-4 text-[#b35a20]">
+          Notre equipe est la pour vous.
         </p>
         <button
           type="button"
-          className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-[#1c5fd4] px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#184fb2]"
+          className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-[#f97316] px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#ea670f]"
         >
-          Support Pro
+          Contactez-nous
         </button>
       </div>
     </aside>

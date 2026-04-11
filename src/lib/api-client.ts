@@ -25,6 +25,7 @@ export interface ApiClientError {
 class APIClient {
   private static readonly REFRESH_ENDPOINT = "/api/auth/refresh";
   private static readonly READABLE_ACCESS_TOKEN_COOKIE = "access_token_readable";
+  private static readonly REQUEST_TIMEOUT_MS = 12000;
 
   private static authHeader(token?: string | null): Record<string, string> {
     return token ? { Authorization: `Bearer ${token}` } : {};
@@ -107,9 +108,23 @@ class APIClient {
   ): Promise<ReturnData<T>> {
     let response: Response;
     const requestOptions = this.withLatestBrowserAuth(options);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      this.REQUEST_TIMEOUT_MS,
+    );
+
+    const baseUrl = api;
+    const normalizedPath = url.startsWith("/") ? url : `/${url}`;
+    const fullUrl =
+      baseUrl.endsWith("/api") && normalizedPath.startsWith("/api/")
+        ? `${baseUrl}${normalizedPath.slice(4)}`
+        : `${baseUrl}${normalizedPath}`;
+
     try {
-      response = await fetch(api + url, {
+      response = await fetch(fullUrl, {
         ...requestOptions,
+        signal: controller.signal,
         credentials: "include",
       });
     } catch (error) {
@@ -118,8 +133,14 @@ class APIClient {
         status: 0,
         data: null,
         message:
-          error instanceof Error ? error.message : "Network request failed",
+          error instanceof Error && error.name === "AbortError"
+            ? "Request timeout"
+            : error instanceof Error
+              ? error.message
+              : "Network request failed",
       } satisfies ApiClientError;
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (this.canAutoRefresh(url, response.status, hasRetried)) {

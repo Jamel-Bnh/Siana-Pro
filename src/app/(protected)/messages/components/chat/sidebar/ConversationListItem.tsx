@@ -1,7 +1,5 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 import { getChatUserAvatarUrl, getConversationTitle } from "@/lib/chat/helpers";
@@ -75,7 +73,7 @@ export function ConversationListItem({
       }
       whileTap={reduceMotion ? undefined : { opacity: 0.86 }}
       className={cn(
-        "flex w-full h-[84px] cursor-pointer items-start gap-2 rounded-md border px-2.5 py-1.5 text-left transition-[border-color,background-color,box-shadow] md:gap-2.5 md:px-2.5 md:py-2",
+        "flex w-full h-21 cursor-pointer items-start gap-2 rounded-md border px-2.5 py-1.5 text-left transition-[border-color,background-color,box-shadow] md:gap-2.5 md:px-2.5 md:py-2",
         isActive
           ? ""
           : "border-transparent bg-transparent hover:border-[#f2e7dd] hover:bg-[#fffdfb] hover:shadow-[0_16px_32px_-28px_rgba(52,30,17,0.45)]",
@@ -134,7 +132,7 @@ export function ConversationListItem({
 
         <div
           style={{ color: "var(--chat-accent-soft-text)" }}
-          className="mt-0.5 flex items-center gap-1 text-[10px] md:gap-1.5 md:text-[11px]"
+          className="mt-0.5 flex items-center gap-1 leading-none text-[10px] md:gap-1.5 md:text-[11px]"
         >
           {conversation.presence?.is_online ? (
             <motion.span
@@ -155,7 +153,7 @@ export function ConversationListItem({
                       ease: "easeInOut",
                     }
               }
-              className="h-2 w-2 rounded-full  border border-white bg-[#0bcf64]"
+              className="h-2 w-2 shrink-0 rounded-full border border-white bg-[#0bcf64]"
             />
           ) : null}
           <span className="truncate">{context}</span>

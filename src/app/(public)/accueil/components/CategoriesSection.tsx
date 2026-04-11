@@ -40,13 +40,13 @@ const ICON_THEME_BY_KEY: Record<ServiceKey, IconTheme> = {
     iconColorClass: "text-[#7c3aed]",
     iconBgClass: "bg-[#f5efff]",
   },
-  menuiserie: {
+  jardinage: {
     iconColorClass: "text-[#0f766e]",
     iconBgClass: "bg-[#e7fbf8]",
   },
-  serrurerie: {
-    iconColorClass: "text-[#16a34a]",
-    iconBgClass: "bg-[#e9f9ef]",
+  desinfection: {
+    iconColorClass: "text-[#dc2626]",
+    iconBgClass: "bg-[#fff1f2]",
   },
   autre: {
     iconColorClass: "text-[#ef4444]",
@@ -150,21 +150,13 @@ export default function CategoriesSection() {
                     className={`relative w-12 h-12 rounded-full overflow-hidden flex items-center justify-center ${iconTheme.iconBgClass}`}
                   >
                     {iconSrc ? (
-                      <>
-                        <Image
-                          src={iconSrc}
-                          alt=""
-                          fill
-                          sizes="48px"
-                          className="object-contain scale-[1.8] blur-md opacity-20"
-                        />
-                        <Image
-                          src={iconSrc}
-                          alt={`${category.name} icon`}
-                          fill
-                          className="relative bg-transparent object-contain"
-                        />
-                      </>
+                      <Image
+                        src={iconSrc}
+                        alt={`${category.name} icon`}
+                        fill
+                        sizes="48px"
+                        className="object-contain scale-[1.32]"
+                      />
                     ) : (
                       <span
                         className={`text-sm font-semibold uppercase ${iconTheme.iconColorClass}`}

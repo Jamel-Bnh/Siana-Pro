@@ -20,12 +20,17 @@ export async function loginAction(
   password: string,
 ): Promise<ActionResult<{ user?: SessionUser }>> {
   try {
-    const { ok, data } = await apiLogin(identity, password);
+    const { ok, data, status } = await apiLogin(identity, password);
 
-    if (!ok || !data.tokens) {
+    if (!ok || !data?.tokens) {
+      const networkMessage =
+        status === 0
+          ? "API locale inaccessible. Vérifie NEXT_PUBLIC_API_URL et que le backend tourne sur 127.0.0.1:5000."
+          : null;
+
       return {
         success: false,
-        message: data.message || "Identifiants invalides",
+        message: networkMessage ?? data?.message ?? "Identifiants invalides",
       };
     }
 
@@ -53,12 +58,17 @@ export async function registerAction(
   password: string,
 ): Promise<ActionResult<{ user?: SessionUser }>> {
   try {
-    const { ok, data } = await apiRegister(username, email, password);
+    const { ok, data, status } = await apiRegister(username, email, password);
 
     if (!ok) {
+      const networkMessage =
+        status === 0
+          ? "API locale inaccessible. Vérifie NEXT_PUBLIC_API_URL et que le backend tourne sur 127.0.0.1:5000."
+          : null;
+
       return {
         success: false,
-        message: data.message || "Erreur lors de l'inscription",
+        message: networkMessage ?? data?.message ?? "Erreur lors de l'inscription",
       };
     }
 
@@ -112,13 +122,18 @@ export async function refreshSessionAction(): Promise<ActionResult> {
       return { success: false, message: "Aucun refresh token" };
     }
 
-    const { ok, data } = await apiRefreshToken(refreshToken);
+    const { ok, data, status } = await apiRefreshToken(refreshToken);
 
-    if (!ok || !data.tokens) {
+    if (!ok || !data?.tokens) {
       await clearAuthCookies();
+      const networkMessage =
+        status === 0
+          ? "API locale inaccessible."
+          : null;
+
       return {
         success: false,
-        message: data.message || "Session expirée",
+        message: networkMessage ?? data?.message ?? "Session expirée",
       };
     }
 

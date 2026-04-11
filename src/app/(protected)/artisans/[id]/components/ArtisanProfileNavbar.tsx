@@ -43,7 +43,7 @@ export default function ArtisanProfileNavbar() {
         </nav>
 
         <Link
-          href="/reservations"
+          href="/espace-client/reservations"
           className="inline-flex items-center rounded-lg bg-[#1f4fbf] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1a46aa]"
         >
           {firstName ? `Reserver (${firstName})` : "Reserver"}

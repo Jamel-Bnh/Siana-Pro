@@ -61,6 +61,13 @@ interface DistrictsApiResponse {
   data: DistrictOption[];
 }
 
+interface UnreadCountResponse {
+  status: string;
+  data: {
+    unread_count: number;
+  };
+}
+
 function getErrorMessage(error: unknown, fallback: string): string {
   if (error && typeof error === "object" && "message" in error) {
     return String((error as { message: unknown }).message);
@@ -78,8 +85,7 @@ export function useProfile() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [districts, setDistricts] = useState<DistrictOption[]>([]);
   const [locationsLoading, setLocationsLoading] = useState(true);
-  // TODO: replace with real notifications endpoint when ready
-  const [unreadCount] = useState(2);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   //Fetch profile
   const fetchProfile = useCallback(async () => {
@@ -97,6 +103,29 @@ export function useProfile() {
   useEffect(() => {
     fetchProfile();
   }, [fetchProfile]);
+
+  useEffect(() => {
+    let mounted = true;
+
+    apiClient
+      .get<UnreadCountResponse>("/api/notifications/unread-count")
+      .then((res) => {
+        if (!mounted) {
+          return;
+        }
+        setUnreadCount(Number(res.data.data?.unread_count ?? 0));
+      })
+      .catch(() => {
+        if (!mounted) {
+          return;
+        }
+        setUnreadCount(0);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   //Fetch districts (Gouvernorat -> Delegation tree)
   //Uses /api/public/districts if available, otherwise falls back gracefully

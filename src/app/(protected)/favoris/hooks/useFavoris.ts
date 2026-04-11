@@ -271,9 +271,9 @@ export function useFavoris() {
           total_price: payload.totalPrice,
         },
       });
-      // Navigate to reservations page to show the new booking
+      // Navigate to dashboard reservations page to show the new booking
       setTimeout(() => {
-        router.push("/reservations");
+        router.push("/espace-client/reservations");
       }, 1500);
     } catch (error) {
       throw new Error(getErrorMessage(error, "Impossible de creer cette reservation."));

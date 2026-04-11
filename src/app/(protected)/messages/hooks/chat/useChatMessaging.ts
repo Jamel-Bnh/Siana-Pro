@@ -491,6 +491,40 @@ export function useChatMessaging({
         body.message_type = messageType;
       }
 
+      const now = Math.floor(Date.now() / 1000);
+      const optimisticClientId = `local-${activeConversationId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const optimisticMessage: ChatMessage = {
+        id: -Date.now(),
+        client_id: optimisticClientId,
+        local_status: "sending",
+        conversation_id: activeConversationId,
+        sender_id: currentUserId,
+        type: messageType ?? (mediaUrl?.trim() ? "image" : "text"),
+        content: content.trim(),
+        media_url: mediaUrl?.trim() ?? "",
+        created_at: now,
+        updated_at: now,
+      };
+
+      setMessages((previous) => upsertMessage(previous, optimisticMessage));
+
+      const optimisticConversationUpdate =
+        activeConversationRef.current &&
+        activeConversationRef.current.id === activeConversationId
+          ? {
+              ...activeConversationRef.current,
+              last_message: optimisticMessage,
+              last_message_preview: getMessagePreview(optimisticMessage),
+              last_message_at: optimisticMessage.created_at,
+              updated_at: optimisticMessage.updated_at,
+            }
+          : null;
+
+      if (optimisticConversationUpdate) {
+        applyConversationSnapshot(optimisticConversationUpdate);
+        setActiveConversation(optimisticConversationUpdate);
+      }
+
       try {
         const response = await apiClient.post<ChatSendMessageResponse>(
           `/api/chat/conversations/${activeConversationId}/messages`,
@@ -500,7 +534,12 @@ export function useChatMessaging({
         );
 
         const message = response.data.data;
-        setMessages((previous) => upsertMessage(previous, message));
+        setMessages((previous) => {
+          const withoutOptimistic = previous.filter(
+            (item) => item.client_id !== optimisticClientId,
+          );
+          return upsertMessage(withoutOptimistic, message);
+        });
 
         const conversationUpdate =
           activeConversationRef.current &&
@@ -523,6 +562,12 @@ export function useChatMessaging({
 
         return message;
       } catch (error) {
+        setMessages((previous) =>
+          previous.filter((item) => item.client_id !== optimisticClientId),
+        );
+
+        void refreshConversations({ silent: true });
+
         const message = getErrorMessage(
           error,
           "Impossible d'envoyer ce message.",
