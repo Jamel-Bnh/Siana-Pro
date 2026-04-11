@@ -1,6 +1,9 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 interface ArtisanCardProps {
@@ -38,6 +41,7 @@ export default function ArtisanCard({
   favoriteBusy = false,
   onToggleFavorite,
 }: ArtisanCardProps) {
+  const router = useRouter();
   const displayRating =
     typeof artisanRating === "number" && artisanRating > 0
       ? artisanRating.toFixed(1)
@@ -47,8 +51,24 @@ export default function ArtisanCard({
     .filter(Boolean)
     .join(" \u00B7 ");
 
+  function openProfile() {
+    router.push(`/artisans/${id}`);
+  }
+
   return (
-    <article className="w-full max-w-70.75 min-h-100.75 mx-auto overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)]">
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={openProfile}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProfile();
+        }
+      }}
+      className="w-full max-w-70.75 min-h-100.75 mx-auto overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)] cursor-pointer"
+      aria-label={`Ouvrir le profil de ${artisanName}`}
+    >
       {/* Cover image — from backend service cover_image */}
       <div className="relative h-40.25 overflow-hidden rounded-t-[18px] bg-[#DCE4EE]">
         {coverImage?.trim() ? (
@@ -77,7 +97,10 @@ export default function ArtisanCard({
         {onToggleFavorite ? (
           <button
             type="button"
-            onClick={() => void onToggleFavorite(id, !isFavorite)}
+            onClick={(event) => {
+              event.stopPropagation();
+              void onToggleFavorite(id, !isFavorite);
+            }}
             disabled={favoriteBusy}
             aria-label={
               isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"
@@ -146,9 +169,13 @@ export default function ArtisanCard({
 
         {/* Name + rating */}
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <h3 className="truncate text-[18px] font-bold leading-tight text-[#101827]">
+          <Link
+            href={`/artisans/${id}`}
+            onClick={(event) => event.stopPropagation()}
+            className="truncate text-[18px] font-bold leading-tight text-[#101827] hover:text-[#1f4fbf]"
+          >
             {artisanName}
-          </h3>
+          </Link>
           {displayRating && (
             <span className="inline-flex h-8.5 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
               <svg
@@ -209,6 +236,7 @@ export default function ArtisanCard({
                 contextLabel: artisanSpecialty || "Demande de service",
               },
             }}
+            onClick={(event) => event.stopPropagation()}
             className="inline-flex h-9.5 min-w-25 items-center justify-center rounded-xl bg-[#E7ECF8] px-4 text-[15px] font-semibold text-[#135FDD] transition-colors hover:bg-[#DCE5F7]"
           >
             Contacter

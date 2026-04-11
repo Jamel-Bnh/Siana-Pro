@@ -8,6 +8,7 @@ import {
   Heart,
   MessageSquare,
   Settings,
+  Star,
   User,
 } from "lucide-react";
 
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
     icon: Calendar,
   },
   { label: "Messages", href: "/espace-client/messages", icon: MessageSquare },
+  { label: "Mes avis", href: "/espace-client/avis", icon: Star },
   { label: "Favoris", href: "/espace-client/favoris", icon: Heart },
   { label: "Paiement", href: "/espace-client/paiement", icon: CreditCard },
   { label: "Parametres", href: "/espace-client/parametres", icon: Settings },
