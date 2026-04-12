@@ -24,8 +24,10 @@ const SPECIALTY_TAGS: Record<string, string[]> = {
   plomberie: ["Reparation de fuites", "Installation sanitaire", "Chauffe-eau", "Debouchage"],
   electricite: ["Cablage", "Mise aux normes", "Eclairage", "Depannage"],
   peinture: ["Peinture interieure", "Peinture exterieure", "Preparation", "Finition"],
+  jardinage: ["Entretien jardin", "Taille de haies", "Tonte", "Amenagement"],
   menuiserie: ["Meuble sur mesure", "Reparation bois", "Pose", "Ajustement"],
   climatisation: ["Installation", "Maintenance", "Nettoyage", "Diagnostic"],
+  desinfection: ["Traitement complet", "Prevention sanitaire", "Nettoyage", "Urgence"],
   serrurerie: ["Ouverture de porte", "Remplacement", "Securisation", "Urgence"],
 };
 

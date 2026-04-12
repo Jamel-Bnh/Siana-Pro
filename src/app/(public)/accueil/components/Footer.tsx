@@ -1,6 +1,11 @@
-import Link from "next/link";
+"use client";
 
-const serviceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
+import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
+
+import { fetchPublicCategories } from "@/lib/public-categories";
+
+const fallbackServiceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
@@ -16,6 +21,26 @@ const supportLinks = [
 ];
 
 export default function Footer() {
+  const { data: categories = [] } = useQuery({
+    queryKey: ["public", "categories", "accueil-footer"],
+    queryFn: fetchPublicCategories,
+    staleTime: 10 * 60 * 1000,
+  });
+
+  const serviceLinks =
+    categories.length > 0
+      ? [...categories]
+          .sort((a, b) => {
+            if (a.position !== b.position) {
+              return a.position - b.position;
+            }
+
+            return a.name.localeCompare(b.name, "fr");
+          })
+          .slice(0, 5)
+          .map((category) => category.name)
+      : fallbackServiceLinks;
+
   return (
     <footer className="bg-white text-gray-600">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">

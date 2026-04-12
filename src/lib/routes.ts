@@ -7,10 +7,6 @@ export const PROTECTED_ROUTES = [
   "/devenir-pro",
   "/espace-client",
   "/espace-artisan",
-  "/profile",
-  "/favoris",
-  "/reservations",
-  "/messages",
 ] as const;
 
 export function isRouteMatch(

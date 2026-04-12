@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
+
+import { fetchPublicCategories } from "@/lib/public-categories";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
-const serviceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
+const fallbackServiceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
@@ -18,6 +23,26 @@ const supportLinks = [
 ];
 
 export default function ArtisansFooter() {
+  const { data: categories = [] } = useQuery({
+    queryKey: ["public", "categories", "artisans-footer"],
+    queryFn: fetchPublicCategories,
+    staleTime: 10 * 60 * 1000,
+  });
+
+  const serviceLinks =
+    categories.length > 0
+      ? [...categories]
+          .sort((a, b) => {
+            if (a.position !== b.position) {
+              return a.position - b.position;
+            }
+
+            return a.name.localeCompare(b.name, "fr");
+          })
+          .slice(0, 5)
+          .map((category) => category.name)
+      : fallbackServiceLinks;
+
   return (
     <footer className="bg-white text-gray-600">
       {/* Use same padding as navbar: w-full px-6 lg:px-10 — no max-w container */}

@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 
-import ClientProfileContent from "../components/ClientProfileContent";
+import ProfilePageContent from "./components/ProfilePageContent";
 
 export default function EspaceClientProfilePage() {
   return (
     <Suspense>
-      <ClientProfileContent />
+      <ProfilePageContent />
     </Suspense>
   );
 }

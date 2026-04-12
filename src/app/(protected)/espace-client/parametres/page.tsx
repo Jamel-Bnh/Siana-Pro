@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import ParametresPageContent from "../components/ParametresPageContent";
+import ParametresPageContent from "./components/ParametresPageContent";
 
 export default function EspaceClientParametresPage() {
   return (

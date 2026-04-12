@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import PaiementPageContent from "../components/PaiementPageContent";
+import PaiementPageContent from "./components/PaiementPageContent";
 
 export default function EspaceClientPaiementPage() {
   return (

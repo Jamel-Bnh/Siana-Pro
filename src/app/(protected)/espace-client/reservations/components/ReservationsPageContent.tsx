@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 
-import NewServiceCard from "../../reservations/components/NewServiceCard";
-import ReservationCard from "../../reservations/components/ReservationCard";
-import ReservationEditModal from "../../reservations/components/ReservationEditModal";
+import NewServiceCard from "@/app/(protected)/reservations/components/NewServiceCard";
+import ReservationCard from "@/app/(protected)/reservations/components/ReservationCard";
+import ReservationEditModal from "@/app/(protected)/reservations/components/ReservationEditModal";
 import {
   useReservations,
   type ReservationOrder,
   type ReservationTab,
-} from "../../reservations/hooks/useReservations";
+} from "@/app/(protected)/reservations/hooks/useReservations";
 
 const TAB_ITEMS: Array<{ key: ReservationTab; label: string }> = [
   { key: "all", label: "Toutes" },

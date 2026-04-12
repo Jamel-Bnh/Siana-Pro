@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 
-import { apiClient } from "@/lib/api-client";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
-import type { ApiListResponse, PublicCategory } from "@/types/public-services";
+import { fetchPublicCategories } from "@/lib/public-categories";
+import type { PublicCategory } from "@/types/public-services";
 
 const fallbackServiceLinks = [
   { label: "Plomberie", href: "/service-page" },
@@ -29,16 +29,10 @@ const supportLinks = [
   { label: "Sécurité", href: "/securite" },
 ];
 
-async function fetchCategories(): Promise<PublicCategory[]> {
-  const res = await apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category");
-  const { data, status } = res.data;
-  return status === "success" && Array.isArray(data) ? data : [];
-}
-
 export default function Footer() {
   const { data: categories = [] } = useQuery({
     queryKey: ["public", "categories", "footer"],
-    queryFn: fetchCategories,
+    queryFn: fetchPublicCategories,
     staleTime: 10 * 60 * 1000,
   });
 
