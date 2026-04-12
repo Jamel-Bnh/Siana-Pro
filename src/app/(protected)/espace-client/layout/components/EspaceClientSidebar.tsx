@@ -36,9 +36,8 @@ export default function EspaceClientSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-full flex-col rounded-2xl bg-white p-4 lg:min-h-[calc(100dvh-260px)] lg:w-full lg:max-w-72 lg:self-start lg:border-r lg:border-[#e1eaf9] lg:shadow-none">
+    <aside className="flex h-full w-full flex-col bg-white p-4 lg:min-h-[calc(100dvh-88px)] lg:w-full lg:max-w-72 lg:self-stretch lg:border-r lg:border-[#e1eaf9] lg:shadow-none">
       <div className="px-1 pb-4">
-    
         <p className="text-[12px] text-[#7285ad]">Espace Client</p>
       </div>
 
