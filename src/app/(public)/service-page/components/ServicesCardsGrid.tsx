@@ -11,6 +11,10 @@ type ServicesCardsGridProps = {
   cards: ServiceCard[];
 };
 
+const DEFAULT_CARD_HEIGHT_CLASS = "h-105";
+const DEFAULT_MEDIA_HEIGHT_CLASS = "h-52";
+const DEFAULT_ICON_SIZE = 36;
+
 export default function ServicesCardsGrid({
   loading,
   cards,
@@ -21,7 +25,7 @@ export default function ServicesCardsGrid({
         {Array.from({ length: 6 }).map((_, index) => (
           <Skeleton
             key={`service-card-skeleton-${index}`}
-            className="h-105 rounded-2xl"
+            className={`${DEFAULT_CARD_HEIGHT_CLASS} rounded-2xl`}
           />
         ))}
       </div>
@@ -45,16 +49,20 @@ export default function ServicesCardsGrid({
           <Link
             key={`${card.categoryName}-${card.categoryId}`}
             href={`/artisans?category_id=${card.categoryId}`}
-            className="block"
+            className="block h-full"
           >
-            <Card className="group cursor-pointer overflow-hidden border-[#DCE3EE] shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-100/60 hover:border-blue-200">
-              <div className="relative h-52 overflow-hidden bg-[#E8EDF5]">
+            <Card
+              className={`${DEFAULT_CARD_HEIGHT_CLASS} group relative isolate flex cursor-pointer flex-col overflow-hidden border-[#DCE3EE] bg-white shadow-[0_3px_12px_rgba(16,24,40,0.07)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#bfd0f7] hover:shadow-[0_18px_40px_rgba(29,78,216,0.17)]`}
+            >
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-24 bg-[radial-gradient(circle_at_top,rgba(29,78,216,0.20),transparent_72%)] opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+
+              <div className={`relative z-10 ${DEFAULT_MEDIA_HEIGHT_CLASS} overflow-hidden bg-[#E8EDF5]`}>
                 {card.image ? (
                   <Image
                     src={card.image}
                     alt={card.categoryName}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   />
                 ) : (
@@ -67,27 +75,31 @@ export default function ServicesCardsGrid({
                   <Image
                     src={card.icon}
                     alt={`${card.categoryName} icon`}
-                    width={32}
-                    height={32}
-                    className="absolute bottom-4 left-4 z-10 h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110"
-                    sizes="32px"
+                    width={DEFAULT_ICON_SIZE}
+                    height={DEFAULT_ICON_SIZE}
+                    className="absolute bottom-4 left-4 z-10 h-9 w-9 rounded-lg bg-white/90 p-1 object-contain shadow-[0_6px_16px_rgba(16,24,40,0.14)] ring-1 ring-[#c8d8fb] transition-transform duration-300 group-hover:scale-110"
+                    sizes="36px"
                   />
-                ) : null}
+                ) : (
+                  <div className="absolute bottom-4 left-4 z-10 flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 text-sm font-bold text-[#1D4ED8] shadow-[0_6px_16px_rgba(16,24,40,0.14)] ring-1 ring-[#c8d8fb]">
+                    {card.categoryName.charAt(0)}
+                  </div>
+                )}
               </div>
 
-              <CardContent className="space-y-4 p-5">
+              <CardContent className="relative z-10 flex flex-1 flex-col gap-4 p-5">
                 <div className="space-y-2">
-                  <h3 className="text-3xl font-bold text-[#101828]">
+                  <h3 className="h-11 overflow-hidden text-3xl font-bold leading-tight text-[#101828]">
                     {card.categoryName}
                   </h3>
-                  <p className="text-sm leading-6 text-[#667085]">
+                  <p className="min-h-18 max-h-18 overflow-hidden text-sm leading-6 text-[#667085]">
                     {card.description}
                   </p>
                 </div>
 
                 <Button
                   type="button"
-                  className="group/btn h-12 w-full rounded-xl bg-[#EAF0FF] font-semibold text-[#1D4ED8] shadow-none transition-all duration-200 hover:bg-[#1D4ED8] hover:text-white"
+                  className="group/btn mt-auto h-12 w-full rounded-xl bg-[#EAF0FF] font-semibold text-[#1D4ED8] shadow-none transition-all duration-200 hover:bg-[#1D4ED8] hover:text-white"
                 >
                   En savoir plus
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
