@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchPublicCategories } from "@/lib/public-categories";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
-const fallbackServiceLinks = ["Plomberie", "Électricité", "Climatisation", "Peinture", "Jardinage"];
+const fallbackServiceLinks = ["Plomberie", "Électricité", "Chauffage", "Climatisation", "Peinture", "Plâtrerie"];
 const entrepriseLinks = [
   { label: "A propos", href: "/a-propos" },
   { label: "Carrières", href: "/carrieres" },
@@ -39,7 +39,7 @@ export default function ArtisansFooter() {
 
             return a.name.localeCompare(b.name, "fr");
           })
-          .slice(0, 5)
+            .slice(0, 6)
           .map((category) => category.name)
       : fallbackServiceLinks;
 

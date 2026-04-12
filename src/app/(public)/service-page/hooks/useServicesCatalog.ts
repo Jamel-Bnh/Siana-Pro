@@ -7,7 +7,6 @@ import { apiClient } from "@/lib/api-client";
 import type {
   ApiListResponse,
   PublicCategory,
-  PublicService,
 } from "@/types/public-services";
 import {
   categoryImages,
@@ -26,9 +25,8 @@ export function useServicesCatalog() {
   const searchParams = useSearchParams();
 
   const [categories, setCategories] = useState<PublicCategory[]>([]);
-  const [services, setServices] = useState<PublicService[]>([]);
   const [searchValue, setSearchValue] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<number | "all">("all");
+  const [selectedCategory, setSelectedCategory] = useState<string | "all">("all");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,20 +34,16 @@ export function useServicesCatalog() {
 
     async function loadPublicData() {
       try {
-        const [categoryResult, serviceResult] = await Promise.allSettled([
+        const [categoryResult] = await Promise.allSettled([
           apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category"),
-          apiClient.get<ApiListResponse<PublicService>>("/api/public/services"),
         ]);
 
         if (!mounted) return;
 
         const loadedCategories =
           categoryResult.status === "fulfilled" ? categoryResult.value.data.data ?? [] : [];
-        const loadedServices =
-          serviceResult.status === "fulfilled" ? serviceResult.value.data.data ?? [] : [];
 
         setCategories(loadedCategories);
-        setServices(loadedServices);
       } finally {
         if (mounted) {
           setLoading(false);
@@ -65,52 +59,63 @@ export function useServicesCatalog() {
   }, []);
 
   const categoriesToShow = useMemo<CategoryWithKey[]>(() => {
-    if (categories.length > 0) {
-      return [...categories]
-        .sort((a, b) => a.position - b.position)
-        .map((category) => ({
-          ...category,
-          key: resolveServiceKey(`${category.slug} ${category.name}`),
-        }));
+    const fallbackBySlug = new Map(
+      fallbackCategories.map((fallbackCategory) => [fallbackCategory.slug, fallbackCategory]),
+    );
+
+    const mergedCategories = new Map<string, PublicCategory>();
+
+    for (const fallbackCategory of fallbackCategories) {
+      mergedCategories.set(fallbackCategory.slug, fallbackCategory);
     }
 
-    return fallbackCategories.map((fallbackCategory) => ({
-      ...fallbackCategory,
-      key: resolveServiceKey(`${fallbackCategory.slug} ${fallbackCategory.name}`),
-    }));
+    for (const category of categories) {
+      const fallbackCategory = fallbackBySlug.get(category.slug);
+      mergedCategories.set(category.slug, {
+        ...(fallbackCategory ?? category),
+        ...category,
+        icon: category.icon || fallbackCategory?.icon || "",
+        image: category.image || fallbackCategory?.image || "",
+        description: category.description || fallbackCategory?.description || "",
+      });
+    }
+
+    return [...mergedCategories.values()]
+      .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name, "fr"))
+      .map((category) => ({
+        ...category,
+        key: resolveServiceKey(`${category.slug} ${category.name}`),
+      }));
   }, [categories]);
 
-  useEffect(() => {
-    const categoryId = searchParams.get("category_id");
-
-    if (!categoryId) {
-      setSelectedCategory("all");
-      return;
-    }
-
-    const parsedCategoryId = Number(categoryId);
-    if (!Number.isFinite(parsedCategoryId)) {
-      setSelectedCategory("all");
-      return;
-    }
-
-    const exists = categoriesToShow.some((category) => category.id === parsedCategoryId);
-    setSelectedCategory(exists ? parsedCategoryId : "all");
-  }, [categoriesToShow, searchParams]);
-
-  const serviceByCategoryID = useMemo(() => {
-    const mapped = new Map<number, PublicService>();
-    for (const service of services) {
-      if (!mapped.has(service.category_id)) {
-        mapped.set(service.category_id, service);
-      }
+  const categoryBySlug = useMemo(() => {
+    const mapped = new Map<string, CategoryWithKey>();
+    for (const category of categoriesToShow) {
+      mapped.set(category.slug, category);
     }
     return mapped;
-  }, [services]);
+  }, [categoriesToShow]);
+
+  useEffect(() => {
+    const categorySlug = searchParams.get("category_slug");
+
+    if (!categorySlug) {
+      setSelectedCategory("all");
+      return;
+    }
+
+    const normalizedSlug = categorySlug.trim();
+    if (!normalizedSlug) {
+      setSelectedCategory("all");
+      return;
+    }
+
+    const exists = categoryBySlug.has(normalizedSlug);
+    setSelectedCategory(exists ? normalizedSlug : "all");
+  }, [categoryBySlug, searchParams]);
 
   const cards = useMemo<ServiceCard[]>(() => {
     return categoriesToShow.map((category) => {
-      const service = serviceByCategoryID.get(category.id);
       const fallbackService = fallbackServiceByKey[category.key];
       const categoryDescription = category.description?.trim();
       const categoryImage = category.image?.trim();
@@ -118,24 +123,24 @@ export function useServicesCatalog() {
 
       return {
         categoryId: category.id,
+        categoryKey: category.key,
+        categorySlug: category.slug,
         categoryName: category.name,
-        serviceName: service?.name?.trim() || category.name || fallbackService.name,
-        description:
-          service?.description?.trim() ||
-          categoryDescription ||
-          fallbackService.description,
+        serviceName: category.name || fallbackService.name,
+        description: categoryDescription || fallbackService.description,
         image: categoryImage || categoryImages[category.key],
         icon: categoryIcon || categoryIcons[category.key],
       };
     });
-  }, [categoriesToShow, serviceByCategoryID]);
+  }, [categoriesToShow]);
 
   const filteredCards = useMemo(() => {
     const normalizedSearch = normalizeText(searchValue);
+    const matchedSearchKey = normalizedSearch ? resolveServiceKey(normalizedSearch) : "autre";
 
     return cards.filter((card) => {
       const categoryMatch =
-        selectedCategory === "all" ? true : card.categoryId === selectedCategory;
+        selectedCategory === "all" ? true : card.categorySlug === selectedCategory;
 
       if (!categoryMatch) {
         return false;
@@ -145,22 +150,28 @@ export function useServicesCatalog() {
         return true;
       }
 
-      const haystack = normalizeText(
-        `${card.categoryName} ${card.serviceName} ${card.description}`,
-      );
+      const cardKey = card.categoryKey;
+
+      if (matchedSearchKey !== "autre") {
+        return cardKey === matchedSearchKey;
+      }
+
+      const haystack = normalizeText(card.categoryName);
       return haystack.includes(normalizedSearch);
     });
   }, [cards, searchValue, selectedCategory]);
 
-  function selectCategory(categoryId: number | "all") {
-    setSelectedCategory(categoryId);
+  function selectCategory(categorySlug: string | "all") {
+    setSelectedCategory(categorySlug);
 
     const params = new URLSearchParams(searchParams.toString());
-    if (categoryId === "all") {
-      params.delete("category_id");
+    if (categorySlug === "all") {
+      params.delete("category_slug");
     } else {
-      params.set("category_id", String(categoryId));
+      params.set("category_slug", categorySlug);
     }
+
+    params.delete("category_id");
 
     const queryString = params.toString();
     router.replace(queryString ? `${pathname}?${queryString}` : pathname, {

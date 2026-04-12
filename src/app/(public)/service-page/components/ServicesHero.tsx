@@ -14,8 +14,9 @@ export default function ServicesHero({ searchValue, onSearchChange }: ServicesHe
             Nos Services Professionnels
           </h1>
           <p className="mt-3 text-lg text-[#64748B]">
-            Decouvrez notre gamme complete de services d&apos;entretien et de reparation a
-            domicile en Tunisie. Des experts verifies pour votre tranquillite d&apos;esprit.
+            Decouvrez notre catalogue complet de services a domicile en Tunisie :
+            plomberie, chauffage, climatisation, peinture, menuiserie, toiture et plus.
+            Des experts verifies pour chaque intervention.
           </p>
         </div>
 

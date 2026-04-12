@@ -77,7 +77,14 @@ export default function ArtisansSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="text-center mb-12">
           <p className="text-orange-500 text-sm font-semibold tracking-wider uppercase mb-2">
-            Qualite Garantie
+            Qualité Garantie
+          </p>
+          <h2 className="text-3xl font-bold text-gray-900">
+            Nos Artisans les Mieux Notés
+          </h2>
+          <p className="text-slate-500 text-lg mt-4">
+            Découvrez les professionnels qui ont reçu les meilleures évaluations
+            de la part de nos <br></br> clients à Tunis, Sousse et Sfax.
           </p>
         </div>
 
@@ -103,9 +110,12 @@ export default function ArtisansSection() {
               ))
             : resolvedArtisans.map((artisan) => {
                 const initials = getInitials(artisan.name);
-                const ratingLabel = artisan.rating !== undefined ? artisan.rating.toFixed(1) : "N/A";
+                const ratingLabel =
+                  artisan.rating !== undefined
+                    ? artisan.rating.toFixed(1)
+                    : "N/A";
                 const reviewsLabel = `${artisan.reviews} avis`;
-              const specialty = artisan.specialty?.trim() || "Artisan";
+                const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
                 return (
                   <div

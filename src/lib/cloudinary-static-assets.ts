@@ -22,7 +22,6 @@ type StaticAssetPath =
   | "/Service-P/icons/bricolage.svg"
   | "/Service-P/icons/climatisation.svg"
   | "/Service-P/icons/jardinage.svg"
-  | "/Service-P/icons/desinfection.svg";
 
 const assetOverrides: Partial<Record<StaticAssetPath, string | undefined>> = {
   "/login.png":
@@ -51,7 +50,6 @@ const assetOverrides: Partial<Record<StaticAssetPath, string | undefined>> = {
   "/Service-P/icons/bricolage.svg": process.env.NEXT_PUBLIC_CLOUDINARY_ICON_BRICOLAGE_URL,
   "/Service-P/icons/climatisation.svg": process.env.NEXT_PUBLIC_CLOUDINARY_ICON_CLIMATISATION_URL,
   "/Service-P/icons/jardinage.svg": process.env.NEXT_PUBLIC_CLOUDINARY_ICON_JARDINAGE_URL,
-  "/Service-P/icons/desinfection.svg": process.env.NEXT_PUBLIC_CLOUDINARY_ICON_DESINFECTION_URL,
 };
 
 const iconAssetPaths = new Set<StaticAssetPath>([
@@ -61,7 +59,6 @@ const iconAssetPaths = new Set<StaticAssetPath>([
   "/Service-P/icons/bricolage.svg",
   "/Service-P/icons/climatisation.svg",
   "/Service-P/icons/jardinage.svg",
-  "/Service-P/icons/desinfection.svg",
 ]);
 
 function shouldUseLocalIconFallback(path: StaticAssetPath, override: string): boolean {
