@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api-client";
+import { isFavoriteAuthError, redirectToLoginWithReturn } from "@/lib/favorite-artisans";
 import type { PublicArtisan } from "@/types/public-services";
 
 type SingleResponse<T> = {
@@ -134,6 +135,11 @@ export function useArtisanProfile(artisanId: number | null) {
   const requestQuote = useCallback(async () => {
     if (!artisan) return;
 
+    if (!viewer) {
+      redirectToLoginWithReturn();
+      return;
+    }
+
     const amount = Number(effectiveBasePrice);
     if (!Number.isFinite(amount) || amount <= 0) {
       setBookingMessage("Impossible d'envoyer la demande: tarif indisponible.");
@@ -159,7 +165,7 @@ export function useArtisanProfile(artisanId: number | null) {
       await apiClient.post("/api/orders/", {
         body: {
           partner_id: artisan.id,
-          address: viewer?.address?.trim() || "Adresse a confirmer",
+          address: viewer.address?.trim() || "Adresse a confirmer",
           notes: `Demande de devis depuis le profil artisan (${selectedDate} ${selectedSlot}).`,
           geo_location: "",
           scheduled_at: scheduledAt,
@@ -173,6 +179,11 @@ export function useArtisanProfile(artisanId: number | null) {
         router.push("/espace-client/reservations");
       }, 1500);
     } catch (error) {
+      if (isFavoriteAuthError(error)) {
+        redirectToLoginWithReturn();
+        return;
+      }
+
       const message =
         error && typeof error === "object" && "message" in error
           ? String((error as { message?: unknown }).message || "")
@@ -181,7 +192,7 @@ export function useArtisanProfile(artisanId: number | null) {
     } finally {
       setBookingBusy(false);
     }
-  }, [artisan, effectiveBasePrice, selectedDate, selectedSlot, viewer?.address, router]);
+  }, [artisan, effectiveBasePrice, selectedDate, selectedSlot, viewer, router]);
 
   return {
     artisan,
