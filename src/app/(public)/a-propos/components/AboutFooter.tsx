@@ -65,7 +65,7 @@ export default function AboutFooter() {
               {loading ? (
                 // Skeleton while loading
                 Array.from({ length: 4 }).map((_, i) => (
-                  <li key={i} className="h-4 w-24 bg-gray-100 rounded animate-pulse" />
+                  <li key={i} className="h-4 w-24 bg-gray-100 rounded skeleton-alive" />
                 ))
               ) : (
                 categories.slice(0, 6).map((cat) => (

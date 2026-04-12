@@ -26,7 +26,7 @@ export default function FaqSection({ faqItems, openFaq, onToggleFaq, loading }: 
 					{Array.from({ length: 3 }).map((_, index) => (
 						<div
 							key={index}
-							className="animate-pulse rounded-2xl border border-[#edf1f7] bg-white px-5 py-4 shadow-[0_8px_22px_rgba(15,23,42,0.03)]"
+							className="skeleton-alive rounded-2xl border border-[#edf1f7] bg-white px-5 py-4 shadow-[0_8px_22px_rgba(15,23,42,0.03)]"
 						>
 							<div className="h-4 w-4/5 rounded bg-[#eef2f8]" />
 						</div>

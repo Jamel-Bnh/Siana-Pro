@@ -93,7 +93,7 @@ export default function ArtisansSection() {
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={`artisan-skeleton-${index}`}
-                  className="bg-white rounded-2xl border border-gray-100 p-6 animate-pulse"
+                  className="bg-white rounded-2xl border border-gray-100 p-6 skeleton-alive"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-14 h-14 rounded-full bg-gray-200" />

@@ -22,7 +22,7 @@ export default function ServicesFaq() {
 					{Array.from({ length: 2 }).map((_, index) => (
 						<div
 							key={index}
-							className="animate-pulse rounded-2xl border border-[#DCE3EE] bg-white p-6"
+							className="skeleton-alive rounded-2xl border border-[#DCE3EE] bg-white p-6"
 						>
 							<div className="h-5 w-5 rounded-full bg-[#eef2f8]" />
 							<div className="mt-4 h-4 w-3/4 rounded bg-[#eef2f8]" />

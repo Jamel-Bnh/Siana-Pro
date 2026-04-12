@@ -48,7 +48,7 @@ export default function FiltersSidebar({
         <div className="flex flex-col gap-2.5">
           {loading ? (
             Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-5 w-32 bg-gray-100 rounded animate-pulse" />
+              <div key={i} className="h-5 w-32 bg-gray-100 rounded skeleton-alive" />
             ))
           ) : (
             visibleCategories.map((cat) => (

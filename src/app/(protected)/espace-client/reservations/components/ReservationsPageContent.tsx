@@ -171,7 +171,7 @@ export default function ReservationsPageContent() {
           {Array.from({ length: 4 }).map((_, index) => (
             <div
               key={index}
-              className="h-115 animate-pulse rounded-2xl bg-[#dce7ff]"
+              className="h-115 skeleton-alive rounded-2xl bg-[#dce7ff]"
             />
           ))}
         </div>

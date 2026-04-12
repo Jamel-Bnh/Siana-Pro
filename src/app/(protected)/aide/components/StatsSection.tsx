@@ -14,7 +14,7 @@ export default function StatsSection({ stats, loading }: Props) {
 			<div className="mt-8 border-t border-[#e8edf7] pt-6">
 				<div className="grid grid-cols-2 gap-4 text-center md:grid-cols-4">
 					{Array.from({ length: 4 }).map((_, index) => (
-						<div key={index} className="animate-pulse">
+						<div key={index} className="skeleton-alive">
 							<div className="mx-auto h-6 w-16 rounded bg-[#eef2f8]" />
 							<div className="mx-auto mt-2 h-3 w-20 rounded bg-[#eef2f8]" />
 						</div>

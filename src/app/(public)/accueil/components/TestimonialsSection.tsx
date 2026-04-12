@@ -70,7 +70,7 @@ export default function TestimonialsSection() {
                 Array.from({ length: 2 }).map((_, index) => (
                   <div
                     key={`testimonial-skeleton-${index}`}
-                    className="bg-white rounded-2xl border border-gray-100 p-6 animate-pulse"
+                    className="bg-white rounded-2xl border border-gray-100 p-6 skeleton-alive"
                   >
                     <div className="flex gap-1 mb-3">
                       {Array.from({ length: 5 }).map((__, starIndex) => (

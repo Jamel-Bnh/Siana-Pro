@@ -300,7 +300,7 @@
             {Array.from({ length: 7 }).map((_, index) => (
               <div
                 key={index}
-                className={`h-14 bg-gray-100 rounded-xl animate-pulse ${
+                className={`h-14 bg-gray-100 rounded-xl skeleton-alive ${
                   index === 4 ? "col-span-2" : ""
                 }`}
               />

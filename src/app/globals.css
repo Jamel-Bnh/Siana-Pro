@@ -50,6 +50,25 @@ body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-sheen {
+  0% {
+    transform: translateX(-125%);
+  }
+  100% {
+    transform: translateX(125%);
+  }
+}
+
 .route-transition-stack {
   display: grid;
   min-height: 100%;
@@ -83,6 +102,30 @@ a:focus-visible,
     text-wrap: balance;
   }
 
+  .skeleton-alive {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    animation: skeleton-breathe 1.9s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .skeleton-alive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(255, 255, 255, 0.48) 48%,
+      rgba(255, 255, 255, 0) 78%
+    );
+    transform: translateX(-125%);
+    animation: skeleton-sheen 2.4s ease-in-out infinite;
+  }
+
   .flex-center {
     @apply flex items-center justify-center;
   }
@@ -98,6 +141,13 @@ a:focus-visible,
   /* Navbar inner layout: logo left, nav right */
   .nav-layout {
     @apply mx-auto w-[98%] md:w-[96%] xl:w-[94%] 2xl:w-[92%] flex items-center justify-between py-4 px-4 lg:px-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-alive,
+  .skeleton-alive::after {
+    animation: none !important;
   }
 }
 

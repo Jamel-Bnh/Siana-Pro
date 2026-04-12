@@ -282,7 +282,7 @@ export function ConversationThread({
                           : "var(--chat-skeleton-highlight)",
                     }}
                     className={cn(
-                      "h-13 w-48 animate-pulse rounded-2xl",
+                      "h-13 w-48 skeleton-alive rounded-2xl",
                       index % 2 === 0 ? "" : "ml-auto",
                     )}
                   />

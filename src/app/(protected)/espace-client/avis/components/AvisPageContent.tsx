@@ -190,7 +190,7 @@ export default function AvisPageContent() {
               ? Array.from({ length: 2 }).map((_, index) => (
                   <div
                     key={`review-skeleton-${index}`}
-                    className="h-58 animate-pulse rounded-3xl border border-[#d6e0f2] bg-[#eef4ff]"
+                    className="h-58 skeleton-alive rounded-3xl border border-[#d6e0f2] bg-[#eef4ff]"
                   />
                 ))
               : visibleReviews.map((review) => (

@@ -53,7 +53,7 @@ export default function ContactSection({ supportChannels, loading }: Props) {
 					{Array.from({ length: 3 }).map((_, index) => (
 						<article
 							key={index}
-							className="animate-pulse rounded-[18px] bg-white p-5 text-center shadow-[0_8px_22px_rgba(15,23,42,0.04)]"
+							className="skeleton-alive rounded-[18px] bg-white p-5 text-center shadow-[0_8px_22px_rgba(15,23,42,0.04)]"
 						>
 							<div className="mx-auto h-11 w-11 rounded-full bg-[#eef2f8]" />
 							<div className="mx-auto mt-4 h-4 w-28 rounded bg-[#eef2f8]" />

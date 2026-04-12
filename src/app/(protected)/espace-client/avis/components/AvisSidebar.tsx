@@ -52,7 +52,7 @@ export default function AvisSidebar({
             ? Array.from({ length: 2 }).map((_, index) => (
                 <div
                   key={`pending-skeleton-${index}`}
-                  className="h-22 animate-pulse rounded-2xl bg-[#edf3ff]"
+                  className="h-22 skeleton-alive rounded-2xl bg-[#edf3ff]"
                 />
               ))
             : pendingReviews.slice(0, 3).map((item) => {

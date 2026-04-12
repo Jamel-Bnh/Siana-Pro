@@ -182,7 +182,7 @@ export default function PaiementPageContent() {
                 ? Array.from({ length: 4 }).map((_, index) => (
                     <tr key={`skeleton-${index}`} className="border-b border-[#e9edf6]">
                       <td className="px-6 py-5" colSpan={6}>
-                        <div className="h-7 animate-pulse rounded-lg bg-[#ecf2ff]" />
+                        <div className="h-7 skeleton-alive rounded-lg bg-[#ecf2ff]" />
                       </td>
                     </tr>
                   ))

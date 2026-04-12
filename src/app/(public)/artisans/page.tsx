@@ -271,7 +271,7 @@ function ArtisansPageInner() {
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-100.75 w-full max-w-70.75 animate-pulse rounded-[18px] border border-gray-200 bg-white"
+                    className="h-100.75 w-full max-w-70.75 skeleton-alive rounded-[18px] border border-gray-200 bg-white"
                   />
                 ))}
               </div>

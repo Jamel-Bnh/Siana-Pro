@@ -74,7 +74,7 @@ function ReservationDetailsInner() {
         </button>
 
         {loading ? (
-          <div className="mt-6 h-90 animate-pulse rounded-2xl bg-[#e9eaee]" />
+          <div className="mt-6 h-90 skeleton-alive rounded-2xl bg-[#e9eaee]" />
         ) : error || !reservation ? (
           <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
             {error || "Réservation introuvable."}

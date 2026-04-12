@@ -206,7 +206,7 @@ export default function FavorisPageContent({
               {Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className={`h-85 w-full animate-pulse rounded-4xl ${skeletonClass}`}
+                  className={`h-85 w-full skeleton-alive rounded-4xl ${skeletonClass}`}
                 />
               ))}
             </div>
