@@ -7,17 +7,17 @@ const avatars = [
   { src: getStaticAssetUrl("/apropos/avatar1.png"), alt: "Professional 3" },
 ];
 
-const loginHeroImage = getStaticAssetUrl("/login.png");
-
 export default function LoginVisual() {
   return (
     <div className="relative w-full h-full overflow-hidden">
       {/* Background image */}
       <Image
-        src={loginHeroImage}
+        src={
+          "https://res.cloudinary.com/db9w1kkz0/image/upload/v1775307235/siana-pro/ganfbsc2twmdwczxk4zv.jpg"
+        }
         alt="Professionnel de la maintenance"
         fill
-        className="object-cover"
+        className=""
         sizes="(min-width: 1024px) 50vw, 100vw"
         priority
       />
