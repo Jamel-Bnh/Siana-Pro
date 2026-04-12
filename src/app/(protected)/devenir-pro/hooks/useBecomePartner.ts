@@ -11,6 +11,11 @@ type PartnerRequestResponse = {
   data: PartnerRequestData | null;
 };
 
+type ActionResponse = {
+  status: string;
+  message?: string;
+};
+
 type UploadImagesResponse = {
   status: string;
   data?: {
@@ -118,6 +123,7 @@ export function useBecomePartner() {
   const [portfolioFiles, setPortfolioFiles] = useState<File[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -125,9 +131,15 @@ export function useBecomePartner() {
     let mounted = true;
     setLoading(true);
 
+    const requestPromise = apiClient
+      .get<PartnerRequestResponse>("/api/user/partner-request")
+      .catch(() =>
+        apiClient.get<PartnerRequestResponse>("/api/user/partner-request/"),
+      );
+
     void Promise.allSettled([
       apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category"),
-      apiClient.get<PartnerRequestResponse>("/api/user/partner-request/"),
+      requestPromise,
     ])
       .then(([categoriesResult, requestResult]) => {
         if (!mounted) {
@@ -147,9 +159,15 @@ export function useBecomePartner() {
           if (request) {
             setForm(mapRequestToForm(request));
             setAssetUrls(mapRequestToAssets(request));
+          } else {
+            setForm({ ...INITIAL_FORM });
+            setAssetUrls({ ...INITIAL_ASSET_URLS, portfolioImages: [] });
           }
         } else {
           setCurrentRequest(null);
+          setError(
+            "Impossible de charger votre ancienne demande pour le moment.",
+          );
         }
       })
       .finally(() => {
@@ -306,6 +324,36 @@ export function useBecomePartner() {
     }
   }, [assetFiles, assetUrls, form, portfolioFiles, uploadFiles]);
 
+  const cancelRequest = useCallback(async () => {
+    if (!currentRequest) {
+      return;
+    }
+
+    setCancelling(true);
+    setFeedback(null);
+    setError(null);
+
+    try {
+      await apiClient.delete<ActionResponse>("/api/user/partner-request/");
+
+      setCurrentRequest(null);
+      setForm({ ...INITIAL_FORM });
+      setAssetFiles({ ...INITIAL_ASSET_FILES });
+      setAssetUrls({ ...INITIAL_ASSET_URLS, portfolioImages: [] });
+      setPortfolioFiles([]);
+      setFeedback("Votre demande partenaire a ete annulee.");
+    } catch (cancelError) {
+      setError(
+        getErrorMessage(
+          cancelError,
+          "Impossible d'annuler la demande pour le moment.",
+        ),
+      );
+    } finally {
+      setCancelling(false);
+    }
+  }, [currentRequest]);
+
   return {
     categories,
     currentRequest,
@@ -315,11 +363,13 @@ export function useBecomePartner() {
     portfolioFiles,
     loading,
     submitting,
+    cancelling,
     feedback,
     error,
     updateField,
     setAssetFile,
     setPortfolioFiles,
     submit,
+    cancelRequest,
   };
 }
