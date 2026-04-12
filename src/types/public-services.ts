@@ -40,6 +40,12 @@ export interface PublicArtisan {
   location?: string;
   description?: string;
   cover_image?: string;
+  portfolio_images?: string[];
+  tags?: string[];
+  experience_years?: number;
+  insurance_provider?: string;
+  identity_verified?: boolean;
+  insurance_verified?: boolean;
   service_id?: number;
   base_price?: number;
   created_at?: number;

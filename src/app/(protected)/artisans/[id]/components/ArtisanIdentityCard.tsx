@@ -14,6 +14,8 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
   const location = artisan.location?.trim() || "Tunisie";
   const reviewsCount = artisan.reviews ?? 0;
   const rating = artisan.rating && artisan.rating > 0 ? artisan.rating.toFixed(1) : "0.0";
+  const experienceYears = Number(artisan.experience_years ?? 0);
+  const identityVerified = Boolean(artisan.identity_verified);
 
   return (
     <section className="rounded-2xl border border-[#e1e6ef] bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.05)]">
@@ -27,7 +29,9 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
                 {name.slice(0, 1).toUpperCase()}
               </div>
             )}
-            <span className="absolute bottom-1 right-0 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#17c964] text-white">
+            <span className={`absolute bottom-1 right-0 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-white ${
+              identityVerified ? "bg-[#17c964]" : "bg-[#98a2b3]"
+            }`}>
               ✓
             </span>
           </div>
@@ -47,7 +51,7 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
               </span>
               <span className="inline-flex items-center gap-1">
                 <Briefcase className="h-4 w-4 text-[#1f4fbf]" />
-                10 ans d&apos;experience
+                {experienceYears > 0 ? `${experienceYears} ans d'experience` : "Experience non renseignee"}
               </span>
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-4 w-4 text-[#1f4fbf]" />
@@ -57,21 +61,27 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
           </div>
         </div>
 
-        <span className="inline-flex h-8 items-center rounded-full border border-[#b8cffb] bg-[#eaf2ff] px-3 text-xs font-semibold text-[#1f4fbf]">
-          PRO
+        <span className={`inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold ${
+          identityVerified
+            ? "border border-[#b8cffb] bg-[#eaf2ff] text-[#1f4fbf]"
+            : "border border-[#d0d5dd] bg-[#f2f4f7] text-[#667085]"
+        }`}>
+          {identityVerified ? "Verifie" : "En verification"}
         </span>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span
-            key={tag}
-            className="inline-flex rounded-md border border-[#e4e8ef] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#52627f]"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
+      {tags.length > 0 ? (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="inline-flex rounded-md border border-[#e4e8ef] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#52627f]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }
