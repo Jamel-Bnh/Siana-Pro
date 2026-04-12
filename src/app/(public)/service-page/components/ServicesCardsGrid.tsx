@@ -56,7 +56,9 @@ export default function ServicesCardsGrid({
             >
               <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-24 bg-[radial-gradient(circle_at_top,rgba(29,78,216,0.20),transparent_72%)] opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
 
-              <div className={`relative z-10 ${DEFAULT_MEDIA_HEIGHT_CLASS} overflow-hidden bg-[#E8EDF5]`}>
+              <div
+                className={`relative z-10 ${DEFAULT_MEDIA_HEIGHT_CLASS} overflow-hidden bg-[#E8EDF5]`}
+              >
                 {card.image ? (
                   <Image
                     src={card.image}

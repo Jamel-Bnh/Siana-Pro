@@ -160,9 +160,11 @@ export function ChatComposer({
   };
 
   const canSend = Boolean(draft.trim() || attachment?.uploadedUrl);
+  const isSendDisabled =
+    sendingMessage || Boolean(attachment?.uploading) || !canSend;
 
   return (
-    <div className="shrink-0 border-t border-[#ece1d7] bg-[#faf7f3] px-2.5 py-2.5 md:px-4 md:py-3">
+    <div className="shrink-0 border-t border-[#ece1d7] bg-[#EDF3FF] px-2.5 py-2.5 md:px-4 md:py-3">
       <AnimatePresence initial={false}>
         {attachment ? (
           <motion.div
@@ -271,7 +273,7 @@ export function ChatComposer({
               : undefined
           }
           className={cn(
-            "flex-1 rounded-2xl bg-[#fdfaf7] px-3 transition-shadow md:px-4",
+            "flex-1 rounded-2xl bg-[#EDF3FF] px-3 transition-shadow md:px-4",
             isFocused ? "" : "shadow-[inset_0_0_0_1px_rgba(237,226,215,0.8)]",
           )}
         >
@@ -289,35 +291,38 @@ export function ChatComposer({
         <motion.button
           type="button"
           onClick={() => void handleSend()}
-          disabled={sendingMessage || attachment?.uploading || !canSend}
+          disabled={isSendDisabled}
           whileHover={
-            reduceMotion || sendingMessage || !canSend || attachment?.uploading
+            reduceMotion || isSendDisabled
               ? undefined
               : {
-                  opacity: 0.9,
-                  boxShadow: "0 20px 34px -16px var(--chat-accent-glow-strong)",
+                  opacity: 0.94,
+                  boxShadow:
+                    "0 20px 34px -16px var(--chat-accent-glow-strong), inset 0 1px 0 rgba(255,255,255,0.32)",
                 }
           }
           whileTap={
-            reduceMotion || sendingMessage || !canSend || attachment?.uploading
-              ? undefined
-              : { opacity: 0.75 }
+            reduceMotion || isSendDisabled ? undefined : { opacity: 0.75 }
           }
           transition={{
             duration: reduceMotion ? 0 : 0.18,
             ease: "easeOut",
           }}
           style={{
-            backgroundColor:
-              sendingMessage || attachment?.uploading || !canSend
-                ? "#d8dde5"
-                : "var(--chat-accent)",
-            boxShadow:
-              sendingMessage || attachment?.uploading || !canSend
-                ? "none"
-                : "0 18px 32px -14px var(--chat-accent-glow-strong)",
+            background: isSendDisabled
+              ? "linear-gradient(180deg, #e7edf8 0%, #d9e2f2 100%)"
+              : "linear-gradient(140deg, var(--chat-accent) 0%, var(--chat-accent-strong) 100%)",
+            borderColor: isSendDisabled
+              ? "rgba(171, 186, 211, 0.78)"
+              : "rgba(255, 255, 255, 0.18)",
+            boxShadow: isSendDisabled
+              ? "inset 0 1px 0 rgba(255,255,255,0.72)"
+              : "0 18px 32px -14px var(--chat-accent-glow-strong), inset 0 1px 0 rgba(255,255,255,0.3)",
           }}
-          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full p-0 text-white transition disabled:cursor-not-allowed md:h-11 md:w-11"
+          className={cn(
+            "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border p-0 transition disabled:cursor-not-allowed md:h-11 md:w-11",
+            isSendDisabled ? "text-[#8ea0be]" : "text-white",
+          )}
           aria-label="Envoyer le message"
         >
           {sendingMessage ? (
