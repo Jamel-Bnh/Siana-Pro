@@ -47,8 +47,13 @@ export default function ProfileNavBar({
     sessionUser?.photo ||
     "";
 
+  const sessionRoleName =
+    typeof sessionUser?.role === "string"
+      ? sessionUser.role
+      : sessionUser?.role?.name;
+
   const roleLabel = getRoleLabel(
-    profile?.role?.name || sessionUser?.role || sessionUser?.type || sessionUser?.userType,
+    profile?.role?.name || sessionRoleName || sessionUser?.type || sessionUser?.userType,
   );
 
   async function handleLogout() {
