@@ -2,6 +2,22 @@ import { api } from "@/lib/constants";
 import type { SessionUser } from "@/types/auth";
 
 type UserLike = Partial<SessionUser> | null | undefined;
+type RoleLike = SessionUser["role"] | null | undefined;
+
+function extractRoleName(role: RoleLike) {
+  if (typeof role === "string") {
+    return role;
+  }
+
+  if (role && typeof role === "object" && "name" in role) {
+    const value = role.name;
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+
+  return undefined;
+}
 
 function pickFirst(...values: Array<string | null | undefined>) {
   return values
@@ -56,6 +72,7 @@ export function getUserDisplayName(user: UserLike) {
 
   return (
     pickFirst(
+      user?.names,
       user?.fullName,
       user?.name,
       joinedName,
@@ -67,11 +84,12 @@ export function getUserDisplayName(user: UserLike) {
 }
 
 export function getUserSubtitle(user: UserLike) {
-  const rawRole = pickFirst(
-    user?.role,
+  const roleName = pickFirst(
+    extractRoleName(user?.role),
     user?.userType,
     user?.type,
-  )?.toLowerCase();
+  );
+  const rawRole = roleName?.toLowerCase();
 
   if (
     !rawRole ||
@@ -86,9 +104,11 @@ export function getUserSubtitle(user: UserLike) {
     return "Artisan";
   }
 
-  return (
-    pickFirst(user?.role, user?.userType, user?.type) ?? "Client particulier"
-  );
+  if (rawRole === "admin") {
+    return "Admin";
+  }
+
+  return roleName ?? "Client particulier";
 }
 
 export function getUserAvatarFallbackUrl(user: UserLike) {

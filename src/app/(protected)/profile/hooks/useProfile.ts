@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useSetSessionUser } from "@/components/auth/SessionUserProvider";
 import { apiClient } from "@/lib/api-client";
+import type { SessionUser } from "@/types/auth";
 
 export interface DelegationOption {
   id: number;
@@ -68,6 +70,44 @@ interface UnreadCountResponse {
   };
 }
 
+function splitFullName(names?: string) {
+  const parts = (names ?? "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) {
+    return { firstName: "", lastName: "" };
+  }
+  if (parts.length === 1) {
+    return { firstName: parts[0], lastName: "" };
+  }
+
+  const [firstName, ...rest] = parts;
+  return { firstName, lastName: rest.join(" ") };
+}
+
+function toSessionUserFromProfile(
+  profile: UserProfile,
+  previous: SessionUser | null,
+): SessionUser {
+  const { firstName, lastName } = splitFullName(profile.names);
+
+  return {
+    ...previous,
+    id: String(profile.id),
+    email: profile.email || previous?.email || "",
+    username: profile.username || previous?.username,
+    names: profile.names || previous?.names,
+    name: profile.names || previous?.name,
+    fullName: profile.names || previous?.fullName,
+    firstName: firstName || previous?.firstName,
+    lastName: lastName || previous?.lastName,
+    first_name: firstName || previous?.first_name,
+    last_name: lastName || previous?.last_name,
+    avatar: profile.avatar || previous?.avatar,
+    image: profile.avatar || previous?.image,
+    photo: profile.avatar || previous?.photo,
+    role: profile.role?.name || previous?.role,
+  };
+}
+
 function getErrorMessage(error: unknown, fallback: string): string {
   if (error && typeof error === "object" && "message" in error) {
     return String((error as { message: unknown }).message);
@@ -79,6 +119,7 @@ function getErrorMessage(error: unknown, fallback: string): string {
 //Hook
 
 export function useProfile() {
+  const setSessionUser = useSetSessionUser();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
@@ -93,12 +134,17 @@ export function useProfile() {
     try {
       const res = await apiClient.get<MeResponse>("/api/user/");
       setProfile(res.data.user);
+      if (setSessionUser) {
+        setSessionUser((previous) =>
+          toSessionUserFromProfile(res.data.user, previous),
+        );
+      }
     } catch {
       setProfile(null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setSessionUser]);
 
   useEffect(() => {
     fetchProfile();
@@ -158,6 +204,11 @@ export function useProfile() {
         body: payload as Record<string, unknown>,
       });
       setProfile(res.data.user);
+      if (setSessionUser) {
+        setSessionUser((previous) =>
+          toSessionUserFromProfile(res.data.user, previous),
+        );
+      }
       setSaveStatus("success");
       setTimeout(() => setSaveStatus("idle"), 2500);
       return res.data.user;
@@ -167,7 +218,7 @@ export function useProfile() {
       setSaveStatus("error");
       throw new Error(message);
     }
-  }, []);
+  }, [setSessionUser]);
 
   //POST /api/upload/images then PATCH /api/user/
   const uploadAvatar = useCallback(async (file: File): Promise<void> => {

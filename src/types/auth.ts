@@ -57,9 +57,10 @@ export interface OAuthUrlResponse {
 // ── Session / User ──────────────────────────
 
 export interface SessionUser {
-  id: string;
+  id: string | number;
   email: string;
   username?: string;
+  names?: string;
   name?: string;
   fullName?: string;
   firstName?: string;
@@ -69,7 +70,7 @@ export interface SessionUser {
   avatar?: string;
   image?: string;
   photo?: string;
-  role?: string;
+  role?: string | { id?: number; name?: string };
   type?: string;
   userType?: string;
 }

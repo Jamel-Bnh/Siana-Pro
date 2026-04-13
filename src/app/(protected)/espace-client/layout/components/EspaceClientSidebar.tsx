@@ -36,41 +36,43 @@ export default function EspaceClientSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex h-full w-full flex-col bg-white p-4 lg:min-h-[calc(100dvh-88px)] lg:w-full lg:max-w-72 lg:self-stretch lg:border-r lg:border-[#e1eaf9] lg:shadow-none">
-      <div className="px-1 pb-4">
-        <p className="text-[12px] text-[#7285ad]">Espace Client</p>
-      </div>
+    <div className="flex w-full flex-col gap-4 lg:w-full lg:max-w-72">
+      <aside className="w-full rounded-2xl bg-white p-4">
+        <div className="px-1 pb-4">
+          <p className="text-[12px] text-[#7285ad]">Espace Client</p>
+        </div>
 
-      <nav className="space-y-1.5">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = isActivePath(pathname, href);
+        <nav className="space-y-1.5">
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            const active = isActivePath(pathname, href);
 
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors",
-                active
-                  ? "bg-[#d8e4fa] text-[#1d448f]"
-                  : "text-[#364d76] hover:bg-[#dde6f7] hover:text-[#1d448f]",
-              )}
-            >
-              <Icon
+            return (
+              <Link
+                key={href}
+                href={href}
                 className={cn(
-                  "h-4 w-4",
+                  "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors",
                   active
-                    ? "text-[#1d448f]"
-                    : "text-[#6278a1] group-hover:text-[#1d448f]",
+                    ? "bg-[#d8e4fa] text-[#1d448f]"
+                    : "text-[#364d76] hover:bg-[#dde6f7] hover:text-[#1d448f]",
                 )}
-              />
-              <span>{label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+              >
+                <Icon
+                  className={cn(
+                    "h-4 w-4",
+                    active
+                      ? "text-[#1d448f]"
+                      : "text-[#6278a1] group-hover:text-[#1d448f]",
+                  )}
+                />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </aside>
 
-      <div className="mt-8 rounded-2xl border border-[#fbd6b6] bg-[#fff4ea] p-3 lg:mt-auto">
+      <div className="rounded-2xl border border-[#fbd6b6] bg-[#fff4ea] p-3">
         <p className="text-[10px] uppercase tracking-[0.08em] text-[#d2691f]">
           Besoin d&apos;aide ?
         </p>
@@ -84,6 +86,6 @@ export default function EspaceClientSidebar() {
           Contactez-nous
         </button>
       </div>
-    </aside>
+    </div>
   );
 }
