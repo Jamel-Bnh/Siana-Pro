@@ -165,6 +165,7 @@ export function useArtisanProfile(artisanId: number | null) {
       await apiClient.post("/api/orders/", {
         body: {
           partner_id: artisan.id,
+          service_id: Number(artisan.service_id ?? 0),
           address: viewer.address?.trim() || "Adresse a confirmer",
           notes: `Demande de devis depuis le profil artisan (${selectedDate} ${selectedSlot}).`,
           geo_location: "",
