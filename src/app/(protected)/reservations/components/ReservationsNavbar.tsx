@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bell, Plus } from "lucide-react";
+import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import { getUserAvatarFallbackUrl, getUserAvatarUrl, getUserDisplayName } from "@/lib/user-display";
 import type { ViewerProfile } from "../hooks/useReservations";
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
@@ -9,8 +11,14 @@ interface ReservationsNavbarProps {
 }
 
 export default function ReservationsNavbar({ profile }: ReservationsNavbarProps) {
-  const displayName = profile?.names?.trim() || profile?.username || "Profil";
-  const avatarSrc = profile?.avatar?.trim();
+  const sessionUser = useSessionUser();
+  const displayName =
+    profile?.names?.trim() ||
+    profile?.username ||
+    getUserDisplayName(sessionUser) ||
+    "Profil";
+  const avatarSrc = profile?.avatar?.trim() || getUserAvatarUrl(sessionUser);
+  const fallbackAvatarSrc = getUserAvatarFallbackUrl(sessionUser);
 
   return (
     <header className="border-b border-[#e6e6e8] bg-white">
@@ -55,7 +63,17 @@ export default function ReservationsNavbar({ profile }: ReservationsNavbarProps)
             <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#d7dce4] bg-[#f6f8fb]">
               {avatarSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={avatarSrc} alt={displayName} className="h-full w-full object-cover" />
+                <img
+                  src={avatarSrc}
+                  alt={displayName}
+                  className="h-full w-full object-cover"
+                  onError={(event) => {
+                    const target = event.currentTarget;
+                    if (target.src !== fallbackAvatarSrc) {
+                      target.src = fallbackAvatarSrc;
+                    }
+                  }}
+                />
               ) : (
                 <span className="text-sm font-bold text-[#6b7280]">{displayName.slice(0, 1).toUpperCase()}</span>
               )}
