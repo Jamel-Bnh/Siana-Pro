@@ -16,7 +16,10 @@ const NAV_LINKS = [
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+    <Link
+      href="/"
+      className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
+    >
       <Image
         src={getStaticAssetUrl("/Container%20(1).png")}
         alt="Siana Pro"

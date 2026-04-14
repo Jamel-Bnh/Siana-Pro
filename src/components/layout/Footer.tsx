@@ -68,19 +68,47 @@ export default function Footer() {
               />
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed mb-5">
-              La première plateforme de confiance pour les services à domicile en Tunisie.
-              Qualité, sécurité et rapidité.
+              La première plateforme de confiance pour les services à domicile
+              en Tunisie. Qualité, sécurité et rapidité.
             </p>
             {/* Social icons */}
             <div className="flex items-center gap-3">
-              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gray-200 hover:shadow-md" aria-label="Phone">
-                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              <a
+                href="#"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gray-200 hover:shadow-md"
+                aria-label="Phone"
+              >
+                <svg
+                  className="w-4 h-4 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
                 </svg>
               </a>
-              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gray-200 hover:shadow-md" aria-label="Email">
-                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              <a
+                href="#"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gray-200 hover:shadow-md"
+                aria-label="Email"
+              >
+                <svg
+                  className="w-4 h-4 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
                 </svg>
               </a>
             </div>
@@ -88,11 +116,16 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-gray-900 font-semibold text-sm mb-4">Services</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">
+              Services
+            </h4>
             <ul className="space-y-2.5">
               {serviceLinks.map((serviceLink) => (
                 <li key={serviceLink.label}>
-                  <Link href={serviceLink.href} className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600">
+                  <Link
+                    href={serviceLink.href}
+                    className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600"
+                  >
                     {serviceLink.label}
                   </Link>
                 </li>
@@ -102,11 +135,16 @@ export default function Footer() {
 
           {/* Entreprise */}
           <div>
-            <h4 className="text-gray-900 font-semibold text-sm mb-4">Entreprise</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">
+              Entreprise
+            </h4>
             <ul className="space-y-2.5">
               {entrepriseLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600">
+                  <Link
+                    href={l.href}
+                    className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -116,11 +154,16 @@ export default function Footer() {
 
           {/* Support */}
           <div>
-            <h4 className="text-gray-900 font-semibold text-sm mb-4">Support</h4>
+            <h4 className="text-gray-900 font-semibold text-sm mb-4">
+              Support
+            </h4>
             <ul className="space-y-2.5">
               {supportLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600">
+                  <Link
+                    href={l.href}
+                    className="inline-flex text-sm text-gray-500 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-blue-600"
+                  >
                     {l.label}
                   </Link>
                 </li>

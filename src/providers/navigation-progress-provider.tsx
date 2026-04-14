@@ -106,7 +106,8 @@ export default function NavigationProgressProvider({
     ) => {
       if (event.button !== 0 || isModifiedEvent(event)) return false;
       if (anchor.target && anchor.target !== "_self") return false;
-      if (anchor.hasAttribute("download") || anchor.dataset.noLoader === "true") return false;
+      if (anchor.hasAttribute("download") || anchor.dataset.noLoader === "true")
+        return false;
 
       const href = anchor.getAttribute("href");
       if (!href || href.startsWith("#")) return false;
@@ -136,7 +137,9 @@ export default function NavigationProgressProvider({
     };
 
     const originalPushState = window.history.pushState.bind(window.history);
-    const originalReplaceState = window.history.replaceState.bind(window.history);
+    const originalReplaceState = window.history.replaceState.bind(
+      window.history,
+    );
 
     window.history.pushState = function pushState(data, unused, url) {
       originalPushState(data, unused, url);
@@ -169,12 +172,11 @@ export default function NavigationProgressProvider({
     };
   }, [start]);
 
-  const value = useMemo(
-    () => ({ done, start }),
-    [done, start],
-  );
+  const value = useMemo(() => ({ done, start }), [done, start]);
 
   return (
-    <NavigationProgressContext.Provider value={value}>{children}</NavigationProgressContext.Provider>
+    <NavigationProgressContext.Provider value={value}>
+      {children}
+    </NavigationProgressContext.Provider>
   );
 }
