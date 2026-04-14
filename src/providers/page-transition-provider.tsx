@@ -17,24 +17,33 @@ const EASE_SMOOTH = [0.16, 1, 0.3, 1] as const;
 const pageVariants: Variants = {
   initial: {
     opacity: 0,
+    filter: "blur(6px)",
   },
   animate: {
-    opacity: [0, 0.08, 0.35, 1],
+    opacity: 1,
+    filter: "blur(0px)",
     transition: {
       opacity: {
-        duration: 0.74,
+        duration: 0.38,
         ease: EASE_SMOOTH,
-        times: [0, 0.2, 0.55, 1],
+      },
+      filter: {
+        duration: 0.48,
+        ease: EASE_SMOOTH,
       },
     },
   },
   exit: {
-    opacity: [1, 0.42, 0],
+    opacity: 0,
+    filter: "blur(3px)",
     transition: {
       opacity: {
-        duration: 0.45,
-        ease: EASE_SMOOTH,
-        times: [0, 0.68, 1],
+        duration: 0.24,
+        ease: [0.4, 0, 1, 1],
+      },
+      filter: {
+        duration: 0.26,
+        ease: [0.4, 0, 1, 1],
       },
     },
   },
@@ -60,7 +69,7 @@ export default function PageTransitionProvider({
           initial="initial"
           animate="animate"
           exit="exit"
-          style={{ willChange: "opacity" }}
+          style={{ willChange: "opacity, filter" }}
         >
           {children}
         </motion.div>

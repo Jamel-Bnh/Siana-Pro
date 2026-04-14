@@ -10,13 +10,13 @@ import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/service-page", label: "Services" },
-  { href: "/devenir-pro", label: "Devenir Pro" },
+  { href: "/devenir-pro", label: "Devient Partenaire" },
   { href: "/aide", label: "Aide" },
 ];
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5">
+    <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
       <Image
         src={getStaticAssetUrl("/Container%20(1).png")}
         alt="Siana Pro"
@@ -36,7 +36,7 @@ function NavLinks() {
         <Link
           key={href}
           href={href}
-          className="text-sm font-medium text-gray-600 transition-colors hover:text-orange-500"
+          className="text-sm font-medium text-gray-600 transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-orange-500"
         >
           {label}
         </Link>
@@ -52,13 +52,13 @@ function AuthSection({ user }: { user: unknown }) {
     <div className="flex items-center gap-3">
       <Link
         href="/login"
-        className="border border-gray-300 text-gray-700 text-sm font-medium px-5 py-2 rounded-lg hover:bg-gray-50 transition-colors"
+        className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium text-gray-700 shadow-sm transition-[color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gray-50 hover:shadow-md"
       >
         Connexion
       </Link>
       <Link
         href="/inscription"
-        className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
+        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
       >
         S&apos;inscrire
       </Link>

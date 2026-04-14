@@ -1,5 +1,6 @@
 "use client";
 
+import NProgress from "nprogress";
 import {
   createContext,
   useCallback,
@@ -7,7 +8,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
@@ -19,10 +19,7 @@ type NavigationProgressContextValue = {
 const NavigationProgressContext =
   createContext<NavigationProgressContextValue | null>(null);
 
-const INITIAL_PROGRESS = 12;
-const MAX_PROGRESS_BEFORE_COMPLETE = 92;
-const TRICKLE_INTERVAL_MS = 160;
-const HIDE_DELAY_MS = 220;
+const COMPLETE_DELAY_MS = 120;
 
 function isModifiedEvent(event: MouseEvent) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
@@ -55,73 +52,42 @@ export default function NavigationProgressProvider({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const routeKey = `${pathname}?${searchParams.toString()}`;
-  const [progress, setProgress] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const trickleIntervalRef = useRef<number | null>(null);
-  const hideTimeoutRef = useRef<number | null>(null);
-  const activeRef = useRef(false);
+  const doneTimeoutRef = useRef<number | null>(null);
 
-  const stopTrickling = useCallback(() => {
-    if (trickleIntervalRef.current !== null) {
-      window.clearInterval(trickleIntervalRef.current);
-      trickleIntervalRef.current = null;
-    }
-  }, []);
-
-  const clearHideTimeout = useCallback(() => {
-    if (hideTimeoutRef.current !== null) {
-      window.clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
+  const clearDoneTimeout = useCallback(() => {
+    if (doneTimeoutRef.current !== null) {
+      window.clearTimeout(doneTimeoutRef.current);
+      doneTimeoutRef.current = null;
     }
   }, []);
 
   const start = useCallback(() => {
-    clearHideTimeout();
-    setVisible(true);
-    activeRef.current = true;
-
-    setProgress((current) =>
-      current > 0 ? Math.max(current, INITIAL_PROGRESS) : INITIAL_PROGRESS,
-    );
-
-    if (trickleIntervalRef.current === null) {
-      trickleIntervalRef.current = window.setInterval(() => {
-        setProgress((current) => {
-          if (current >= MAX_PROGRESS_BEFORE_COMPLETE) {
-            return current;
-          }
-
-          const remaining = MAX_PROGRESS_BEFORE_COMPLETE - current;
-          const nextStep = Math.max(remaining * 0.12, 1.5);
-
-          return Math.min(current + nextStep, MAX_PROGRESS_BEFORE_COMPLETE);
-        });
-      }, TRICKLE_INTERVAL_MS);
-    }
-  }, [clearHideTimeout]);
+    clearDoneTimeout();
+    NProgress.start();
+  }, [clearDoneTimeout]);
 
   const done = useCallback(() => {
-    if (!activeRef.current && progress === 0) {
-      return;
-    }
-
-    activeRef.current = false;
-    stopTrickling();
-    clearHideTimeout();
-    setProgress(100);
-
-    hideTimeoutRef.current = window.setTimeout(() => {
-      setVisible(false);
-      setProgress(0);
-    }, HIDE_DELAY_MS);
-  }, [clearHideTimeout, progress, stopTrickling]);
+    clearDoneTimeout();
+    doneTimeoutRef.current = window.setTimeout(() => {
+      NProgress.done();
+      doneTimeoutRef.current = null;
+    }, COMPLETE_DELAY_MS);
+  }, [clearDoneTimeout]);
 
   useEffect(() => {
+    NProgress.configure({
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      minimum: 0.12,
+      showSpinner: false,
+      speed: 280,
+      trickleSpeed: 150,
+    });
+
     return () => {
-      stopTrickling();
-      clearHideTimeout();
+      clearDoneTimeout();
+      NProgress.done(true);
     };
-  }, [clearHideTimeout, stopTrickling]);
+  }, [clearDoneTimeout]);
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -209,19 +175,6 @@ export default function NavigationProgressProvider({
   );
 
   return (
-    <NavigationProgressContext.Provider value={value}>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-100 h-0.75">
-        <div
-          aria-hidden="true"
-          className="h-full origin-left rounded-r-full bg-linear-to-r from-[#1D4ED8] via-[#3B82F6] to-[#F28C28] shadow-[0_0_18px_rgba(37,99,235,0.55)] transition-[transform,opacity] duration-200 ease-out"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: `scaleX(${progress / 100})`,
-          }}
-        />
-      </div>
-
-      {children}
-    </NavigationProgressContext.Provider>
+    <NavigationProgressContext.Provider value={value}>{children}</NavigationProgressContext.Provider>
   );
 }

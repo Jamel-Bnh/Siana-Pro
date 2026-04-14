@@ -23,10 +23,7 @@ export async function loginAction(
     const { ok, data, status } = await apiLogin(identity, password);
 
     if (!ok || !data?.tokens) {
-      const networkMessage =
-        status === 0
-          ? "API locale inaccessible. Vérifie NEXT_PUBLIC_API_URL et que le backend tourne sur 127.0.0.1:5000."
-          : null;
+      const networkMessage = status === 0 ? "API locale inaccessible" : null;
 
       return {
         success: false,
@@ -68,7 +65,8 @@ export async function registerAction(
 
       return {
         success: false,
-        message: networkMessage ?? data?.message ?? "Erreur lors de l'inscription",
+        message:
+          networkMessage ?? data?.message ?? "Erreur lors de l'inscription",
       };
     }
 
@@ -126,10 +124,7 @@ export async function refreshSessionAction(): Promise<ActionResult> {
 
     if (!ok || !data?.tokens) {
       await clearAuthCookies();
-      const networkMessage =
-        status === 0
-          ? "API locale inaccessible."
-          : null;
+      const networkMessage = status === 0 ? "API locale inaccessible." : null;
 
       return {
         success: false,
