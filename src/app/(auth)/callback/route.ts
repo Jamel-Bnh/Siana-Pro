@@ -1,20 +1,22 @@
 /* ──────────────────────────────────────────────
- * OAuth Callback Page
+ * OAuth Callback Route
  * Handles the redirect from Google/Facebook OAuth.
  * The provider redirects here with a `code`,
  * which is exchanged server-side for tokens.
  * ────────────────────────────────────────────── */
 
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
+import { NextResponse, type NextRequest } from "next/server";
 
 import { api } from "@/lib/constants";
-import { sanitizeRedirectPath, setAuthCookies } from "@/lib/auth";
+import {
+  ACCESS_TOKEN_COOKIE,
+  ACCESS_TOKEN_MAX_AGE,
+  ACCESS_TOKEN_READABLE_COOKIE,
+  REFRESH_TOKEN_COOKIE,
+  REFRESH_TOKEN_MAX_AGE,
+  sanitizeRedirectPath,
+} from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
-
-interface CallbackPageProps {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}
 
 function decodeBase64Url(value: string): string | null {
   if (!value) return null;
@@ -36,14 +38,6 @@ function getRedirectFromState(state?: string): string | undefined {
   if (parts.length < 3) return undefined;
   const decoded = decodeBase64Url(parts[2]);
   return decoded ?? undefined;
-}
-
-function readFirstParam(value: string | string[] | undefined): string | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-
-  return value;
 }
 
 function isLocalHost(hostname: string | null): boolean {
@@ -82,7 +76,7 @@ type OAuthTokenExchangeResponse = {
 async function exchangeOAuthCode(
   provider: "google" | "facebook",
   code: string,
-  state: string | undefined,
+  state: string | null,
   baseUrl: string,
 ): Promise<OAuthTokenExchangeResponse | null> {
   try {
@@ -114,7 +108,7 @@ function buildOAuthCallbackUrl(
   baseUrl: string,
   provider: "google" | "facebook",
   code: string,
-  state?: string,
+  state?: string | null,
 ) {
   const callback = new URL(`${baseUrl.replace(/\/$/, "")}/api/auth/${provider}/callback`);
   callback.searchParams.set("code", code);
@@ -125,33 +119,67 @@ function buildOAuthCallbackUrl(
   return callback.toString();
 }
 
-export default async function OAuthCallbackPage({
-  searchParams,
-}: CallbackPageProps) {
-  const params = await searchParams;
-  const requestHeaders = await headers();
-  const forwardedProto = requestHeaders.get("x-forwarded-proto") ?? "https";
-  const forwardedHost = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
+function buildCookieOptions(maxAge: number, httpOnly: boolean) {
+  const isProduction = process.env.NODE_ENV === "production";
+  const secure = isProduction || process.env.AUTH_COOKIE_SECURE === "true";
+  const domain = process.env.AUTH_COOKIE_DOMAIN;
+
+  return {
+    httpOnly,
+    secure,
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge,
+    ...(domain ? { domain } : {}),
+  };
+}
+
+function setAuthCookiesOnResponse(
+  response: NextResponse,
+  accessToken: string,
+  refreshToken: string,
+) {
+  response.cookies.set(
+    ACCESS_TOKEN_COOKIE,
+    accessToken,
+    buildCookieOptions(ACCESS_TOKEN_MAX_AGE, true),
+  );
+  response.cookies.set(
+    ACCESS_TOKEN_READABLE_COOKIE,
+    accessToken,
+    buildCookieOptions(ACCESS_TOKEN_MAX_AGE, false),
+  );
+  response.cookies.set(
+    REFRESH_TOKEN_COOKIE,
+    refreshToken,
+    buildCookieOptions(REFRESH_TOKEN_MAX_AGE, true),
+  );
+}
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
+  const forwardedHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
   const requestOrigin = `${forwardedProto}://${forwardedHost}`;
   const callbackBaseUrl = resolveOAuthCallbackBaseUrl(requestOrigin);
 
-  const accessToken = readFirstParam(params.access_token);
-  const refreshToken = readFirstParam(params.refresh_token);
-  const code = readFirstParam(params.code);
-  const state = readFirstParam(params.state);
-  const error = readFirstParam(params.error);
+  const accessToken = searchParams.get("access_token");
+  const refreshToken = searchParams.get("refresh_token");
+  const code = searchParams.get("code");
+  const state = searchParams.get("state");
+  const error = searchParams.get("error");
 
-  // If error from OAuth provider
   if (error) {
-    redirect(`/login?error=${encodeURIComponent(error)}`);
+    return NextResponse.redirect(
+      new URL(`/login?error=${encodeURIComponent(error)}`, request.url),
+    );
   }
 
   const redirectTarget = sanitizeRedirectPath(
-    getRedirectFromState(state),
+    getRedirectFromState(state ?? undefined),
     DEFAULT_AUTH_REDIRECT,
   );
 
-  // Preferred flow: exchange code server-side, then set cookies
   if (code) {
     const provider: "google" | "facebook" = state?.startsWith("facebook")
       ? "facebook"
@@ -163,24 +191,25 @@ export default async function OAuthCallbackPage({
       exchanged.tokens?.access_token &&
       exchanged.tokens?.refresh_token
     ) {
-      await setAuthCookies(
+      const response = NextResponse.redirect(new URL(redirectTarget, request.url));
+      setAuthCookiesOnResponse(
+        response,
         exchanged.tokens.access_token,
         exchanged.tokens.refresh_token,
       );
-      redirect(redirectTarget);
+      return response;
     }
 
-    // Fallback for environments where token exchange endpoint is not reachable
-    // from Next server, but browser can still reach backend callback route.
-    redirect(buildOAuthCallbackUrl(callbackBaseUrl, provider, code, state));
+    return NextResponse.redirect(
+      buildOAuthCallbackUrl(callbackBaseUrl, provider, code, state),
+    );
   }
 
-  // Backwards-compat (legacy flow): tokens in URL
   if (accessToken && refreshToken) {
-    await setAuthCookies(accessToken, refreshToken);
-    redirect(redirectTarget);
+    const response = NextResponse.redirect(new URL(redirectTarget, request.url));
+    setAuthCookiesOnResponse(response, accessToken, refreshToken);
+    return response;
   }
 
-  // Fallback — missing tokens
-  redirect("/login?error=oauth_failed");
+  return NextResponse.redirect(new URL("/login?error=oauth_failed", request.url));
 }
