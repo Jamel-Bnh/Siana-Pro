@@ -111,8 +111,72 @@ export default function ParrainagePageContent() {
 
   if (loading) {
     return (
-      <section className="rounded-3xl border border-[#d9e4fa] bg-white p-6 text-sm text-[#5272aa]">
-        Chargement du programme de parrainage...
+      <section
+        aria-busy="true"
+        className="mx-auto min-h-[72vh] w-full max-w-6xl px-2 py-3 sm:px-4 lg:px-6"
+      >
+        <div className="space-y-3">
+          <div className="h-9 w-72 rounded-lg bg-[#e3ebfa] skeleton-alive" />
+          <div className="h-4 w-full max-w-2xl rounded bg-[#e3ebfa] skeleton-alive" />
+        </div>
+
+        <div className="mt-6 grid gap-5 xl:grid-cols-[1.65fr_0.9fr]">
+          <article className="rounded-3xl bg-[#f7f9ff] p-5 shadow-[0_12px_30px_rgba(26,73,168,0.09)]">
+            <div className="h-6 w-44 rounded bg-[#d9e5fb] skeleton-alive" />
+
+            <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center">
+              <div className="h-20 flex-1 rounded-2xl bg-white border border-dashed border-[#c9d7f0] px-4 py-3">
+                <div className="h-10 w-56 rounded bg-[#e6eefc] skeleton-alive" />
+              </div>
+
+              <div className="h-12 w-full rounded-xl bg-[#d9e5fb] md:w-44 skeleton-alive" />
+            </div>
+
+            <div className="mt-3 h-11 w-56 rounded-xl bg-[#d9e5fb] skeleton-alive" />
+
+            <div className="mt-6 border-t border-[#e0e7f5] pt-4">
+              <div className="h-3 w-28 rounded bg-[#d9e5fb] skeleton-alive" />
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <div className="h-10 w-28 rounded-full bg-[#d9e5fb] skeleton-alive" />
+                <div className="h-10 w-28 rounded-full bg-[#d9e5fb] skeleton-alive" />
+                <div className="h-10 w-24 rounded-full bg-[#d9e5fb] skeleton-alive" />
+              </div>
+            </div>
+          </article>
+
+          <article className="rounded-3xl bg-[linear-gradient(140deg,#1f66d8_0%,#244ec0_100%)] p-5">
+            <div className="h-5 w-28 rounded bg-white/25 skeleton-alive" />
+            <div className="mt-3 h-12 w-40 rounded bg-white/30 skeleton-alive" />
+            <div className="mt-2 h-4 w-48 rounded bg-white/20 skeleton-alive" />
+            <div className="mt-6 h-11 w-full rounded-full bg-white/30 skeleton-alive" />
+          </article>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <article className="rounded-3xl bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
+            <div className="h-7 w-52 rounded bg-[#e8eef9] skeleton-alive" />
+            <div className="mt-4 space-y-4">
+              <div className="h-14 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+              <div className="h-14 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+              <div className="h-14 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+            </div>
+          </article>
+
+          <article className="rounded-3xl bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.08)]">
+            <div className="h-7 w-56 rounded bg-[#e8eef9] skeleton-alive" />
+            <div className="mt-4 space-y-3">
+              <div className="h-16 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+              <div className="h-16 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+              <div className="h-16 rounded-2xl bg-[#f2f6ff] skeleton-alive" />
+            </div>
+          </article>
+        </div>
+
+        <article className="mt-6 rounded-3xl bg-[linear-gradient(120deg,#2446ab_0%,#3c58cc_100%)] px-6 py-5">
+          <div className="h-8 w-72 rounded bg-white/25 skeleton-alive" />
+          <div className="mt-2 h-4 w-80 rounded bg-white/20 skeleton-alive" />
+          <div className="mt-4 h-11 w-52 rounded-full bg-white/35 skeleton-alive" />
+        </article>
       </section>
     );
   }

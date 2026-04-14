@@ -173,10 +173,7 @@ export async function getFacebookOAuthUrlAction(
   referralCode?: string,
 ): Promise<ActionResult<{ url: string }>> {
   try {
-    const { ok, data } = await apiGetFacebookOAuthUrl(
-      redirectTo,
-      referralCode,
-    );
+    const { ok, data } = await apiGetFacebookOAuthUrl(redirectTo, referralCode);
 
     if (!ok || !data.url) {
       return { success: false, message: "Impossible d'obtenir l'URL Facebook" };

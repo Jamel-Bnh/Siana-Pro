@@ -2,13 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck2, FileText, MessageSquare, Sparkles } from "lucide-react";
+import {
+  CalendarCheck2,
+  FileText,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 export const ESPACE_ARTISAN_NAV_ITEMS = [
   { label: "Demandes de devis", href: "/espace-artisan/devis", icon: FileText },
-  { label: "Reservations", href: "/espace-artisan/reservations", icon: CalendarCheck2 },
+  {
+    label: "Reservations",
+    href: "/espace-artisan/reservations",
+    icon: CalendarCheck2,
+  },
   { label: "Messages", href: "/espace-artisan/messages", icon: MessageSquare },
 ] as const;
 
@@ -65,7 +74,8 @@ export default function EspaceArtisanSidebar() {
           Repondez vite aux demandes de devis pour convertir plus de missions.
         </p>
         <p className="mt-2 text-xs leading-5 text-[#5670a6]">
-          Vos devis et reservations sont maintenant separes pour garder un suivi plus clair.
+          Vos devis et reservations sont maintenant separes pour garder un suivi
+          plus clair.
         </p>
       </div>
     </div>

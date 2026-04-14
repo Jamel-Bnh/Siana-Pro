@@ -7,15 +7,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
-  CalendarDays,
-  Heart,
   InfoIcon,
   LogOut,
-  MessageSquare,
-  Settings,
-  UserRound,
 } from "lucide-react";
 
+import { ESPACE_ARTISAN_NAV_ITEMS } from "@/app/(protected)/espace-artisan/layout/components/EspaceArtisanSidebar";
+import { ESPACE_CLIENT_NAV_ITEMS } from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
 import { logoutAndRedirect } from "@/app/(auth)/actions";
 import { useSessionUser } from "@/components/auth/SessionUserProvider";
 import {
@@ -24,21 +21,39 @@ import {
   getUserDisplayName,
   getUserSubtitle,
 } from "@/lib/user-display";
+import type { SessionUser } from "@/types/auth";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
-const menuItems = [
-  { href: "/espace-client/profile", label: "Profil", icon: UserRound },
-  { href: "/espace-client/messages", label: "Messages", icon: MessageSquare },
-  { href: "/espace-client/favoris", label: "Mes favoris", icon: Heart },
-  {
-    href: "/espace-client/reservations",
-    label: "Mes reservations",
-    icon: CalendarDays,
-  },
-  { href: "/espace-client/parametres", label: "Parametres", icon: Settings },
+const staticMenuItems = [
   { href: "/a-propos", label: "À propos", icon: InfoIcon },
 ] as const;
+
+function roleNameFromUser(user: SessionUser | null) {
+  if (!user) {
+    return "";
+  }
+
+  if (typeof user.role === "string") {
+    return user.role.trim().toLowerCase();
+  }
+
+  if (user.role && typeof user.role === "object" && user.role.name) {
+    return user.role.name.trim().toLowerCase();
+  }
+
+  const fallback = user.userType ?? user.type ?? "";
+  return fallback.trim().toLowerCase();
+}
+
+function isPartnerUser(user: SessionUser | null) {
+  const role = roleNameFromUser(user);
+  return role === "partner" || role === "artisan" || role === "provider" || role === "pro";
+}
+
+function isActivePath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 function LogoutButton() {
   const { pending } = useFormStatus();
@@ -104,6 +119,10 @@ export default function UserAccountMenu({ className }: { className?: string }) {
 
   const displayName = getUserDisplayName(user);
   const subtitle = getUserSubtitle(user);
+  const roleMenuItems = isPartnerUser(user)
+    ? ESPACE_ARTISAN_NAV_ITEMS
+    : ESPACE_CLIENT_NAV_ITEMS;
+  const menuItems = [...roleMenuItems, ...staticMenuItems];
 
   return (
     <div
@@ -171,7 +190,7 @@ export default function UserAccountMenu({ className }: { className?: string }) {
                 onClick={() => setOpen(false)}
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900",
-                  pathname === href && "bg-slate-100 text-slate-900",
+                  isActivePath(pathname, href) && "bg-slate-100 text-slate-900",
                 )}
               >
                 <Icon className="h-4 w-4" />
