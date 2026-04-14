@@ -65,6 +65,20 @@ function resolveOAuthCallbackBaseUrl(requestOrigin: string): string {
   return api.replace(/\/$/, "");
 }
 
+function resolveAppOrigin(requestOrigin: string): string {
+  const envOrigin =
+    process.env.NEXT_PUBLIC_APP_URL ??
+    process.env.APP_URL ??
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.SITE_URL;
+
+  if (envOrigin) {
+    return envOrigin.replace(/\/$/, "");
+  }
+
+  return requestOrigin.replace(/\/$/, "");
+}
+
 type OAuthTokenExchangeResponse = {
   status?: string;
   tokens?: {
@@ -162,6 +176,7 @@ export async function GET(request: NextRequest) {
   const forwardedHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
   const requestOrigin = `${forwardedProto}://${forwardedHost}`;
   const callbackBaseUrl = resolveOAuthCallbackBaseUrl(requestOrigin);
+  const appOrigin = resolveAppOrigin(requestOrigin);
 
   const accessToken = searchParams.get("access_token");
   const refreshToken = searchParams.get("refresh_token");
@@ -191,7 +206,7 @@ export async function GET(request: NextRequest) {
       exchanged.tokens?.access_token &&
       exchanged.tokens?.refresh_token
     ) {
-      const response = NextResponse.redirect(new URL(redirectTarget, request.url));
+      const response = NextResponse.redirect(new URL(redirectTarget, appOrigin));
       setAuthCookiesOnResponse(
         response,
         exchanged.tokens.access_token,
@@ -206,7 +221,7 @@ export async function GET(request: NextRequest) {
   }
 
   if (accessToken && refreshToken) {
-    const response = NextResponse.redirect(new URL(redirectTarget, request.url));
+    const response = NextResponse.redirect(new URL(redirectTarget, appOrigin));
     setAuthCookiesOnResponse(response, accessToken, refreshToken);
     return response;
   }
