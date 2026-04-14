@@ -1,4 +1,3 @@
-
 import { apiClient, type ApiClientError } from "@/lib/api-client";
 import type {
   AuthTokens,
@@ -44,10 +43,20 @@ export async function apiRegister(
   username: string,
   email: string,
   password: string,
+  referralCode?: string,
 ): Promise<{ ok: boolean; status: number; data: RegisterResponse }> {
+  const normalizedReferralCode = referralCode?.trim();
+
   return safeRequest(() =>
     apiClient.post<RegisterResponse>("/api/auth/register", {
-      body: { username, email, password },
+      body: {
+        username,
+        email,
+        password,
+        ...(normalizedReferralCode
+          ? { referral_code: normalizedReferralCode }
+          : {}),
+      },
     }),
   );
 }
@@ -76,26 +85,50 @@ export async function apiLogout(
 
 export async function apiGetGoogleOAuthUrl(
   redirectTo?: string,
+  referralCode?: string,
 ): Promise<{
   ok: boolean;
   data: OAuthUrlResponse;
 }> {
+  const params: Record<string, string> = {};
+
+  if (redirectTo) {
+    params.redirect = redirectTo;
+  }
+
+  const normalizedReferralCode = referralCode?.trim();
+  if (normalizedReferralCode) {
+    params.referral_code = normalizedReferralCode;
+  }
+
   return safeRequest(() =>
     apiClient.get<OAuthUrlResponse>("/api/auth/google", {
-      params: redirectTo ? { redirect: redirectTo } : undefined,
+      params: Object.keys(params).length ? params : undefined,
     }),
   );
 }
 
 export async function apiGetFacebookOAuthUrl(
   redirectTo?: string,
+  referralCode?: string,
 ): Promise<{
   ok: boolean;
   data: OAuthUrlResponse;
 }> {
+  const params: Record<string, string> = {};
+
+  if (redirectTo) {
+    params.redirect = redirectTo;
+  }
+
+  const normalizedReferralCode = referralCode?.trim();
+  if (normalizedReferralCode) {
+    params.referral_code = normalizedReferralCode;
+  }
+
   return safeRequest(() =>
     apiClient.get<OAuthUrlResponse>("/api/auth/facebook", {
-      params: redirectTo ? { redirect: redirectTo } : undefined,
+      params: Object.keys(params).length ? params : undefined,
     }),
   );
 }
@@ -106,16 +139,12 @@ export async function apiAuthFetch<T>(
   path: string,
   accessToken: string,
 ): Promise<{ ok: boolean; status: number; data: T }> {
-  return safeRequest(() =>
-    apiClient.get<T>(path, { token: accessToken }),
-  );
+  return safeRequest(() => apiClient.get<T>(path, { token: accessToken }));
 }
 
 // ── get current user ────────────────────────
 
-export async function apiGetCurrentUser(
-  accessToken: string,
-): Promise<{
+export async function apiGetCurrentUser(accessToken: string): Promise<{
   ok: boolean;
   status: number;
   data: { user?: SessionUser };

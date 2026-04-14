@@ -53,9 +53,15 @@ export async function registerAction(
   username: string,
   email: string,
   password: string,
+  referralCode?: string,
 ): Promise<ActionResult<{ user?: SessionUser }>> {
   try {
-    const { ok, data, status } = await apiRegister(username, email, password);
+    const { ok, data, status } = await apiRegister(
+      username,
+      email,
+      password,
+      referralCode,
+    );
 
     if (!ok) {
       const networkMessage =
@@ -145,9 +151,10 @@ export async function refreshSessionAction(): Promise<ActionResult> {
 
 export async function getGoogleOAuthUrlAction(
   redirectTo?: string,
+  referralCode?: string,
 ): Promise<ActionResult<{ url: string }>> {
   try {
-    const { ok, data } = await apiGetGoogleOAuthUrl(redirectTo);
+    const { ok, data } = await apiGetGoogleOAuthUrl(redirectTo, referralCode);
 
     if (!ok || !data.url) {
       return { success: false, message: "Impossible d'obtenir l'URL Google" };
@@ -163,9 +170,13 @@ export async function getGoogleOAuthUrlAction(
 
 export async function getFacebookOAuthUrlAction(
   redirectTo?: string,
+  referralCode?: string,
 ): Promise<ActionResult<{ url: string }>> {
   try {
-    const { ok, data } = await apiGetFacebookOAuthUrl(redirectTo);
+    const { ok, data } = await apiGetFacebookOAuthUrl(
+      redirectTo,
+      referralCode,
+    );
 
     if (!ok || !data.url) {
       return { success: false, message: "Impossible d'obtenir l'URL Facebook" };

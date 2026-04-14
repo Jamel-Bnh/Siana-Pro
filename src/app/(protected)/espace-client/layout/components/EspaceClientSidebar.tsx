@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import {
   Calendar,
   CreditCard,
+  FileText,
+  Gift,
   Heart,
   MessageSquare,
   Settings,
@@ -14,26 +16,44 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
+export const ESPACE_CLIENT_NAV_ITEMS = [
   { label: "Profil", href: "/espace-client/profile", icon: User },
+  { label: "Messages", href: "/espace-client/messages", icon: MessageSquare },
   {
     label: "Mes reservations",
     href: "/espace-client/reservations",
     icon: Calendar,
   },
-  { label: "Messages", href: "/espace-client/messages", icon: MessageSquare },
-  { label: "Mes avis", href: "/espace-client/avis", icon: Star },
   { label: "Favoris", href: "/espace-client/favoris", icon: Heart },
+  { label: "Mes avis", href: "/espace-client/avis", icon: Star },
   { label: "Paiement", href: "/espace-client/paiement", icon: CreditCard },
+  {
+    label: "Factures",
+    href: "/espace-client/paiement/factures",
+    icon: FileText,
+  },
+  { label: "Parrainage", href: "/espace-client/parrainage", icon: Gift },
   { label: "Parametres", href: "/espace-client/parametres", icon: Settings },
 ] as const;
 
-function isActivePath(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function getActiveHref(pathname: string) {
+  const exactMatch = ESPACE_CLIENT_NAV_ITEMS.find(
+    (item) => item.href === pathname,
+  );
+  if (exactMatch) {
+    return exactMatch.href;
+  }
+
+  const nestedMatch = ESPACE_CLIENT_NAV_ITEMS.filter((item) =>
+    pathname.startsWith(`${item.href}/`),
+  ).sort((left, right) => right.href.length - left.href.length)[0];
+
+  return nestedMatch?.href ?? "";
 }
 
 export default function EspaceClientSidebar() {
   const pathname = usePathname();
+  const activeHref = getActiveHref(pathname);
 
   return (
     <div className="flex w-full flex-col gap-4 lg:w-full lg:max-w-72">
@@ -43,8 +63,8 @@ export default function EspaceClientSidebar() {
         </div>
 
         <nav className="space-y-1.5">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-            const active = isActivePath(pathname, href);
+          {ESPACE_CLIENT_NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            const active = activeHref === href;
 
             return (
               <Link

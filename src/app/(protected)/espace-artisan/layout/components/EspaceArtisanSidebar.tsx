@@ -6,7 +6,7 @@ import { CalendarCheck2, FileText, MessageSquare, Sparkles } from "lucide-react"
 
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
+export const ESPACE_ARTISAN_NAV_ITEMS = [
   { label: "Demandes de devis", href: "/espace-artisan/devis", icon: FileText },
   { label: "Reservations", href: "/espace-artisan/reservations", icon: CalendarCheck2 },
   { label: "Messages", href: "/espace-artisan/messages", icon: MessageSquare },
@@ -27,7 +27,7 @@ export default function EspaceArtisanSidebar() {
         </div>
 
         <nav className="space-y-1.5">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {ESPACE_ARTISAN_NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = isActivePath(pathname, href);
 
             return (

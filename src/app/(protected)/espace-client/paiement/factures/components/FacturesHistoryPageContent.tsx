@@ -214,7 +214,10 @@ export default function FacturesHistoryPageContent() {
             <tbody>
               {loading
                 ? Array.from({ length: 4 }).map((_, index) => (
-                    <tr key={`skeleton-${index}`} className="border-t border-[#e6ecf5]">
+                    <tr
+                      key={`skeleton-${index}`}
+                      className="border-t border-[#e6ecf5]"
+                    >
                       <td className="px-5 py-5" colSpan={7}>
                         <div className="h-8 rounded-xl bg-[#edf2fb] skeleton-alive" />
                       </td>
@@ -226,25 +229,38 @@ export default function FacturesHistoryPageContent() {
                     const ServiceIcon = service.icon;
 
                     return (
-                      <tr key={row.orderId} className="border-t border-[#e6ecf5] text-sm text-[#334155]">
+                      <tr
+                        key={row.orderId}
+                        className="border-t border-[#e6ecf5] text-sm text-[#334155]"
+                      >
                         <td className="px-5 py-4 font-semibold text-[#1f4fbf]">
                           {referenceLabel(row.reference)}
                         </td>
-                        <td className="px-5 py-4 text-[#4d669f]">{row.dateLabel}</td>
+                        <td className="px-5 py-4 text-[#4d669f]">
+                          {row.dateLabel}
+                        </td>
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-2">
-                            <span className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${service.wrapper}`}>
+                            <span
+                              className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${service.wrapper}`}
+                            >
                               <ServiceIcon className="h-4 w-4" />
                             </span>
-                            <span className="font-medium text-[#1f2937]">{row.serviceLabel}</span>
+                            <span className="font-medium text-[#1f2937]">
+                              {row.serviceLabel}
+                            </span>
                           </div>
                         </td>
-                        <td className="px-5 py-4 text-[#4d669f]">{row.artisanName}</td>
+                        <td className="px-5 py-4 text-[#4d669f]">
+                          {row.artisanName}
+                        </td>
                         <td className="px-5 py-4 text-right font-semibold text-[#1f2937]">
                           {formatAmount(row.amount)}
                         </td>
                         <td className="px-5 py-4">
-                          <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${status.className}`}>
+                          <span
+                            className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${status.className}`}
+                          >
                             {status.label}
                           </span>
                         </td>
@@ -264,7 +280,10 @@ export default function FacturesHistoryPageContent() {
 
               {!loading && rows.length === 0 ? (
                 <tr>
-                  <td className="px-5 py-12 text-center text-sm text-[#667085]" colSpan={7}>
+                  <td
+                    className="px-5 py-12 text-center text-sm text-[#667085]"
+                    colSpan={7}
+                  >
                     Aucune facture trouvee pour les filtres actuels.
                   </td>
                 </tr>

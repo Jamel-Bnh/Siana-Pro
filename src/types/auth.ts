@@ -13,6 +13,7 @@ export interface RegisterRequest {
   username: string;
   email: string;
   password: string;
+  referral_code?: string;
 }
 
 export interface RefreshRequest {
@@ -73,6 +74,9 @@ export interface SessionUser {
   role?: string | { id?: number; name?: string };
   type?: string;
   userType?: string;
+  referral_code?: string;
+  referred_by_id?: number;
+  wallet_balance?: number;
 }
 
 // ── Server action results ───────────────────
