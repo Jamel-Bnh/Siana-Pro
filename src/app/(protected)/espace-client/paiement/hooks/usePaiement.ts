@@ -3,35 +3,40 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { apiClient } from "@/lib/api-client";
-import { api } from "@/lib/constants";
-import type { PublicArtisan } from "@/types/public-services";
+import type { SavedPaymentMethod } from "@/types/billing";
+import type {
+  OrderFlowType,
+  OrderQuoteStatus,
+  ReservationPaymentStatus,
+} from "@/types/orders";
 
-type PaymentStatus = "pending" | "paid" | "failed";
-
-interface InvoicePartner {
+type InvoicePartner = {
   id: number;
   username: string;
   name: string;
   avatar: string;
-}
+};
 
-interface InvoiceHistoryItem {
+type InvoiceHistoryItem = {
   order_id: number;
   reference: string;
   invoice_number: string;
   issued_at: number;
   amount: number;
-  payment_status: PaymentStatus;
+  flow_type: OrderFlowType;
+  quote_status: OrderQuoteStatus;
+  payment_status: ReservationPaymentStatus;
   payment_method: string;
   payment_reference: string;
   service_id: number;
+  service_label: string;
   partner_id: number;
   partner: InvoicePartner;
   address: string;
   notes: string;
-}
+};
 
-interface InvoiceSummary {
+type InvoiceSummary = {
   year: number;
   currency: string;
   invoice_count: number;
@@ -41,21 +46,61 @@ interface InvoiceSummary {
   total_paid_amount: number;
   siana_club_savings: number;
   savings_rate: number;
-}
+};
 
-interface InvoiceListResponse {
+type InvoiceListResponse = {
   status: string;
   page: number;
   limit: number;
   count: number;
   total: number;
   data: InvoiceHistoryItem[];
-}
+};
 
-interface InvoiceSummaryResponse {
+type InvoiceSummaryResponse = {
   status: string;
   data: InvoiceSummary;
-}
+};
+
+type PaymentMethodsResponse = {
+  status: string;
+  data: SavedPaymentMethod[];
+};
+
+type FiltersDraft = {
+  q: string;
+  dateFrom: string;
+  dateTo: string;
+};
+
+export type PaymentMethodFormValues = {
+  type: "card" | "wallet";
+  provider: string;
+  label: string;
+  last4: string;
+  expMonth: string;
+  expYear: string;
+  walletEmail: string;
+  walletPhone: string;
+  isDefault: boolean;
+};
+
+export type FactureRow = {
+  orderId: number;
+  reference: string;
+  dateLabel: string;
+  serviceLabel: string;
+  artisanName: string;
+  artisanAvatar: string | null;
+  amount: number;
+  flowType: OrderFlowType;
+  quoteStatus: OrderQuoteStatus;
+  paymentStatus: ReservationPaymentStatus;
+  paymentMethod: string;
+  paymentReference: string;
+};
+
+const PAGE_SIZE = 6;
 
 function emptySummary(year: number): InvoiceSummary {
   return {
@@ -70,33 +115,6 @@ function emptySummary(year: number): InvoiceSummary {
     savings_rate: 0,
   };
 }
-
-interface SingleResponse<T> {
-  status: string;
-  data: T;
-}
-
-interface FiltersDraft {
-  q: string;
-  dateFrom: string;
-  dateTo: string;
-}
-
-export interface FactureRow {
-  orderId: number;
-  reference: string;
-  dateLabel: string;
-  serviceLabel: string;
-  serviceIconPath: string;
-  artisanName: string;
-  artisanAvatar: string | null;
-  amount: number;
-  paymentStatus: PaymentStatus;
-  paymentMethod: string;
-  paymentReference: string;
-}
-
-const PAGE_SIZE = 4;
 
 function getErrorMessage(error: unknown, fallback: string) {
   if (error && typeof error === "object" && "message" in error) {
@@ -133,70 +151,7 @@ function normalizeAvatarUrl(raw?: string): string | null {
     return value;
   }
 
-  if (value.startsWith("/")) {
-    return `${api.replace(/\/$/, "")}${value}`;
-  }
-
-  return value;
-}
-
-function inferServiceLabel(
-  artisan: PublicArtisan | null,
-  notes: string,
-  serviceId: number,
-): string {
-  const specialty = artisan?.specialty?.trim();
-  if (specialty) {
-    return specialty;
-  }
-
-  const text = (notes || "").toLowerCase();
-  if (text.includes("plomb")) return "Plomberie";
-  if (text.includes("elect") || text.includes("disjonct")) return "Electricite";
-  if (text.includes("chauff")) return "Chauffage";
-  if (text.includes("clim")) return "Climatisation";
-  if (text.includes("peint")) return "Peinture";
-  if (text.includes("platr") || text.includes("plaqu")) return "Platrerie";
-  if (text.includes("carrel")) return "Carrelage";
-  if (text.includes("menuis")) return "Menuiserie";
-  if (text.includes("charp")) return "Charpente";
-  if (text.includes("couv") || text.includes("toit")) return "Couverture";
-  if (text.includes("macon") || text.includes("maçon")) return "Maconnerie";
-  if (text.includes("jardin")) return "Jardinage";
-  if (text.includes("serr")) return "Serrurerie";
-  if (text.includes("vitre")) return "Vitrerie";
-  if (text.includes("isol")) return "Isolation";
-  if (text.includes("etanch")) return "Etancheite";
-  if (text.includes("ramon")) return "Ramonnage";
-
-  if (serviceId > 0) {
-    return `Service #${serviceId}`;
-  }
-
-  return "Service";
-}
-
-function resolveServiceIcon(serviceLabel: string): string {
-  const label = serviceLabel.toLowerCase();
-
-  if (label.includes("plomb")) return "/Service-P/icons/plomberie.svg";
-  if (label.includes("elect")) return "/Service-P/icons/electricite.svg";
-  if (label.includes("chauff")) return "/Service-P/icons/chauffage.svg";
-  if (label.includes("clim")) return "/Service-P/icons/climatisation.svg";
-  if (label.includes("peint")) return "/Service-P/icons/peinture.svg";
-  if (label.includes("platr") || label.includes("plaqu")) return "/Service-P/icons/platrerie.svg";
-  if (label.includes("carrel")) return "/Service-P/icons/carrelage.svg";
-  if (label.includes("menuis")) return "/Service-P/icons/menuiserie.svg";
-  if (label.includes("charp")) return "/Service-P/icons/charpente.svg";
-  if (label.includes("couv") || label.includes("toit")) return "/Service-P/icons/couverture.svg";
-  if (label.includes("macon") || label.includes("maçon")) return "/Service-P/icons/maconnerie.svg";
-  if (label.includes("jardin")) return "/Service-P/icons/jardinage.svg";
-  if (label.includes("serr")) return "/Service-P/icons/serrurerie.svg";
-  if (label.includes("vitre")) return "/Service-P/icons/vitrerie.svg";
-  if (label.includes("isol")) return "/Service-P/icons/isolation.svg";
-  if (label.includes("etanch")) return "/Service-P/icons/etancheite.svg";
-  if (label.includes("ramon")) return "/Service-P/icons/ramonnage.svg";
-  return "/Service-P/icons/bricolage.svg";
+  return value.startsWith("/") ? value : null;
 }
 
 function formatIssuedDate(unix: number): string {
@@ -204,7 +159,7 @@ function formatIssuedDate(unix: number): string {
     return "-";
   }
 
-  return new Date(unix * 1000).toLocaleDateString("en-GB", {
+  return new Date(unix * 1000).toLocaleDateString("fr-TN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -218,6 +173,20 @@ function formatCsvValue(value: string | number): string {
   }
 
   return `"${text.replace(/"/g, '""')}"`;
+}
+
+function sanitizePaymentMethodForm(values: PaymentMethodFormValues) {
+  return {
+    type: values.type,
+    provider: values.provider.trim(),
+    label: values.label.trim(),
+    last4: values.last4.trim(),
+    exp_month: values.expMonth.trim(),
+    exp_year: values.expYear.trim(),
+    wallet_email: values.walletEmail.trim(),
+    wallet_phone: values.walletPhone.trim(),
+    is_default: values.isDefault,
+  };
 }
 
 export function usePaiement() {
@@ -236,12 +205,11 @@ export function usePaiement() {
   const [total, setTotal] = useState(0);
   const [invoices, setInvoices] = useState<InvoiceHistoryItem[]>([]);
   const [summary, setSummary] = useState<InvoiceSummary | null>(null);
-  const [artisanByPartnerId, setArtisanByPartnerId] = useState<
-    Record<number, PublicArtisan>
-  >({});
+  const [paymentMethods, setPaymentMethods] = useState<SavedPaymentMethod[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [savingMethod, setSavingMethod] = useState(false);
 
   const summaryYear = useMemo(() => getSummaryYear(appliedFilters), [appliedFilters]);
 
@@ -249,7 +217,7 @@ export function usePaiement() {
     setLoading(true);
     setError(null);
 
-    const params: Record<string, string | number | boolean | string[]> = {
+    const params: Record<string, string | number> = {
       page,
       limit: PAGE_SIZE,
     };
@@ -267,69 +235,26 @@ export function usePaiement() {
     }
 
     try {
-      const [invoiceRes, summaryRes] = await Promise.allSettled([
+      const [invoiceRes, summaryRes, paymentMethodsRes] = await Promise.all([
         apiClient.get<InvoiceListResponse>("/api/orders/my-invoices", { params }),
         apiClient.get<InvoiceSummaryResponse>("/api/orders/my-invoices/summary", {
           params: { year: summaryYear },
         }),
+        apiClient.get<PaymentMethodsResponse>("/api/user/payment-methods"),
       ]);
 
-      if (invoiceRes.status !== "fulfilled") {
-        const invoiceErrorMessage = getErrorMessage(
-          invoiceRes.reason,
-          "Impossible de charger la liste des factures.",
-        );
-        throw new Error(
-          `Erreur lors du chargement des factures: ${invoiceErrorMessage}`,
-        );
-      }
-
-      const listPayload = invoiceRes.value.data;
-      const items = listPayload.data ?? [];
-      setInvoices(items);
-      setTotal(Number(listPayload.total ?? 0));
-
-      if (summaryRes.status === "fulfilled") {
-        setSummary(summaryRes.value.data.data ?? emptySummary(summaryYear));
-      } else {
-        setSummary(emptySummary(summaryYear));
-      }
-
-      const partnerIds = Array.from(new Set(items.map((item) => item.partner_id))).filter(
-        (id) => Number.isFinite(id) && id > 0,
-      );
-
-      if (partnerIds.length === 0) {
-        setArtisanByPartnerId({});
-      } else {
-        const results = await Promise.allSettled(
-          partnerIds.map((partnerId) =>
-            apiClient.get<SingleResponse<PublicArtisan>>(
-              `/api/public/artisans/${partnerId}`,
-            ),
-          ),
-        );
-
-        const next: Record<number, PublicArtisan> = {};
-        results.forEach((result, index) => {
-          if (result.status === "fulfilled") {
-            next[partnerIds[index]] = result.value.data.data;
-          }
-        });
-
-        setArtisanByPartnerId(next);
-      }
+      setInvoices(invoiceRes.data.data ?? []);
+      setTotal(Number(invoiceRes.data.total ?? 0));
+      setSummary(summaryRes.data.data ?? emptySummary(summaryYear));
+      setPaymentMethods(paymentMethodsRes.data.data ?? []);
     } catch (loadError) {
       setError(
-        getErrorMessage(
-          loadError,
-          "Impossible de charger les donnees de facturation.",
-        ),
+        getErrorMessage(loadError, "Impossible de charger les donnees de paiement."),
       );
       setInvoices([]);
       setTotal(0);
       setSummary(emptySummary(summaryYear));
-      setArtisanByPartnerId({});
+      setPaymentMethods([]);
     } finally {
       setLoading(false);
     }
@@ -342,33 +267,28 @@ export function usePaiement() {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   const rows = useMemo<FactureRow[]>(() => {
-    return invoices.map((invoice) => {
-      const artisan = artisanByPartnerId[invoice.partner_id] ?? null;
-      const serviceLabel = inferServiceLabel(
-        artisan,
-        invoice.notes,
-        invoice.service_id,
-      );
+    return invoices.map((invoice) => ({
+      orderId: invoice.order_id,
+      reference: invoice.reference || invoice.invoice_number || `FA-${invoice.order_id}`,
+      dateLabel: formatIssuedDate(invoice.issued_at),
+      serviceLabel: invoice.service_label || "Service",
+      artisanName:
+        invoice.partner?.name ||
+        invoice.partner?.username ||
+        "Artisan",
+      artisanAvatar: normalizeAvatarUrl(invoice.partner?.avatar),
+      amount: Number(invoice.amount || 0),
+      flowType: invoice.flow_type,
+      quoteStatus: invoice.quote_status,
+      paymentStatus: invoice.payment_status,
+      paymentMethod: invoice.payment_method,
+      paymentReference: invoice.payment_reference,
+    }));
+  }, [invoices]);
 
-      return {
-        orderId: invoice.order_id,
-        reference: invoice.reference || invoice.invoice_number || `FA-${invoice.order_id}`,
-        dateLabel: formatIssuedDate(invoice.issued_at),
-        serviceLabel,
-        serviceIconPath: resolveServiceIcon(serviceLabel),
-        artisanName:
-          artisan?.name ||
-          invoice.partner?.name ||
-          invoice.partner?.username ||
-          "Artisan",
-        artisanAvatar: normalizeAvatarUrl(artisan?.avatar || invoice.partner?.avatar),
-        amount: Number(invoice.amount || 0),
-        paymentStatus: invoice.payment_status,
-        paymentMethod: invoice.payment_method,
-        paymentReference: invoice.payment_reference,
-      };
-    });
-  }, [artisanByPartnerId, invoices]);
+  const defaultPaymentMethod = useMemo(() => {
+    return paymentMethods.find((method) => method.is_default) ?? paymentMethods[0] ?? null;
+  }, [paymentMethods]);
 
   const applyFilters = useCallback(() => {
     setPage(1);
@@ -393,6 +313,80 @@ export function usePaiement() {
       setPage(bounded);
     },
     [totalPages],
+  );
+
+  const createPaymentMethod = useCallback(
+    async (values: PaymentMethodFormValues) => {
+      setSavingMethod(true);
+      try {
+        await apiClient.post("/api/user/payment-methods", {
+          body: sanitizePaymentMethodForm(values),
+        });
+        await loadData();
+      } catch (saveError) {
+        throw new Error(
+          getErrorMessage(saveError, "Impossible d'ajouter ce moyen de paiement."),
+        );
+      } finally {
+        setSavingMethod(false);
+      }
+    },
+    [loadData],
+  );
+
+  const updatePaymentMethod = useCallback(
+    async (methodId: number, values: PaymentMethodFormValues) => {
+      setSavingMethod(true);
+      try {
+        await apiClient.put(`/api/user/payment-methods/${methodId}`, {
+          body: sanitizePaymentMethodForm(values),
+        });
+        await loadData();
+      } catch (saveError) {
+        throw new Error(
+          getErrorMessage(saveError, "Impossible de modifier ce moyen de paiement."),
+        );
+      } finally {
+        setSavingMethod(false);
+      }
+    },
+    [loadData],
+  );
+
+  const deletePaymentMethod = useCallback(
+    async (methodId: number) => {
+      setSavingMethod(true);
+      try {
+        await apiClient.delete(`/api/user/payment-methods/${methodId}`);
+        await loadData();
+      } catch (deleteError) {
+        throw new Error(
+          getErrorMessage(deleteError, "Impossible de supprimer ce moyen de paiement."),
+        );
+      } finally {
+        setSavingMethod(false);
+      }
+    },
+    [loadData],
+  );
+
+  const makeDefaultPaymentMethod = useCallback(
+    async (methodId: number) => {
+      setSavingMethod(true);
+      try {
+        await apiClient.put(`/api/user/payment-methods/${methodId}/default`, {
+          body: {},
+        });
+        await loadData();
+      } catch (defaultError) {
+        throw new Error(
+          getErrorMessage(defaultError, "Impossible de definir ce moyen par defaut."),
+        );
+      } finally {
+        setSavingMethod(false);
+      }
+    },
+    [loadData],
   );
 
   const exportCsv = useCallback(() => {
@@ -444,6 +438,7 @@ export function usePaiement() {
   return {
     loading,
     error,
+    savingMethod,
     draftFilters,
     page,
     total,
@@ -451,6 +446,8 @@ export function usePaiement() {
     rows,
     summary,
     summaryYear,
+    paymentMethods,
+    defaultPaymentMethod,
     visibleStart,
     visibleEnd,
     applyFilters,
@@ -458,6 +455,10 @@ export function usePaiement() {
     updateDateFrom,
     updateDateTo,
     changePage,
+    createPaymentMethod,
+    updatePaymentMethod,
+    deletePaymentMethod,
+    makeDefaultPaymentMethod,
     exportCsv,
     printStatement,
     refresh: loadData,

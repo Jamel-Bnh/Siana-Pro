@@ -13,7 +13,7 @@ interface ReservationEditModalProps {
     address: string;
     notes: string;
     scheduledAt: string;
-    totalPrice: number;
+    amount: number;
   }) => Promise<void>;
 }
 
@@ -38,7 +38,13 @@ export default function ReservationEditModal({
   const [address, setAddress] = useState(() => reservation?.address || "");
   const [notes, setNotes] = useState(() => reservation?.notes || "");
   const [scheduledAt, setScheduledAt] = useState(() => toDateTimeLocal(reservation?.scheduled_at ?? 0));
-  const [totalPrice, setTotalPrice] = useState(() => Number(reservation?.total_price || 0));
+  const [amount, setAmount] = useState(() =>
+    Number(
+      reservation?.flow_type === "quote"
+        ? reservation?.requested_budget || reservation?.total_price || 0
+        : reservation?.total_price || 0,
+    ),
+  );
   const [error, setError] = useState<string | null>(null);
 
   if (!open || !reservation) {
@@ -49,7 +55,9 @@ export default function ReservationEditModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
       <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#eceef2] px-6 py-4">
-          <h2 className="text-xl font-semibold text-[#1f2b44]">Modifier la réservation</h2>
+          <h2 className="text-xl font-semibold text-[#1f2b44]">
+            {reservation.flow_type === "quote" ? "Modifier la demande de devis" : "Modifier la réservation"}
+          </h2>
           <button
             type="button"
             onClick={onClose}
@@ -74,7 +82,7 @@ export default function ReservationEditModal({
               return;
             }
 
-            if (!Number.isFinite(totalPrice) || totalPrice <= 0) {
+            if (!Number.isFinite(amount) || amount <= 0) {
               setError("Le budget doit être supérieur à 0.");
               return;
             }
@@ -84,7 +92,7 @@ export default function ReservationEditModal({
               address,
               notes,
               scheduledAt,
-              totalPrice,
+              amount,
             });
           }}
         >
@@ -108,12 +116,14 @@ export default function ReservationEditModal({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-sm font-medium text-[#475467]">Budget (TND)</span>
+            <span className="text-sm font-medium text-[#475467]">
+              {reservation.flow_type === "quote" ? "Budget souhaite (TND)" : "Budget (TND)"}
+            </span>
             <input
               type="number"
               min={1}
-              value={totalPrice}
-              onChange={(event) => setTotalPrice(Number(event.target.value))}
+              value={amount}
+              onChange={(event) => setAmount(Number(event.target.value))}
               className="h-11 w-full rounded-lg border border-[#d6dae2] px-3 text-sm text-[#111827] outline-none focus:border-[#ff6b00]"
             />
           </label>

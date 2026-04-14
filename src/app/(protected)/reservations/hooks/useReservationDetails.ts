@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
+import { getDefaultPaymentMethodId } from "@/lib/payment-methods";
 import type { PublicArtisan } from "@/types/public-services";
-import type { ReservationInvoice, ReservationOrder } from "./useReservations";
+import type { ReservationInvoice, ReservationOrder } from "@/types/orders";
 
 interface SingleResponse<T> {
   status: string;
@@ -106,9 +107,11 @@ export function useReservationDetails(reservationId: number | null) {
 
     setBusy(true);
     try {
+      const paymentMethodId = await getDefaultPaymentMethodId().catch(() => null);
       await apiClient.put(`/api/orders/${reservationId}/pay`, {
         body: {
           method: "carte",
+          payment_method_id: paymentMethodId ?? undefined,
         },
       });
       await load();

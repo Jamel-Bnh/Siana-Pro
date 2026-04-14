@@ -2,16 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api-client";
+import { getDefaultPaymentMethodId } from "@/lib/payment-methods";
 import type { PublicArtisan } from "@/types/public-services";
-
-export type ReservationStatus =
-  | "pending"
-  | "confirmed"
-  | "in_progress"
-  | "completed"
-  | "cancelled";
-
-export type ReservationPaymentStatus = "pending" | "paid" | "failed";
+import type {
+  ReservationInvoice,
+  ReservationOrder,
+} from "@/types/orders";
 
 export type ReservationTab = "all" | "pending" | "confirmed" | "completed" | "cancelled";
 
@@ -22,43 +18,7 @@ export interface ViewerProfile {
   avatar: string;
 }
 
-export interface ReservationOrder {
-  id: number;
-  customer_id: number;
-  partner_id: number;
-  status: ReservationStatus;
-  address: string;
-  geo_location: string;
-  notes: string;
-  scheduled_at: number;
-  completed_at: number;
-  total_price: number;
-  payment_status: ReservationPaymentStatus;
-  payment_method: string;
-  payment_reference: string;
-  paid_at: number;
-  invoice_number: string;
-  created_at: number;
-  updated_at: number;
-  partner?: {
-    id: number;
-    username: string;
-  };
-}
-
-export interface ReservationInvoice {
-  order_id: number;
-  invoice_number: string;
-  amount: number;
-  payment_status: ReservationPaymentStatus;
-  payment_method: string;
-  payment_reference: string;
-  paid_at: number;
-  issued_at: number;
-  address: string;
-  notes: string;
-  scheduled_at: number;
-}
+export type { ReservationInvoice, ReservationOrder } from "@/types/orders";
 
 interface MeResponse {
   status: string;
@@ -242,6 +202,7 @@ export function useReservations() {
     geo_location?: string;
     scheduled_at?: number;
     total_price?: number;
+    requested_budget?: number;
   }) => {
     setBusyOrderId(orderId);
     try {
@@ -271,9 +232,11 @@ export function useReservations() {
   const payReservation = useCallback(async (orderId: number, method = "carte") => {
     setBusyOrderId(orderId);
     try {
+      const paymentMethodId = await getDefaultPaymentMethodId().catch(() => null);
       await apiClient.put(`/api/orders/${orderId}/pay`, {
         body: {
           method,
+          payment_method_id: paymentMethodId ?? undefined,
         },
       });
       await refresh();

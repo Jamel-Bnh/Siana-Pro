@@ -1,0 +1,73 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CalendarCheck2, FileText, MessageSquare, Sparkles } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+const NAV_ITEMS = [
+  { label: "Demandes de devis", href: "/espace-artisan/devis", icon: FileText },
+  { label: "Reservations", href: "/espace-artisan/reservations", icon: CalendarCheck2 },
+  { label: "Messages", href: "/espace-artisan/messages", icon: MessageSquare },
+] as const;
+
+function isActivePath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export default function EspaceArtisanSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <div className="flex w-full flex-col gap-4 lg:w-full lg:max-w-72">
+      <aside className="w-full rounded-2xl bg-white p-4">
+        <div className="px-1 pb-4">
+          <p className="text-[12px] text-[#7285ad]">Espace Artisan</p>
+        </div>
+
+        <nav className="space-y-1.5">
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            const active = isActivePath(pathname, href);
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={cn(
+                  "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors",
+                  active
+                    ? "bg-[#d8e4fa] text-[#1d448f]"
+                    : "text-[#364d76] hover:bg-[#dde6f7] hover:text-[#1d448f]",
+                )}
+              >
+                <Icon
+                  className={cn(
+                    "h-4 w-4",
+                    active
+                      ? "text-[#1d448f]"
+                      : "text-[#6278a1] group-hover:text-[#1d448f]",
+                  )}
+                />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <div className="rounded-2xl border border-[#d6e3ff] bg-[#eef4ff] p-4">
+        <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#1d4ed8]">
+          <Sparkles className="h-3.5 w-3.5" />
+          Reactivite artisan
+        </div>
+        <p className="mt-3 text-sm font-semibold text-[#1d3f8f]">
+          Repondez vite aux demandes de devis pour convertir plus de missions.
+        </p>
+        <p className="mt-2 text-xs leading-5 text-[#5670a6]">
+          Vos devis et reservations sont maintenant separes pour garder un suivi plus clair.
+        </p>
+      </div>
+    </div>
+  );
+}

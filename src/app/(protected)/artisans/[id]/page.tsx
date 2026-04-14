@@ -45,14 +45,26 @@ export default function ProtectedArtisanProfilePage() {
     reviews,
     loading,
     error,
+    bookingMode,
+    setBookingMode,
     selectedDate,
     selectedSlot,
+    address,
+    reservationNotes,
+    quoteDescription,
+    quoteBudget,
+    quoteFiles,
     setSelectedDate,
     setSelectedSlot,
+    setAddress,
+    setReservationNotes,
+    setQuoteDescription,
+    setQuoteBudget,
+    setQuoteFiles,
     effectiveBasePrice,
     bookingBusy,
     bookingMessage,
-    requestQuote,
+    submitBooking,
   } = useArtisanProfile(artisanId);
 
   const tags = useMemo(() => getTags(artisan), [artisan]);
@@ -85,15 +97,30 @@ export default function ProtectedArtisanProfilePage() {
 
             <BookingSidebar
               price={effectiveBasePrice}
+              bookingMode={bookingMode}
               selectedDate={selectedDate}
               selectedSlot={selectedSlot}
+              address={address}
+              reservationNotes={reservationNotes}
+              quoteDescription={quoteDescription}
+              quoteBudget={quoteBudget}
+              quoteFiles={quoteFiles}
+              onModeChange={setBookingMode}
               onDateChange={setSelectedDate}
               onSlotChange={setSelectedSlot}
+              onAddressChange={setAddress}
+              onReservationNotesChange={setReservationNotes}
+              onQuoteDescriptionChange={setQuoteDescription}
+              onQuoteBudgetChange={setQuoteBudget}
+              onQuoteFilesChange={setQuoteFiles}
               onSubmit={() => {
-                void requestQuote();
+                void submitBooking();
               }}
               busy={bookingBusy}
-              message={bookingMessage || (pricing.length > 0 ? `${pricing.length} options tarifaires disponibles` : null)}
+              message={
+                bookingMessage ||
+                (pricing.length > 0 ? `${pricing.length} options tarifaires disponibles` : null)
+              }
             />
           </div>
         )}

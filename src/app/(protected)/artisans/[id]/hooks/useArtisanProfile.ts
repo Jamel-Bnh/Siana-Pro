@@ -2,8 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+
 import { apiClient } from "@/lib/api-client";
-import { isFavoriteAuthError, redirectToLoginWithReturn } from "@/lib/favorite-artisans";
+import {
+  isFavoriteAuthError,
+  redirectToLoginWithReturn,
+} from "@/lib/favorite-artisans";
 import type { PublicArtisan } from "@/types/public-services";
 
 type SingleResponse<T> = {
@@ -14,6 +18,13 @@ type SingleResponse<T> = {
 type ListResponse<T> = {
   status: string;
   data: T[];
+};
+
+type UploadImagesResponse = {
+  status: string;
+  data?: {
+    urls?: string[];
+  };
 };
 
 type ViewerProfile = {
@@ -50,8 +61,19 @@ export type ArtisanReview = {
   };
 };
 
+export type BookingMode = "reservation" | "quote";
+
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error && typeof error === "object" && "message" in error) {
+    return String((error as { message?: unknown }).message || fallback);
+  }
+
+  return fallback;
+}
+
 export function useArtisanProfile(artisanId: number | null) {
   const router = useRouter();
+
   const [artisan, setArtisan] = useState<PublicArtisan | null>(null);
   const [pricing, setPricing] = useState<ArtisanPricing[]>([]);
   const [reviews, setReviews] = useState<ArtisanReview[]>([]);
@@ -61,11 +83,17 @@ export function useArtisanProfile(artisanId: number | null) {
   const [bookingBusy, setBookingBusy] = useState(false);
   const [bookingMessage, setBookingMessage] = useState<string | null>(null);
 
+  const [bookingMode, setBookingMode] = useState<BookingMode>("reservation");
   const [selectedDate, setSelectedDate] = useState(() => {
     const now = new Date();
     return now.toISOString().slice(0, 10);
   });
   const [selectedSlot, setSelectedSlot] = useState("09:00");
+  const [address, setAddress] = useState("");
+  const [reservationNotes, setReservationNotes] = useState("");
+  const [quoteDescription, setQuoteDescription] = useState("");
+  const [quoteBudget, setQuoteBudget] = useState("");
+  const [quoteFiles, setQuoteFiles] = useState<File[]>([]);
 
   useEffect(() => {
     if (!artisanId || artisanId <= 0) {
@@ -109,9 +137,12 @@ export function useArtisanProfile(artisanId: number | null) {
         }
 
         if (viewerRes.status === "fulfilled") {
-          setViewer(viewerRes.value.data.user);
+          const nextViewer = viewerRes.value.data.user;
+          setViewer(nextViewer);
+          setAddress(nextViewer.address?.trim() || "");
         } else {
           setViewer(null);
+          setAddress("");
         }
       })
       .finally(() => {
@@ -132,8 +163,22 @@ export function useArtisanProfile(artisanId: number | null) {
     return firstPositive ? Number(firstPositive.amount) : 0;
   }, [artisan?.base_price, pricing]);
 
-  const requestQuote = useCallback(async () => {
-    if (!artisan) return;
+  const resolvedServiceLabel = useMemo(() => {
+    return artisan?.specialty?.trim() || "Service";
+  }, [artisan?.specialty]);
+
+  const scheduledAt = useMemo(() => {
+    if (!selectedDate || !selectedSlot) {
+      return 0;
+    }
+
+    return Math.floor(new Date(`${selectedDate}T${selectedSlot}:00`).getTime() / 1000);
+  }, [selectedDate, selectedSlot]);
+
+  const submitReservation = useCallback(async () => {
+    if (!artisan) {
+      return;
+    }
 
     if (!viewer) {
       redirectToLoginWithReturn();
@@ -142,19 +187,17 @@ export function useArtisanProfile(artisanId: number | null) {
 
     const amount = Number(effectiveBasePrice);
     if (!Number.isFinite(amount) || amount <= 0) {
-      setBookingMessage("Impossible d'envoyer la demande: tarif indisponible.");
+      setBookingMessage("Le tarif n'est pas disponible pour cette reservation.");
       return;
     }
 
-    if (!selectedDate || !selectedSlot) {
-      setBookingMessage("Veuillez choisir une date et un creneau.");
+    if (!address.trim()) {
+      setBookingMessage("Veuillez renseigner l'adresse d'intervention.");
       return;
     }
 
-    const scheduledIso = `${selectedDate}T${selectedSlot}:00`;
-    const scheduledAt = Math.floor(new Date(scheduledIso).getTime() / 1000);
     if (!Number.isFinite(scheduledAt) || scheduledAt <= 0) {
-      setBookingMessage("Date ou creneau invalide.");
+      setBookingMessage("Veuillez choisir une date et un creneau valides.");
       return;
     }
 
@@ -166,34 +209,126 @@ export function useArtisanProfile(artisanId: number | null) {
         body: {
           partner_id: artisan.id,
           service_id: Number(artisan.service_id ?? 0),
-          address: viewer.address?.trim() || "Adresse a confirmer",
-          notes: `Demande de devis depuis le profil artisan (${selectedDate} ${selectedSlot}).`,
+          service_label: resolvedServiceLabel,
+          flow_type: "reservation",
+          address: address.trim(),
+          notes: reservationNotes.trim(),
           geo_location: "",
           scheduled_at: scheduledAt,
           total_price: amount,
         },
       });
 
-      setBookingMessage("Demande envoyee avec succes. Redirection en cours...");
-      // Navigate to dashboard reservations page to show the new booking
-      setTimeout(() => {
+      setBookingMessage("Reservation creee avec succes. Redirection en cours...");
+      window.setTimeout(() => {
         router.push("/espace-client/reservations");
-      }, 1500);
-    } catch (error) {
-      if (isFavoriteAuthError(error)) {
+      }, 1200);
+    } catch (submitError) {
+      if (isFavoriteAuthError(submitError)) {
         redirectToLoginWithReturn();
         return;
       }
 
-      const message =
-        error && typeof error === "object" && "message" in error
-          ? String((error as { message?: unknown }).message || "")
-          : "";
-      setBookingMessage(message || "Echec de l'envoi. Veuillez reessayer.");
+      setBookingMessage(getErrorMessage(submitError, "Echec de la reservation."));
     } finally {
       setBookingBusy(false);
     }
-  }, [artisan, effectiveBasePrice, selectedDate, selectedSlot, viewer, router]);
+  }, [
+    address,
+    artisan,
+    effectiveBasePrice,
+    reservationNotes,
+    resolvedServiceLabel,
+    router,
+    scheduledAt,
+    viewer,
+  ]);
+
+  const submitQuote = useCallback(async () => {
+    if (!artisan) {
+      return;
+    }
+
+    if (!viewer) {
+      redirectToLoginWithReturn();
+      return;
+    }
+
+    if (!address.trim()) {
+      setBookingMessage("Veuillez renseigner l'adresse du besoin.");
+      return;
+    }
+
+    if (!quoteDescription.trim()) {
+      setBookingMessage("Decrivez clairement votre besoin pour recevoir un devis.");
+      return;
+    }
+
+    setBookingBusy(true);
+    setBookingMessage(null);
+
+    try {
+      let uploadedUrls: string[] = [];
+      if (quoteFiles.length > 0) {
+        const formData = new FormData();
+        quoteFiles.forEach((file) => formData.append("images", file));
+
+        const uploadResponse = await apiClient.post<UploadImagesResponse>("/api/upload/images", {
+          body: formData,
+        });
+
+        uploadedUrls = uploadResponse.data.data?.urls ?? [];
+      }
+
+      await apiClient.post("/api/orders/", {
+        body: {
+          partner_id: artisan.id,
+          service_id: Number(artisan.service_id ?? 0),
+          service_label: resolvedServiceLabel,
+          flow_type: "quote",
+          address: address.trim(),
+          notes: quoteDescription.trim(),
+          geo_location: "",
+          scheduled_at: Number.isFinite(scheduledAt) ? scheduledAt : 0,
+          requested_budget: Number(quoteBudget || 0),
+          quote_images: uploadedUrls,
+        },
+      });
+
+      setBookingMessage("Demande de devis envoyee. Vous la retrouverez dans vos reservations.");
+      window.setTimeout(() => {
+        router.push("/espace-client/reservations");
+      }, 1200);
+    } catch (submitError) {
+      if (isFavoriteAuthError(submitError)) {
+        redirectToLoginWithReturn();
+        return;
+      }
+
+      setBookingMessage(getErrorMessage(submitError, "Echec de l'envoi du devis."));
+    } finally {
+      setBookingBusy(false);
+    }
+  }, [
+    address,
+    artisan,
+    quoteBudget,
+    quoteDescription,
+    quoteFiles,
+    resolvedServiceLabel,
+    router,
+    scheduledAt,
+    viewer,
+  ]);
+
+  const submitBooking = useCallback(async () => {
+    if (bookingMode === "quote") {
+      await submitQuote();
+      return;
+    }
+
+    await submitReservation();
+  }, [bookingMode, submitQuote, submitReservation]);
 
   return {
     artisan,
@@ -202,13 +337,25 @@ export function useArtisanProfile(artisanId: number | null) {
     viewer,
     loading,
     error,
+    bookingMode,
+    setBookingMode,
     selectedDate,
     selectedSlot,
+    address,
+    reservationNotes,
+    quoteDescription,
+    quoteBudget,
+    quoteFiles,
     setSelectedDate,
     setSelectedSlot,
+    setAddress,
+    setReservationNotes,
+    setQuoteDescription,
+    setQuoteBudget,
+    setQuoteFiles,
     effectiveBasePrice,
     bookingBusy,
     bookingMessage,
-    requestQuote,
+    submitBooking,
   };
 }

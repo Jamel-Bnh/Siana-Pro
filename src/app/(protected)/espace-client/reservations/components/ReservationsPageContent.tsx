@@ -263,7 +263,14 @@ export default function ReservationsPageContent() {
                 scheduled_at: Number.isFinite(scheduledAtUnix)
                   ? scheduledAtUnix
                   : undefined,
-                total_price: payload.totalPrice,
+                total_price:
+                  editingReservation.flow_type === "quote"
+                    ? undefined
+                    : payload.amount,
+                requested_budget:
+                  editingReservation.flow_type === "quote"
+                    ? payload.amount
+                    : undefined,
               });
               setEditingReservation(null);
               setFeedbackMessage("Reservation modifiee avec succes.");
