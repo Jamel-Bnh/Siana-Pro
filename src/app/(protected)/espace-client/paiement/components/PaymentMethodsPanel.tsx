@@ -1,88 +1,122 @@
 "use client";
 
-import { CreditCard, PencilLine, ShieldCheck, Trash2, Wallet } from "lucide-react";
+import { CreditCard, Lock, PencilLine, Trash2 } from "lucide-react";
 
-import { describePaymentMethod } from "@/lib/payment-methods";
 import type { SavedPaymentMethod } from "@/types/billing";
 
 type PaymentMethodsPanelProps = {
   methods: SavedPaymentMethod[];
   saving: boolean;
-  onAdd: () => void;
   onEdit: (method: SavedPaymentMethod) => void;
   onDelete: (methodId: number) => void;
   onMakeDefault: (methodId: number) => void;
 };
 
+function cardSubtitle(method: SavedPaymentMethod) {
+  if (method.type === "wallet") {
+    return `Connecte: ${method.wallet_email || method.wallet_phone || "-"}`;
+  }
+
+  const month = method.exp_month?.trim();
+  const year = method.exp_year?.trim();
+
+  if (!month || !year) {
+    return "Expiration non renseignee";
+  }
+
+  return `Expire le ${month}/${year}`;
+}
+
+function cardTitle(method: SavedPaymentMethod) {
+  if (method.type === "wallet") {
+    return method.label || `Portefeuille ${method.provider || "wallet"}`;
+  }
+
+  const provider = method.provider || "Carte";
+  const last4 = method.last4 || "----";
+  return `${provider} se terminant par ${last4}`;
+}
+
+function providerBadgeLabel(method: SavedPaymentMethod) {
+  const raw = (
+    method.provider ||
+    method.label ||
+    (method.type === "wallet" ? "Wallet" : "Card")
+  ).trim();
+  if (!raw) {
+    return method.type === "wallet" ? "WAL" : "CARD";
+  }
+
+  return raw.slice(0, 8);
+}
+
 export default function PaymentMethodsPanel({
   methods,
   saving,
-  onAdd,
   onEdit,
   onDelete,
   onMakeDefault,
 }: PaymentMethodsPanelProps) {
   return (
-    <section className="rounded-[28px] border border-[#dce4f2] bg-white p-5 shadow-[0_12px_35px_rgba(15,23,42,0.06)]">
-      <div className="flex flex-col gap-3 border-b border-[#edf1f7] pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold text-[#101828]">
+    <section className="overflow-hidden rounded-2xl border border-[#d3dce9] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.05)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e6ecf5] px-5 py-4">
+        <div className="flex items-center gap-2 text-[#121926]">
+          <CreditCard className="h-5 w-5 text-[#1e5fd4]" />
+          <h2 className="text-[31px] font-semibold">
             Methodes de paiement enregistrees
           </h2>
-          <p className="mt-1 text-sm text-[#667085]">
-            Choisissez votre carte ou votre wallet prefere pour regler vos services.
-          </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#edf6ed] px-3 py-1.5 text-xs font-semibold text-[#16a34a]">
-          <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-1 rounded-full border border-[#ccead2] bg-[#ecfdf3] px-2.5 py-1 text-xs font-medium text-[#16a34a]">
+          <Lock className="h-3.5 w-3.5" />
           Securise
         </div>
       </div>
 
-      <div className="mt-5 space-y-3">
+      <div>
         {methods.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[#d0d5dd] bg-[#f8fafc] px-5 py-8 text-center">
+          <div className="px-5 py-8 text-center">
             <p className="text-base font-semibold text-[#1f2937]">
               Aucun moyen de paiement enregistre
             </p>
             <p className="mt-2 text-sm text-[#667085]">
-              Ajoutez une carte bancaire ou un wallet pour payer plus vite vos prochaines reservations.
+              Ajoutez une carte bancaire ou un wallet pour payer plus vite vos
+              prochaines reservations.
             </p>
           </div>
         ) : (
           methods.map((method) => {
-            const Icon = method.type === "wallet" ? Wallet : CreditCard;
-
             return (
               <article
                 key={method.id}
-                className="rounded-3xl border border-[#e4e7ec] px-5 py-4 transition-colors hover:border-[#c9d7f0]"
+                className="border-t border-[#e6ecf5] px-5 py-4 first:border-t-0"
               >
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-start gap-4">
                     <span
-                      className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${
+                      className={`inline-flex h-11 min-w-15 items-center justify-center rounded-xl border px-2 text-sm font-bold uppercase tracking-[0.03em] ${
                         method.type === "wallet"
-                          ? "bg-[#eef5ff] text-[#2563eb]"
-                          : "bg-[#fff4ea] text-[#f97316]"
+                          ? "border-[#d8d1ff] bg-[linear-gradient(135deg,#8b76ff_0%,#6ea4ff_100%)] text-white"
+                          : "border-[#d7e2fb] bg-[#f5f8ff] text-[#2657b8]"
                       }`}
                     >
-                      <Icon className="h-5 w-5" />
+                      {providerBadgeLabel(method)}
                     </span>
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-base font-semibold text-[#101828]">
-                          {method.provider || method.label}
+                        <p className="text-[17px] font-semibold text-[#111827]">
+                          {cardTitle(method)}
                         </p>
                         {method.is_default ? (
-                          <span className="rounded-full bg-[#e9efff] px-2.5 py-1 text-[11px] font-semibold text-[#1d4ed8]">
+                          <span className="rounded-full bg-[#e7efff] px-2 py-0.5 text-[11px] font-bold text-[#1d5fd4]">
                             Par defaut
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 text-sm text-[#667085]">{describePaymentMethod(method)}</p>
+                      <p className="mt-1 text-sm text-[#5f739b]">
+                        {cardSubtitle(method)}
+                      </p>
                     </div>
                   </div>
 
@@ -92,7 +126,7 @@ export default function PaymentMethodsPanel({
                         type="button"
                         disabled={saving}
                         onClick={() => onMakeDefault(method.id)}
-                        className="rounded-full border border-[#d0d5dd] px-4 py-2 text-sm font-medium text-[#344054] hover:bg-[#f8fafc] disabled:opacity-60"
+                        className="rounded-lg border border-[#d0d8e7] px-3 py-1.5 text-xs font-semibold text-[#385792] hover:bg-[#f3f6fc] disabled:opacity-60"
                       >
                         Definir par defaut
                       </button>
@@ -101,19 +135,19 @@ export default function PaymentMethodsPanel({
                       type="button"
                       disabled={saving}
                       onClick={() => onEdit(method)}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#d0d5dd] px-4 py-2 text-sm font-medium text-[#344054] hover:bg-[#f8fafc] disabled:opacity-60"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d0d8e7] text-[#496188] hover:bg-[#f3f6fc] disabled:opacity-60"
+                      aria-label="Modifier la methode"
                     >
                       <PencilLine className="h-4 w-4" />
-                      Modifier
                     </button>
                     <button
                       type="button"
                       disabled={saving}
                       onClick={() => onDelete(method.id)}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#fecaca] px-4 py-2 text-sm font-medium text-[#dc2626] hover:bg-[#fff1f2] disabled:opacity-60"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#ffd5d2] text-[#d64f45] hover:bg-[#fff4f3] disabled:opacity-60"
+                      aria-label="Supprimer la methode"
                     >
                       <Trash2 className="h-4 w-4" />
-                      Supprimer
                     </button>
                   </div>
                 </div>
@@ -122,14 +156,6 @@ export default function PaymentMethodsPanel({
           })
         )}
       </div>
-
-      <button
-        type="button"
-        onClick={onAdd}
-        className="mt-5 inline-flex h-12 items-center justify-center rounded-2xl bg-[#1d4ed8] px-5 text-sm font-semibold text-white hover:bg-[#163fb3]"
-      >
-        Ajouter un moyen de paiement
-      </button>
     </section>
   );
 }

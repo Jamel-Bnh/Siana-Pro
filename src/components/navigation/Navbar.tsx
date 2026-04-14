@@ -10,7 +10,7 @@ import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/service-page", label: "Services" },
-  { href: "/devenir-pro", label: "Devient Partenaire" },
+  { href: "/devenir-partenaire", label: "Devenir Partenaire" },
   { href: "/aide", label: "Aide" },
 ];
 
