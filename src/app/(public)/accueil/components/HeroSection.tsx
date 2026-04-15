@@ -1,7 +1,49 @@
+"use client";
+
+import { useCallback, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getStaticBackgroundImage } from "@/lib/cloudinary-static-assets";
+import { apiClient } from "@/lib/api-client";
+import type { ApiListResponse, PublicArtisan } from "@/types/public-services";
 
 export default function HeroSection() {
+  const router = useRouter();
+  const [service, setService] = useState("");
+  const [location, setLocation] = useState("tunis");
+  const [totalArtisans, setTotalArtisans] = useState(0);
+
+  useEffect(() => {
+    let mounted = true;
+    apiClient
+      .get<ApiListResponse<PublicArtisan>>("/api/public/artisans", { params: { limit: 1 } })
+      .then((res) => {
+        if (mounted) {
+          setTotalArtisans(res.data.total ?? 0);
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setTotalArtisans(0);
+        }
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleSearch = useCallback(() => {
+    const params = new URLSearchParams();
+    
+    if (location?.trim()) {
+      params.set("location", location.trim());
+    }
+
+    const queryString = params.toString();
+    const url = queryString ? `/artisans?${queryString}` : "/artisans";
+    router.push(url);
+  }, [location, router]);
+
   return (
     <section className="relative overflow-hidden">
       {/* Background image */}
@@ -59,6 +101,13 @@ export default function HeroSection() {
               <input
                 type="text"
                 placeholder="Quel service recherchez vous ?"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    handleSearch();
+                  }
+                }}
                 className="w-full text-sm text-gray-700 placeholder:text-gray-400 outline-none bg-transparent focus:outline-none focus-visible:outline-none!"
               />
             </div>
@@ -75,7 +124,7 @@ export default function HeroSection() {
               >
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
               </svg>
-              <Select>
+              <Select value={location} onValueChange={setLocation}>
                 <SelectTrigger className="w-45">
                   <SelectValue placeholder="Ville" />
                 </SelectTrigger>
@@ -91,7 +140,11 @@ export default function HeroSection() {
             </div>
 
             {/* Search button */}
-            <button className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-8 py-3 rounded-lg transition-colors whitespace-nowrap">
+            <button
+              type="button"
+              onClick={handleSearch}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-8 py-3 rounded-lg transition-colors whitespace-nowrap"
+            >
               Rechercher
             </button>
           </div>
@@ -107,7 +160,7 @@ export default function HeroSection() {
             >
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
             </svg>
-            Artisans Vérifiés(50)
+            Artisans Vérifiés({totalArtisans})
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-300">
             <svg
