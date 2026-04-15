@@ -63,6 +63,12 @@ export type ArtisanReview = {
 
 export type BookingMode = "reservation" | "quote";
 
+type CreateReviewResponse = {
+  status: string;
+  message?: string;
+  data?: ArtisanReview;
+};
+
 function getErrorMessage(error: unknown, fallback: string) {
   if (error && typeof error === "object" && "message" in error) {
     return String((error as { message?: unknown }).message || fallback);
@@ -77,11 +83,14 @@ export function useArtisanProfile(artisanId: number | null) {
   const [artisan, setArtisan] = useState<PublicArtisan | null>(null);
   const [pricing, setPricing] = useState<ArtisanPricing[]>([]);
   const [reviews, setReviews] = useState<ArtisanReview[]>([]);
+  const [myReview, setMyReview] = useState<ArtisanReview | null>(null);
   const [viewer, setViewer] = useState<ViewerProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [bookingBusy, setBookingBusy] = useState(false);
   const [bookingMessage, setBookingMessage] = useState<string | null>(null);
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const [reviewMessage, setReviewMessage] = useState<string | null>(null);
 
   const [bookingMode, setBookingMode] = useState<BookingMode>("reservation");
   const [selectedDate, setSelectedDate] = useState(() => {
@@ -94,6 +103,41 @@ export function useArtisanProfile(artisanId: number | null) {
   const [quoteDescription, setQuoteDescription] = useState("");
   const [quoteBudget, setQuoteBudget] = useState("");
   const [quoteFiles, setQuoteFiles] = useState<File[]>([]);
+
+  const fetchApprovedReviews = useCallback(async () => {
+    if (!artisanId || artisanId <= 0) {
+      setReviews([]);
+      return;
+    }
+
+    try {
+      const response = await apiClient.get<ListResponse<ArtisanReview>>(
+        `/api/public/reviews/artisan/${artisanId}`,
+      );
+      setReviews(response.data.data ?? []);
+    } catch {
+      setReviews([]);
+    }
+  }, [artisanId]);
+
+  const fetchMyReview = useCallback(async () => {
+    if (!artisanId || artisanId <= 0) {
+      setMyReview(null);
+      return;
+    }
+
+    try {
+      const response = await apiClient.get<ListResponse<ArtisanReview>>(
+        "/api/reviews/my-reviews",
+      );
+      const matching = (response.data.data ?? [])
+        .filter((review) => review.partner_id === artisanId)
+        .sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+      setMyReview(matching[0] || null);
+    } catch {
+      setMyReview(null);
+    }
+  }, [artisanId]);
 
   useEffect(() => {
     if (!artisanId || artisanId <= 0) {
@@ -111,11 +155,12 @@ export function useArtisanProfile(artisanId: number | null) {
       apiClient.get<ListResponse<ArtisanPricing>>(`/api/public/artisans/${artisanId}/pricing`),
       apiClient.get<ListResponse<ArtisanReview>>(`/api/public/reviews/artisan/${artisanId}`),
       apiClient.get<ProfileResponse>("/api/user/"),
+      apiClient.get<ListResponse<ArtisanReview>>("/api/reviews/my-reviews"),
     ])
       .then((results) => {
         if (!mounted) return;
 
-        const [artisanRes, pricingRes, reviewsRes, viewerRes] = results;
+        const [artisanRes, pricingRes, reviewsRes, viewerRes, myReviewsRes] = results;
 
         if (artisanRes.status === "fulfilled") {
           setArtisan(artisanRes.value.data.data);
@@ -144,6 +189,15 @@ export function useArtisanProfile(artisanId: number | null) {
           setViewer(null);
           setAddress("");
         }
+
+        if (myReviewsRes.status === "fulfilled") {
+          const matching = (myReviewsRes.value.data.data ?? [])
+            .filter((review) => review.partner_id === artisanId)
+            .sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+          setMyReview(matching[0] || null);
+        } else {
+          setMyReview(null);
+        }
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -153,6 +207,62 @@ export function useArtisanProfile(artisanId: number | null) {
       mounted = false;
     };
   }, [artisanId]);
+
+  const submitReview = useCallback(
+    async (rating: number, comment: string) => {
+      if (!artisan || !artisanId || artisanId <= 0) {
+        setReviewMessage("Profil artisan introuvable.");
+        return false;
+      }
+
+      if (!viewer) {
+        redirectToLoginWithReturn();
+        return false;
+      }
+
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        setReviewMessage("Veuillez choisir une note entre 1 et 5.");
+        return false;
+      }
+
+      setReviewBusy(true);
+      setReviewMessage(null);
+
+      try {
+        const payload: { partner_id: number; rating: number; comment?: string } = {
+          partner_id: artisan.id,
+          rating,
+        };
+
+        const cleanComment = comment.trim();
+        if (cleanComment.length > 0) {
+          payload.comment = cleanComment;
+        }
+
+        const response = await apiClient.post<CreateReviewResponse>("/api/reviews/", {
+          body: payload,
+        });
+
+        setReviewMessage(
+          response.data.message ||
+            "Avis envoye. Il sera visible apres validation par l'administration.",
+        );
+        await Promise.all([fetchApprovedReviews(), fetchMyReview()]);
+        return true;
+      } catch (submitError) {
+        if (isFavoriteAuthError(submitError)) {
+          redirectToLoginWithReturn();
+          return false;
+        }
+
+        setReviewMessage(getErrorMessage(submitError, "Echec de l'envoi de l'avis."));
+        return false;
+      } finally {
+        setReviewBusy(false);
+      }
+    },
+    [artisan, artisanId, fetchApprovedReviews, fetchMyReview, viewer],
+  );
 
   const effectiveBasePrice = useMemo(() => {
     if (artisan?.base_price && artisan.base_price > 0) {
@@ -334,6 +444,7 @@ export function useArtisanProfile(artisanId: number | null) {
     artisan,
     pricing,
     reviews,
+    myReview,
     viewer,
     loading,
     error,
@@ -357,5 +468,8 @@ export function useArtisanProfile(artisanId: number | null) {
     bookingBusy,
     bookingMessage,
     submitBooking,
+    reviewBusy,
+    reviewMessage,
+    submitReview,
   };
 }

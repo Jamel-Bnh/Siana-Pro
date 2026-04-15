@@ -43,6 +43,7 @@ export default function ProtectedArtisanProfilePage() {
     artisan,
     pricing,
     reviews,
+    myReview,
     loading,
     error,
     bookingMode,
@@ -65,6 +66,9 @@ export default function ProtectedArtisanProfilePage() {
     bookingBusy,
     bookingMessage,
     submitBooking,
+    reviewBusy,
+    reviewMessage,
+    submitReview,
   } = useArtisanProfile(artisanId);
 
   const tags = useMemo(() => getTags(artisan), [artisan]);
@@ -90,8 +94,12 @@ export default function ProtectedArtisanProfilePage() {
 
               <ReviewsPanel
                 reviews={reviews}
+                myReview={myReview}
                 fallbackAverage={artisan.rating || 0}
                 fallbackCount={artisan.reviews || 0}
+                reviewBusy={reviewBusy}
+                reviewMessage={reviewMessage}
+                onSubmitReview={(rating, comment) => submitReview(rating, comment)}
               />
             </div>
 
