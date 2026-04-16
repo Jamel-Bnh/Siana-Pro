@@ -5,11 +5,7 @@ import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Bell,
-  InfoIcon,
-  LogOut,
-} from "lucide-react";
+import { Bell, InfoIcon, LogOut } from "lucide-react";
 
 import { ESPACE_ARTISAN_NAV_ITEMS } from "@/app/(protected)/espace-artisan/layout/components/EspaceArtisanSidebar";
 import { ESPACE_CLIENT_NAV_ITEMS } from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
@@ -48,7 +44,12 @@ function roleNameFromUser(user: SessionUser | null) {
 
 function isPartnerUser(user: SessionUser | null) {
   const role = roleNameFromUser(user);
-  return role === "partner" || role === "artisan" || role === "provider" || role === "pro";
+  return (
+    role === "partner" ||
+    role === "artisan" ||
+    role === "provider" ||
+    role === "pro"
+  );
 }
 
 function isActivePath(pathname: string, href: string) {
