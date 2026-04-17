@@ -17,6 +17,15 @@ export default function QuoteFlashBanner() {
           Voir mes statistiques
         </button>
       </div>
+
+      <div className="mt-5 flex items-center gap-3">
+        <div className="flex -space-x-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#1d4ed8] bg-[#f5f9ff] text-[10px] font-bold text-[#1d4ed8]">A</span>
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#1d4ed8] bg-[#dbeafe] text-[10px] font-bold text-[#1d4ed8]">M</span>
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#1d4ed8] bg-[#93c5fd] text-[10px] font-bold text-[#12389f]">+42</span>
+        </div>
+        <p className="text-xs font-medium text-[#cfdbff]">Deja 42 artisans ont rejoint le badge cette semaine</p>
+      </div>
     </section>
   );
 }

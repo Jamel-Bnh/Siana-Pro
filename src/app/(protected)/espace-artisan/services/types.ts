@@ -12,6 +12,11 @@ export type PartnerPricingItem = {
   description: string;
 };
 
+export type ServiceSkill = {
+  name: string;
+  enabled: boolean;
+};
+
 export type PartnerArtisanProfile = {
   id?: number;
   partner_id?: number;
@@ -22,7 +27,10 @@ export type PartnerArtisanProfile = {
   };
   base_price: number;
   description: string;
+  cover_image?: string;
+  portfolio_images?: string[];
   tags: string[];
+  intervention_zones?: string[];
   status: PartnerProfileStatus;
 };
 
@@ -41,6 +49,19 @@ export type PartnerPricingResponse = {
   data: PartnerPricingItem[];
 };
 
+export type PartnerMeResponse = {
+  status: string;
+  user: {
+    address?: string;
+    delegation?: {
+      name?: string;
+      district?: {
+        name?: string;
+      };
+    };
+  };
+};
+
 export type ServiceFormState = {
   categoryId: string;
   basePrice: string;
@@ -50,6 +71,9 @@ export type ServiceFormState = {
   m2Rate: string;
   quoteEnabled: boolean;
   quoteText: string;
+  skills: ServiceSkill[];
   zones: string[];
   newZone: string;
+  locationAddress: string;
+  locationLabel: string;
 };

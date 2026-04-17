@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Ban } from "lucide-react";
 
 import type { ReservationOrder } from "@/types/orders";
 
@@ -8,6 +9,10 @@ type QuoteRequestCardProps = {
   rejecting: boolean;
   onSendOffer: (order: ReservationOrder) => void;
   onReject: (orderId: number) => void;
+  forceUrgency?: "URGENT" | "STANDARD";
+  distanceLabel?: string;
+  mediaOverride?: string[];
+  showBlockedThirdTile?: boolean;
 };
 
 function initialsFromName(name: string) {
@@ -37,7 +42,11 @@ function getDistanceLabel(order: ReservationOrder) {
   return `${km}km`;
 }
 
-function quoteMedia(order: ReservationOrder) {
+function quoteMedia(order: ReservationOrder, mediaOverride?: string[]) {
+  if (mediaOverride && mediaOverride.length > 0) {
+    return mediaOverride;
+  }
+
   const fallback = [
     "/Service-P/Electrician.avif",
     "/Service-P/technicien.avif",
@@ -58,10 +67,14 @@ export default function QuoteRequestCard({
   rejecting,
   onSendOffer,
   onReject,
+  forceUrgency,
+  distanceLabel,
+  mediaOverride,
+  showBlockedThirdTile,
 }: QuoteRequestCardProps) {
   const customerName = order.customer?.name || order.customer?.username || `Client #${order.customer_id}`;
-  const urgency = getUrgency(order);
-  const media = quoteMedia(order);
+  const urgency = forceUrgency ?? getUrgency(order);
+  const media = quoteMedia(order, mediaOverride);
   const firstTwo = media.slice(0, 2);
   const remaining = media.length - firstTwo.length;
 
@@ -74,7 +87,7 @@ export default function QuoteRequestCard({
           </div>
           <div>
             <p className="text-[28px] leading-none font-extrabold text-[#111827]">{customerName}</p>
-            <p className="mt-1 text-sm font-medium text-[#64748b]">{`${order.address || "Adresse non renseignee"} (${getDistanceLabel(order)})`}</p>
+            <p className="mt-1 text-sm font-medium text-[#64748b]">{`${order.address || "Adresse non renseignee"} (${distanceLabel || getDistanceLabel(order)})`}</p>
           </div>
         </div>
 
@@ -105,7 +118,9 @@ export default function QuoteRequestCard({
         ))}
 
         <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-xl bg-[#e5eaf3]">
-          {remaining > 0 ? (
+          {showBlockedThirdTile ? (
+            <Ban className="h-6 w-6 text-[#7a8fab]" />
+          ) : remaining > 0 ? (
             <>
               <img src={media[2]} alt="Illustration devis" className="h-full w-full object-cover opacity-55" loading="lazy" />
               <span className="absolute text-lg font-extrabold text-[#2451cb]">+{remaining} photo{remaining > 1 ? "s" : ""}</span>

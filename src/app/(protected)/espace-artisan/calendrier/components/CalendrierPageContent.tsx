@@ -1,6 +1,6 @@
 "use client";
 
-import { useArtisanCalendrier } from "../hooks/useArtisanCalendrier";
+import { useArtisanCalendrier } from "../hooks/calendrier";
 import CalendrierHeader from "./CalendrierHeader";
 import CalendrierEventsList from "./CalendrierEventsList";
 
