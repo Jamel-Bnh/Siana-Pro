@@ -18,6 +18,22 @@ function toErrorMessage(error: unknown, fallback: string) {
   return fallback;
 }
 
+function isAgreedAppointment(order: ReservationOrder) {
+  if (order.status === "cancelled") {
+    return false;
+  }
+
+  if (order.flow_type === "quote") {
+    return (
+      order.quote_status === "accepted" ||
+      order.status === "confirmed" ||
+      order.status === "in_progress"
+    );
+  }
+
+  return order.status === "confirmed" || order.status === "in_progress";
+}
+
 export function useArtisanCalendrier() {
   const [orders, setOrders] = useState<ReservationOrder[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,7 +62,7 @@ export function useArtisanCalendrier() {
     const now = Date.now() / 1000;
     return orders
       .filter((order) => order.scheduled_at > 0 && order.scheduled_at >= now)
-      .filter((order) => order.status !== "cancelled" && order.status !== "completed")
+      .filter((order) => isAgreedAppointment(order))
       .sort((a, b) => a.scheduled_at - b.scheduled_at);
   }, [orders]);
 

@@ -9,7 +9,7 @@ export default function CalendrierPageContent() {
 
   return (
     <section className="min-h-[calc(100dvh-80px)] bg-[#edf1f8] px-6 py-6">
-      <div className="mx-auto w-full max-w-[1200px] rounded-[28px] bg-[#f4f7fd] p-6">
+      <div className="mx-auto w-full max-w-[1260px] rounded-[22px] border border-[#dfe6f2] bg-[#f6f8fd] p-5">
         <CalendrierHeader totalEvents={upcomingEvents.length} />
 
         {error ? (

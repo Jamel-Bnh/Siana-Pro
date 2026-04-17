@@ -206,8 +206,8 @@ export default function QuoteRequestCard({
               : sendingOffer
                 ? "Envoi..."
                 : offerFormOpen
-                  ? "Masquer l'offre"
-                  : "Envoyer une offre"}
+                  ? "Masquer la reponse"
+                  : "Repondre"}
           </button>
 
           <Link
@@ -260,7 +260,7 @@ export default function QuoteRequestCard({
               disabled={sendingOffer}
               className="inline-flex h-9 items-center rounded-lg bg-[#1d4ed8] px-4 text-xs font-bold text-white hover:bg-[#173ea8] disabled:opacity-70"
             >
-              Confirmer l&apos;offre
+              Confirmer la reponse
             </button>
           </div>
         </div>
