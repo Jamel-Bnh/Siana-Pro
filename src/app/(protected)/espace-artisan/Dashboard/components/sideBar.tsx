@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import {
 	BriefcaseBusiness,
 	CalendarDays,
@@ -15,35 +14,33 @@ import {
 } from "lucide-react";
 
 import { logoutAndRedirect } from "@/app/(auth)/actions";
-import { useSessionUser } from "@/components/auth/SessionUserProvider";
-import { apiClient } from "@/lib/api-client";
-import { getUserDisplayName, getUserSubtitle } from "@/lib/user-display";
 import { cn } from "@/lib/utils";
+import type {
+	PartnerDashboardData,
+	PartnerDashboardMenuIconKey,
+	PartnerDashboardVerificationStatus,
+} from "@/types/partner-dashboard";
 
-type PartnerRequestStatus = "pending" | "approved" | "rejected";
-
-type PartnerRequestResponse = {
-	status: string;
-	data: {
-		verification_status: PartnerRequestStatus;
-	} | null;
+type SideBarProps = {
+	dashboard: PartnerDashboardData | null;
+	loading: boolean;
 };
 
-const SIDEBAR_ITEMS = [
-	{ label: "Tableau de bord", href: "/espace-artisan/Dashboard", icon: LayoutGrid },
-	{ label: "Services", href: "/service-page", icon: BriefcaseBusiness },
-	{ label: "Devis", href: "/espace-artisan/devis", icon: FileText },
-	{ label: "Calendrier", href: "/espace-artisan/reservations", icon: CalendarDays },
-	{ label: "Verification B3", href: "/devenir-partenaire", icon: ShieldCheck },
-] as const;
+const iconByKey: Record<PartnerDashboardMenuIconKey, React.ComponentType<{ className?: string }>> = {
+	"layout-grid": LayoutGrid,
+	briefcase: BriefcaseBusiness,
+	"file-text": FileText,
+	calendar: CalendarDays,
+	"shield-check": ShieldCheck,
+};
 
 function isActivePath(pathname: string, href: string) {
 	return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function verificationHint(status: PartnerRequestStatus | null) {
+function verificationHint(status: PartnerDashboardVerificationStatus | undefined) {
 	if (status === "approved") {
-		return "Verifie";
+		return "Vérifié";
 	}
 
 	if (status === "pending") {
@@ -57,43 +54,17 @@ function verificationHint(status: PartnerRequestStatus | null) {
 	return "Non renseigne";
 }
 
-export default function SideBar() {
+export default function SideBar({ dashboard, loading }: SideBarProps) {
 	const pathname = usePathname();
-	const user = useSessionUser();
-	const displayName = getUserDisplayName(user);
-	const subtitle = getUserSubtitle(user).toUpperCase();
-	const [verificationStatus, setVerificationStatus] =
-		useState<PartnerRequestStatus | null>(null);
-
-	useEffect(() => {
-		let mounted = true;
-
-		async function loadPartnerVerification() {
-			try {
-				const response = await apiClient
-					.get<PartnerRequestResponse>("/api/user/partner-request")
-					.catch(() =>
-						apiClient.get<PartnerRequestResponse>("/api/user/partner-request/"),
-					);
-
-				if (!mounted) {
-					return;
-				}
-
-				setVerificationStatus(response.data.data?.verification_status ?? null);
-			} catch {
-				if (mounted) {
-					setVerificationStatus(null);
-				}
-			}
-		}
-
-		void loadPartnerVerification();
-
-		return () => {
-			mounted = false;
-		};
-	}, []);
+	const menuItems = dashboard?.sidebar.menu ?? [];
+	const brandTitle = dashboard?.sidebar.brand_title ?? "";
+	const brandSubtitle = dashboard?.sidebar.brand_subtitle ?? "";
+	const verificationStatus = dashboard?.verification_status;
+	const availabilityHref = dashboard?.sidebar.availability_href ?? "#";
+	const availabilityText = dashboard?.sidebar.availability_text ?? "";
+	const helpHref = dashboard?.sidebar.help_href ?? "#";
+	const helpText = dashboard?.sidebar.help_text ?? "";
+	const logoutText = dashboard?.sidebar.logout_text ?? "";
 
 	return (
 		<aside className="flex min-h-screen w-full max-w-61.25 flex-col border-r border-[#dfe5f1] bg-[#f3f5f9] px-4 py-5">
@@ -104,19 +75,20 @@ export default function SideBar() {
 					</span>
 					<div className="min-w-0">
 						<p className="truncate text-[14px] font-extrabold leading-none text-[#1f4398]">
-							Espace Artisan
+							{brandTitle}
 						</p>
 						<p className="mt-1 truncate text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7c8ba7]">
-							{(displayName || subtitle).toUpperCase()}
+							{brandSubtitle}
 						</p>
 					</div>
 				</div>
 			</div>
 
 			<nav className="mt-8 space-y-1.5 px-1">
-				{SIDEBAR_ITEMS.map(({ label, href, icon: Icon }) => {
+				{menuItems.map(({ label, href, icon_key }) => {
 					const active = isActivePath(pathname, href);
 					const isVerificationRow = href === "/devenir-partenaire";
+					const Icon = iconByKey[icon_key] ?? LayoutGrid;
 
 					return (
 						<Link
@@ -143,7 +115,7 @@ export default function SideBar() {
 										verificationStatus === "approved" && "bg-[#dcfce7] text-[#166534]",
 										verificationStatus === "pending" && "bg-[#fef3c7] text-[#92400e]",
 										verificationStatus === "rejected" && "bg-[#fee2e2] text-[#b91c1c]",
-										verificationStatus === null && "bg-[#e2e8f0] text-[#334155]",
+										!verificationStatus && "bg-[#e2e8f0] text-[#334155]",
 									)}
 								>
 									{verificationHint(verificationStatus)}
@@ -156,32 +128,36 @@ export default function SideBar() {
 
 			<div className="mt-auto border-t border-[#d7deeb] pt-4">
 				<Link
-					href="/devenir-partenaire"
-					  className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#ff7300] px-4 text-[15px] font-extrabold text-white shadow-[0_8px_18px_rgba(255,115,0,0.28)] transition-colors hover:bg-[#ea6900]"
+					href={availabilityHref}
+					className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#ff7300] px-4 text-[15px] font-extrabold text-white shadow-[0_8px_18px_rgba(255,115,0,0.28)] transition-colors hover:bg-[#ea6900]"
 				>
-					Disponibilite
+					{availabilityText.replace("Disponibilite", "Disponibilité")}
 				</Link>
 
 				<div className="mt-4 space-y-1 px-1">
 					<Link
-						href="/aide"
+						href={helpHref}
 						className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#4d5f7d] transition-colors hover:bg-white hover:text-[#21479f]"
 					>
 						<CircleHelp className="h-5 w-5" />
-						Aide
+						{helpText}
 					</Link>
 
 					<form action={logoutAndRedirect}>
 						<button
 							type="submit"
-							  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold text-[#d91c1c] transition-colors hover:bg-white"
+							className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold text-[#d91c1c] transition-colors hover:bg-white"
 						>
 							<LogOut className="h-5 w-5" />
-							Deconnexion
+							{logoutText}
 						</button>
 					</form>
 				</div>
 			</div>
+
+			{loading ? (
+				<p className="pt-2 text-center text-[11px] text-[#7c8ba7]">Chargement...</p>
+			) : null}
 		</aside>
 	);
 }
