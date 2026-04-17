@@ -1,4 +1,4 @@
-import EspaceArtisanShell from "./layout/components/EspaceArtisanShell";
+import EspaceArtisanShell from "@/app/(protected)/espace-artisan/layout/components/EspaceArtisanShell";
 
 export default function EspaceArtisanLayout({
   children,
