@@ -13,7 +13,7 @@ export default function ServicesCta() {
         </div>
 
         <Link
-          href="/devenir-pro"
+          href="/devenir-partenaire"
           className="rounded-xl bg-[#F97316] px-8 py-4 text-base font-semibold text-white hover:bg-[#EA580C]"
         >
           Devenir Partenaire

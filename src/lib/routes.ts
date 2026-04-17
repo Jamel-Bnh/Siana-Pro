@@ -4,7 +4,7 @@ export const AUTH_ROUTES = ["/login", "/inscription"] as const;
 export const PROTECTED_ROUTES = [
   "/dashboard",
   "/settings",
-  "/devenir-pro",
+  "/devenir-partenaire",
   "/espace-client",
   "/espace-artisan",
 ] as const;
