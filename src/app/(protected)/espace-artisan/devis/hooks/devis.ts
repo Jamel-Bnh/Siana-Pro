@@ -7,6 +7,12 @@ import type { ReservationOrder } from "@/types/orders";
 
 export type QuoteTabKey = "new" | "editing" | "eliminated";
 
+export type QuoteOfferInput = {
+	price: number;
+	message: string;
+	scheduledAt?: number;
+};
+
 type PartnerOrdersResponse = {
 	status: string;
 	data: ReservationOrder[];
@@ -90,21 +96,21 @@ export function usePartnerQuotes() {
 	const displayedQuotes = sections[activeTab];
 
 	const sendQuickOffer = useCallback(
-		async (order: ReservationOrder) => {
+		async (order: ReservationOrder, offer: QuoteOfferInput) => {
 			setSendingOfferId(order.id);
+			setError(null);
 
 			try {
-				const fallbackPrice = order.requested_budget > 0 ? order.requested_budget : 120;
-
 				await apiClient.put(`/api/partner/orders/${order.id}/quote-offer`, {
 					body: {
-						price: fallbackPrice,
-						message:
-							"Proposition envoyee. Je peux intervenir rapidement avec un devis detaille adapte a votre demande.",
+						price: offer.price,
+						message: offer.message,
 						scheduled_at:
-							order.scheduled_at && order.scheduled_at > 0
-								? order.scheduled_at
-								: Math.floor(Date.now() / 1000) + 86400,
+							offer.scheduledAt && offer.scheduledAt > 0
+								? offer.scheduledAt
+								: order.scheduled_at && order.scheduled_at > 0
+									? order.scheduled_at
+									: Math.floor(Date.now() / 1000) + 86400,
 					},
 				});
 
@@ -119,24 +125,30 @@ export function usePartnerQuotes() {
 		[load],
 	);
 
-	const rejectLocally = useCallback((orderId: number) => {
-		setRejectingOrderId(orderId);
+	const rejectQuote = useCallback(
+		async (orderId: number, message?: string) => {
+			setRejectingOrderId(orderId);
+			setError(null);
 
-		setOrders((previous) =>
-			previous.map((order) =>
-				order.id === orderId
-					? {
-							...order,
-							quote_status: "rejected",
-							status: order.status === "cancelled" ? "cancelled" : order.status,
-						}
-					: order,
-			),
-		);
+			try {
+				await apiClient.put(`/api/partner/orders/${orderId}/quote-reject`, {
+					body: {
+						message:
+							message?.trim() ||
+							"Demande refusee pour le moment. N'hesitez pas a soumettre un nouveau devis avec plus de details.",
+					},
+				});
 
-		setRejectingOrderId(null);
-		setActiveTab("eliminated");
-	}, []);
+				await load();
+				setActiveTab("eliminated");
+			} catch (rejectError) {
+				setError(toErrorMessage(rejectError, "Impossible de refuser le devis."));
+			} finally {
+				setRejectingOrderId(null);
+			}
+		},
+		[load],
+	);
 
 	return {
 		activeTab,
@@ -148,7 +160,7 @@ export function usePartnerQuotes() {
 		sendingOfferId,
 		rejectingOrderId,
 		sendQuickOffer,
-		rejectLocally,
+		rejectQuote,
 		reload: load,
 	};
 }

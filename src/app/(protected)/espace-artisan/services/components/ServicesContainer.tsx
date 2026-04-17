@@ -79,10 +79,13 @@ export default function ServicesContainer({
   const [zoneDraft, setZoneDraft] = useState("");
 
   const visibleZones = form.zones;
+  const typedZoneQuery = zoneDraft.trim();
+  const latestSavedZone = form.zones[form.zones.length - 1]?.trim() || "";
   const mapQuery =
+    typedZoneQuery ||
+    latestSavedZone ||
     form.locationAddress.trim() ||
     form.locationLabel.trim() ||
-    form.zones.join(", ") ||
     "Tunisie";
   const googleMapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=12&output=embed`;
 
