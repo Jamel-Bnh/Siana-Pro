@@ -21,6 +21,14 @@ import {
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
+  if (pathname === "/devenir-pro") {
+    return NextResponse.redirect(new URL("/devenir-partenaire", request.url));
+  }
+
+  if (pathname === "/privacy") {
+    return NextResponse.redirect(new URL("/confidentialite", request.url));
+  }
+
   // Keep compatibility with lowercase dashboard URL on case-sensitive route segment.
   if (pathname === "/espace-artisan/dashboard") {
     return NextResponse.rewrite(new URL("/espace-artisan/Dashboard", request.url));
