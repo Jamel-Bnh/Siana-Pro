@@ -49,8 +49,12 @@ export function useArtisanStatistique() {
     try {
       const response = await apiClient.get<any>("/partner/statistique");
       setData(response.data.data);
-    } catch (err: any) {
-      setError(err.message || "Erreur lors du chargement des statistiques");
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erreur lors du chargement des statistiques",
+      );
     } finally {
       setLoading(false);
     }

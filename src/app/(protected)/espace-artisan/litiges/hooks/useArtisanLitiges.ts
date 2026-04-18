@@ -57,8 +57,8 @@ export function useArtisanLitiges() {
         setLoading(true);
         const res = await apiClient.get<{ status: string; data: LitigeData }>("/partner/litiges");
         setData(res.data.data);
-      } catch (err: any) {
-        setError(err.message || "Erreur lors du chargement des litiges");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Erreur lors du chargement des litiges");
       } finally {
         setLoading(false);
       }

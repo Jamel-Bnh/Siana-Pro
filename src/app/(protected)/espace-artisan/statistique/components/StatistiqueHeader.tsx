@@ -70,7 +70,7 @@ export default function StatistiqueHeader({
             <span className="text-2xl font-black">{summary.global_rating}</span>
             <Star className="fill-yellow-400 text-yellow-400" size={20} />
           </div>
-          <p className="mt-1 text-xs text-white/80">Bas� sur {summary.reviews_count} avis</p>
+          <p className="mt-1 text-xs text-white/80">Basé sur {summary.reviews_count} avis</p>
         </div>
       </div>
     </div>
