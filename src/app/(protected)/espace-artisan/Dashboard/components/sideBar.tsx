@@ -4,12 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
 	BriefcaseBusiness,
+	Bell,
+	BarChart3,
 	CalendarDays,
 	CircleHelp,
 	FileText,
+	History,
 	LayoutGrid,
 	LogOut,
+	MessageSquare,
+	Scale,
 	ShieldCheck,
+	UserCircle2,
+	Wallet,
 	Wrench,
 } from "lucide-react";
 
@@ -32,6 +39,13 @@ const iconByKey: Record<PartnerDashboardMenuIconKey, React.ComponentType<{ class
 	"file-text": FileText,
 	calendar: CalendarDays,
 	"shield-check": ShieldCheck,
+	"message-square": MessageSquare,
+	"user-circle": UserCircle2,
+	history: History,
+	"bar-chart-3": BarChart3,
+	scale: Scale,
+	wallet: Wallet,
+	bell: Bell,
 };
 
 function isActivePath(pathname: string, href: string) {
@@ -87,7 +101,7 @@ export default function SideBar({ dashboard, loading }: SideBarProps) {
 			<nav className="mt-8 space-y-1.5 px-1">
 				{menuItems.map(({ label, href, icon_key }) => {
 					const active = isActivePath(pathname, href);
-					const isVerificationRow = href === "/devenir-partenaire";
+					const isVerificationRow = href === "/espace-artisan/verificationi_B3";
 					const Icon = iconByKey[icon_key] ?? LayoutGrid;
 
 					return (

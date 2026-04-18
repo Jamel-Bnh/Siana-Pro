@@ -5,7 +5,14 @@ export type PartnerDashboardMenuIconKey =
   | "briefcase"
   | "file-text"
   | "calendar"
-  | "shield-check";
+  | "shield-check"
+  | "message-square"
+  | "user-circle"
+  | "history"
+  | "bar-chart-3"
+  | "scale"
+  | "wallet"
+  | "bell";
 
 export interface PartnerDashboardMenuItem {
   label: string;

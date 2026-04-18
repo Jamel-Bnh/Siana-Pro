@@ -12,7 +12,7 @@ type StatusProps = {
 	onRetry: () => void;
 };
 
-function formatMoneyEUR(value: number) {
+function formatMoneyTND(value: number) {
 	return new Intl.NumberFormat("fr-FR", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2,
@@ -77,7 +77,7 @@ export default function Status({ dashboard, loading, error, onRetry }: StatusPro
 			<div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
 				<article className="rounded-2xl border border-[#dce3f2] bg-white p-4">
 					<p className="text-[13px] font-semibold text-[#61739a]">Chiffre d&apos;affaires (Mois)</p>
-					<p className="mt-1 text-[30px] font-extrabold text-[#101828]">{formatMoneyEUR(dashboard.summary.monthly_revenue_eur)} EUR</p>
+					<p className="mt-1 text-[30px] font-extrabold text-[#101828]">{formatMoneyTND(dashboard.summary.monthly_revenue_eur)} TND</p>
 					<p className="mt-2 text-[16px] font-semibold text-[#10a45b]">+{Math.round(dashboard.summary.monthly_goal_progress)}% vs objectif</p>
 				</article>
 

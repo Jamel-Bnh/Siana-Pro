@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Bell, Settings, Search } from "lucide-react";
 
@@ -53,13 +54,13 @@ export default function NavBar() {
                         <Bell className="h-5 w-5" />
                     </button>
 
-                    <button
-                        type="button"
+                    <Link
+                        href="/espace-artisan/profil"
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6f7f9f] transition-colors hover:bg-white hover:text-[#35507f]"
                         aria-label="Paramètres"
                     >
                         <Settings className="h-5 w-5" />
-                    </button>
+                    </Link>
 
                     <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[#d8e4fb] bg-[#eef4ff] text-[13px] font-bold text-[#1d5be3] shadow-sm" title={displayName}>
                         {imageSrc ? (
