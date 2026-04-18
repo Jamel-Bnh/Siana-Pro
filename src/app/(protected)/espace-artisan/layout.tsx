@@ -7,7 +7,7 @@ export default function EspaceArtisanLayout({
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
-      <div className="flex w-full max-w-[1720px] flex-1 flex-col gap-4 px-3 py-4 lg:min-h-[calc(100dvh-88px)] lg:flex-row lg:items-stretch lg:gap-6 lg:py-0">
+      <div className="flex w-full max-w-430 flex-1 flex-col gap-4 px-3 py-4 lg:min-h-[calc(100dvh-88px)] lg:flex-row lg:items-stretch lg:gap-6 lg:py-0">
         <div className="lg:flex lg:w-80 lg:self-stretch lg:justify-center lg:pl-2">
           <EspaceArtisanSidebar />
         </div>

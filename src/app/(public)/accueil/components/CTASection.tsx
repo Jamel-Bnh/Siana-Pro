@@ -18,13 +18,13 @@ export default function CTASection() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/devenir-pro"
+                href="/devenir-partenaire"
                 className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-sm shadow-lg shadow-orange-500/25"
               >
                 Devenir Partenaire
               </Link>
               <Link
-                href="/devenir-pro"
+                href="/devenir-partenaire"
                 className="border border-white/20 text-white hover:bg-white/5 font-semibold px-8 py-3.5 rounded-xl transition-colors text-sm"
               >
                 En savoir plus

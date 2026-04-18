@@ -3,15 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  LayoutGrid,
   CalendarCheck2,
   FileText,
   MessageSquare,
+  Wrench,
   Sparkles,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 export const ESPACE_ARTISAN_NAV_ITEMS = [
+  { label: "Dashboard", href: "/espace-artisan/Dashboard", icon: LayoutGrid },
+  { label: "Services", href: "/espace-artisan/services", icon: Wrench },
   { label: "Demandes de devis", href: "/espace-artisan/devis", icon: FileText },
   {
     label: "Reservations",

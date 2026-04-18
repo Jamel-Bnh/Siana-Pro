@@ -20,7 +20,7 @@ export default function ServicesFooter() {
           <Link href="/conditions" className="hover:text-[#1D4ED8]">
             Conditions d&apos;utilisation
           </Link>
-          <Link href="/privacy" className="hover:text-[#1D4ED8]">
+          <Link href="/confidentialite" className="hover:text-[#1D4ED8]">
             Politique de confidentialite
           </Link>
           <Link href="/contact" className="hover:text-[#1D4ED8]">

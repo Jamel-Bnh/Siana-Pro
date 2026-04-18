@@ -85,7 +85,7 @@ export default function ImageUploadField({
               <a
                 href={existingUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-[#1f4fbf] underline"
               >
                 Ouvrir l&apos;image
