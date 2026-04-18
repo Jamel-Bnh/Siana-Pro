@@ -9,7 +9,7 @@ export default function LitigesHeader() {
         <p className="mt-1 text-sm text-gray-500">Gérez vos différends et suivez vos médiations en cours</p>
       </div>
 
-      <button className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus:outline-none md:mt-0 shadow-sm">
+      <button className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1b5ded] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-600 focus:outline-none md:mt-0 shadow-sm">
         <AlertCircle size={18} />
         Signaler un problème
       </button>

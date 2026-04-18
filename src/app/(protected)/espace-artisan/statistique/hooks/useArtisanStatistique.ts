@@ -47,7 +47,7 @@ export function useArtisanStatistique() {
     setError(null);
 
     try {
-      const response = await apiClient.get<any>("/partner/statistique");
+      const response = await apiClient.get<any>("/api/partner/statistique");
       setData(response.data.data);
     } catch (err: unknown) {
       setError(

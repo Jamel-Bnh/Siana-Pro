@@ -4,6 +4,7 @@ import NotificationHeader from "./NotificationHeader";
 import { useArtisanNotification } from "../hooks/useArtisanNotification";
 import NotificationList from "./NotificationList";
 
+// La page des notifications pour voir les nouveaux messages ou alertes. C est tres simple: un en-tete et une liste en dessous. 
 export default function NotificationPageContent() {
   const {
     notifications,
