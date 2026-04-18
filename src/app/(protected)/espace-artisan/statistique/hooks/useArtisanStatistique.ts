@@ -1,30 +1,44 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-
+import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
-type StatistiqueResponse = {
-  status: string;
-  data: {
-    total_orders: number;
-    completed_orders: number;
-    total_revenue: number;
-    completion_rate: number;
-    performance_score: number;
-    urgent_missions: number;
-  };
+
+export type ChartData = {
+  label: string;
+  value: number;
 };
 
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message?: unknown }).message || fallback);
-  }
+export type TopService = {
+  name: string;
+  percentage: number;
+  revenue: number;
+};
 
-  return fallback;
-}
+export type StatistiqueSummary = {
+  annual_revenue: number;
+  annual_goal: number;
+  annual_progress: number;
+  monthly_revenue: number;
+  monthly_growth: number;
+  global_rating: number;
+  reviews_count: number;
+};
+
+export type StatistiquePerformance = {
+  response_time: string;
+  retention_rate: number;
+  satisfaction_rate: number;
+};
+
+export type StatistiqueResponseData = {
+  summary: StatistiqueSummary;
+  chart: ChartData[];
+  performance: StatistiquePerformance;
+  top_services: TopService[];
+};
 
 export function useArtisanStatistique() {
-  const [stats, setStats] = useState<StatistiqueResponse["data"] | null>(null);
+  const [data, setData] = useState<StatistiqueResponseData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,12 +47,10 @@ export function useArtisanStatistique() {
     setError(null);
 
     try {
-      const response = await apiClient.get<StatistiqueResponse>("/api/partner/statistique");
-
-      setStats(response.data.data ?? null);
-    } catch (loadError) {
-      setStats(null);
-      setError(toErrorMessage(loadError, "Impossible de charger les statistiques."));
+      const response = await apiClient.get<any>("/partner/statistique");
+      setData(response.data.data);
+    } catch (err: any) {
+      setError(err.message || "Erreur lors du chargement des statistiques");
     } finally {
       setLoading(false);
     }
@@ -48,19 +60,8 @@ export function useArtisanStatistique() {
     void load();
   }, [load]);
 
-  const metrics = useMemo(() => {
-    return {
-      totalOrders: stats?.total_orders || 0,
-      completedOrders: stats?.completed_orders || 0,
-      totalRevenue: stats?.total_revenue || 0,
-      completionRate: Math.round(stats?.completion_rate || 0),
-      urgentMissions: stats?.urgent_missions || 0,
-      performanceScore: stats?.performance_score || 0,
-    };
-  }, [stats]);
-
   return {
-    metrics,
+    data,
     loading,
     error,
     reload: load,

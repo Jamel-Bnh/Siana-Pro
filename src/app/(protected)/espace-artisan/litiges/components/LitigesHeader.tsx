@@ -1,18 +1,18 @@
-type LitigesHeaderProps = {
-  total: number;
-};
+import React from "react";
+import { AlertCircle } from "lucide-react";
 
-export default function LitigesHeader({ total }: LitigesHeaderProps) {
+export default function LitigesHeader() {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-col justify-between md:flex-row md:items-center">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-[#101828]">Litiges</h1>
-        <p className="mt-2 text-sm text-[#667085]">Suivez les cas annules ou devis refuses.</p>
+        <h1 className="text-2xl font-bold text-gray-900">Centre de Litiges</h1>
+        <p className="mt-1 text-sm text-gray-500">Gérez vos différends et suivez vos médiations en cours</p>
       </div>
 
-      <span className="rounded-full bg-[#fee2e2] px-3 py-1 text-xs font-semibold text-[#b42318]">
-        {total} dossier(s)
-      </span>
+      <button className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus:outline-none md:mt-0 shadow-sm">
+        <AlertCircle size={18} />
+        Signaler un problème
+      </button>
     </div>
   );
 }
