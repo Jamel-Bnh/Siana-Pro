@@ -174,7 +174,7 @@ export default function CalendrierEventsList({ events, loading }: CalendrierEven
 
           {loading
             ? Array.from({ length: 42 }).map((_, index) => (
-                <div key={`skeleton-${index}`} className="h-[96px] border-t border-[#eef2f8] bg-white" />
+                <div key={`skeleton-${index}`} className="h-24 border-t border-[#eef2f8] bg-white" />
               ))
             : calendarCells.map((cell) => {
                 const key = dateKey(cell.date);
@@ -182,7 +182,7 @@ export default function CalendrierEventsList({ events, loading }: CalendrierEven
                 const isToday = key === todayKey;
 
                 return (
-                  <div key={cell.key} className="h-[96px] border-t border-[#eef2f8] border-r border-r-[#eef2f8] p-1.5 last:border-r-0">
+                  <div key={cell.key} className="h-24 border-t border-[#eef2f8] border-r border-r-[#eef2f8] p-1.5 last:border-r-0">
                     <p
                       className={[
                         "text-sm font-bold",
@@ -198,7 +198,7 @@ export default function CalendrierEventsList({ events, loading }: CalendrierEven
                         <div
                           key={event.id}
                           className={[
-                            "truncate rounded px-1.5 py-[2px] text-[10px] font-semibold",
+                            "truncate rounded px-1.5 py-0.5 text-[10px] font-semibold",
                             event.flow_type === "quote"
                               ? "bg-[#e8efff] text-[#2459ce]"
                               : "bg-[#ffe9da] text-[#c65b1c]",
@@ -215,7 +215,7 @@ export default function CalendrierEventsList({ events, loading }: CalendrierEven
         </div>
 
         {!loading && events.length === 0 ? (
-          <div className="mt-4 rounded-[12px] border border-dashed border-[#d4dbe7] bg-[#f9fbff] px-4 py-5 text-center text-sm text-[#6f7f97]">
+          <div className="mt-4 rounded-2xl border border-dashed border-[#d4dbe7] bg-[#f9fbff] px-4 py-5 text-center text-sm text-[#6f7f97]">
             Aucune intervention planifiee ce mois-ci.
           </div>
         ) : null}
@@ -258,7 +258,7 @@ export default function CalendrierEventsList({ events, loading }: CalendrierEven
 
                 return (
                   <article key={event.id} className="flex gap-3 rounded-[10px] bg-[#f4f7fc] p-2.5">
-                    <div className="flex h-10 w-10 flex-col items-center justify-center rounded-[8px] bg-[#e7efff] text-[#2459ce]">
+                    <div className="flex h-10 w-10 flex-col items-center justify-center rounded-xl bg-[#e7efff] text-[#2459ce]">
                       <span className="text-[9px] font-bold">{month}</span>
                       <span className="text-xs font-extrabold leading-none">{day}</span>
                     </div>

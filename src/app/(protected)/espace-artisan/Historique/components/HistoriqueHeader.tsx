@@ -1,4 +1,4 @@
-import type { HistoriqueSummary } from "../hooks/useArtisanHistorique";
+import type { HistoriqueSummary } from "../hooks/historique";
 import { TrendingUp, CheckCircle, Clock } from "lucide-react";
 
 type HistoriqueHeaderProps = {

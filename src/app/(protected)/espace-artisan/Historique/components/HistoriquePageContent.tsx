@@ -1,7 +1,7 @@
 "use client";
 
 import HistoriqueHeader from "./HistoriqueHeader";
-import { useArtisanHistorique } from "../hooks/useArtisanHistorique";
+import { useArtisanHistorique } from "../hooks/historique";
 import HistoriqueTable from "./HistoriqueTable";
 
 export default function HistoriquePageContent() {
