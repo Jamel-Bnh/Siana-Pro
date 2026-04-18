@@ -1,20 +1,4 @@
 import React from "react";
-import { ArrowUpRight, Star } from "lucide-react";
-import { formatNumberWithSpaces, formatPercentage } from "./statistique.helpers";
-import type { StatistiqueSummary } from "../hooks/useArtisanStatistique";
-
-export default function StatistiqueHeader({
-  summary,
-  loading,
-}: {
-  summary: StatistiqueSummary | undefined;
-  loading: boolean;
-}) {
-  if (loading || !summary) {
-    return <div className="mb-6 h-[100px] animate-pulse rounded-2xl bg-gray-200" />;
-  }
-
-import React from "react";
 import { ArrowUpRight, Star, StarHalf } from "lucide-react";
 import { formatNumberWithSpaces, formatPercentage } from "./statistique.helpers";
 import type { StatistiqueSummary } from "../hooks/useArtisanStatistique";
