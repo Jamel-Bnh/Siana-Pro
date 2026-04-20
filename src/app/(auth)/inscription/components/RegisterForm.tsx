@@ -293,17 +293,6 @@ export default function RegisterForm() {
           >
             Je suis un Client
           </button>
-          <button
-            type="button"
-            onClick={() => setUserType("artisan")}
-            className={`flex-1 py-3 text-sm font-semibold transition-colors cursor-pointer ${
-              userType === "artisan"
-                ? "bg-white text-orange-500"
-                : "bg-gray-50 text-[#c2842a] hover:text-[#a06d1f]"
-            }`}
-          >
-            Je suis un Artisan
-          </button>
         </div>
 
         {error && (

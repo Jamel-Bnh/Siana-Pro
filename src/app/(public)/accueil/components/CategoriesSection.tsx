@@ -1,15 +1,28 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Bug, Droplet, Flower2, PaintRoller, Snowflake, Wrench, Zap, type LucideIcon } from "lucide-react";
 import type { PublicCategory } from "@/types/public-services";
 import { useFetchCategories } from "../hooks/fetchCategories";
-import { categoryLabels, fallbackCategories, resolveServiceKey, type ServiceKey } from "../../service-page/components/services-catalog";
+import {
+  categoryImages,
+  categoryLabels,
+  fallbackCategories,
+  resolveServiceKey,
+  type ServiceKey,
+} from "../../service-page/components/services-catalog";
 
 type DisplayCategory = PublicCategory & {
   key: ServiceKey;
   displayName: string;
+};
+
+type FeaturedCard = {
+  title: string;
+  description: string;
+  image: string | null;
 };
 
 const CATEGORY_ORDER: ServiceKey[] = [
@@ -83,6 +96,33 @@ function buildDisplayCategories(categories: PublicCategory[] | undefined): Displ
   });
 }
 
+function buildFeaturedCards(categories: DisplayCategory[]): FeaturedCard[] {
+  const byKey = new Map(categories.map((category) => [category.key, category] as const));
+
+  return [
+    {
+      title: byKey.get("plomberie")?.displayName ?? categoryLabels.plomberie,
+      description: "Dépannage d'urgence 24/7",
+      image: categoryImages.plomberie,
+    },
+    {
+      title: byKey.get("electricite")?.displayName ?? categoryLabels.electricite,
+      description: "Mise aux normes",
+      image: categoryImages.electricite,
+    },
+    {
+      title: byKey.get("climatisation")?.displayName ?? categoryLabels.climatisation,
+      description: "Installation et recharge",
+      image: categoryImages.climatisation,
+    },
+    {
+      title: "Rénovation",
+      description: "Peinture et finition",
+      image: categoryImages.peinture,
+    },
+  ];
+}
+
 export default function CategoriesSection() {
   const { categories } = useFetchCategories();
   const categoriesList = buildDisplayCategories(categories);
@@ -90,6 +130,7 @@ export default function CategoriesSection() {
   const visibleCategories = CATEGORY_ORDER.map((key) => categoriesByKey.get(key)).filter(
     (category): category is DisplayCategory => Boolean(category),
   );
+  const featuredCards = buildFeaturedCards(categoriesList);
 
   return (
     <section className="bg-[#f7f8fc] py-16 lg:py-20">
@@ -125,19 +166,64 @@ export default function CategoriesSection() {
                 className="group"
               >
                 <motion.div
-                  className="flex h-27 flex-col items-center justify-center gap-3 rounded-[18px] border border-[#e7ebf2] bg-white px-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow group-hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
+                  className="flex h-21 flex-col items-center justify-center gap-2 rounded-3xl border border-[#e7ebf2] bg-white px-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow group-hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
                   whileHover={{ y: -3 }}
                   transition={{ type: "spring", stiffness: 280, damping: 22 }}
                 >
-                  <div className={`flex h-10 w-10 items-center justify-center rounded-full ${theme.bg}`}>
-                    <IconComponent className={`h-5 w-5 ${theme.color}`} strokeWidth={2.25} />
+                  <div className={`flex h-8 w-8 items-center justify-center rounded-full ${theme.bg}`}>
+                    <IconComponent className={`h-4 w-4 ${theme.color}`} strokeWidth={2.25} />
                   </div>
 
-                  <span className="text-[13px] font-semibold leading-tight text-slate-900">
+                  <span className="text-[11px] font-semibold leading-tight text-slate-900">
                     {category.displayName}
                   </span>
                 </motion.div>
               </Link>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {featuredCards.map((card) => {
+            const overlayClass =
+              card.title === "Plomberie"
+                ? "from-[#8cb0b0]/92 via-[#729696]/84 to-[#4c696c]/82"
+                : card.title === "Électricité"
+                  ? "from-black/85 via-black/55 to-black/75"
+                  : card.title === "Climatisation"
+                    ? "from-[#29461d]/55 via-[#20371a]/35 to-[#152214]/60"
+                    : "from-[#c8c2b8]/25 via-[#9d958a]/18 to-[#5f5d59]/35";
+
+            return (
+              <motion.article
+                key={card.title}
+                className="group relative h-44.5 overflow-hidden rounded-4xl bg-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              >
+                {card.image ? (
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-[1.05] ${card.title === "Plomberie" ? "object-center" : ""}`}
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-slate-300" />
+                )}
+
+                <div className={`absolute inset-0 bg-linear-to-t ${overlayClass}`} />
+
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                  <h3 className="text-[17px] font-semibold leading-tight">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1 text-[12px] text-white/80">
+                    {card.description}
+                  </p>
+                </div>
+              </motion.article>
             );
           })}
         </div>

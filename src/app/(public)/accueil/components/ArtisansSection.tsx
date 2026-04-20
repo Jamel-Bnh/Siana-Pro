@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { MapPin } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
 
@@ -18,6 +19,15 @@ const AVATAR_COLORS = [
   "bg-indigo-700",
   "bg-blue-700",
   "bg-teal-700",
+];
+
+const SPECIALTY_ACCENTS = [
+  "text-[#1f4fbf]",
+  "text-[#ff7a1a]",
+  "text-[#17a34a]",
+  "text-[#7c3aed]",
+  "text-[#0f766e]",
+  "text-[#6366f1]",
 ];
 
 function hashString(value: string) {
@@ -40,6 +50,10 @@ function getInitials(name: string) {
 function getAvatarColor(name: string) {
   const index = hashString(name) % AVATAR_COLORS.length;
   return AVATAR_COLORS[index];
+}
+
+function getSpecialtyAccent(index: number) {
+  return SPECIALTY_ACCENTS[index % SPECIALTY_ACCENTS.length];
 }
 
 async function fetchTopArtisans(): Promise<PublicArtisan[]> {
@@ -73,7 +87,7 @@ export default function ArtisansSection() {
   const resolvedArtisans = useMemo(() => artisans, [artisans]);
 
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
+    <section className="bg-[#f7f8fc] py-14 lg:py-18">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="text-center mb-12">
           <p className="text-orange-500 text-sm font-semibold tracking-wider uppercase mb-2">
@@ -88,27 +102,28 @@ export default function ArtisansSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading && resolvedArtisans.length === 0
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={`artisan-skeleton-${index}`}
-                  className="bg-white rounded-2xl border border-gray-100 p-6 skeleton-alive"
+                  className="min-h-80 rounded-[24px] border border-[#e9edf4] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] skeleton-alive"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-14 h-14 rounded-full bg-gray-200" />
+                  <div className="flex items-start justify-between">
+                    <div className="h-14 w-14 rounded-full bg-gray-200" />
                     <div className="flex flex-col items-end gap-2">
                       <div className="h-5 w-12 bg-gray-200 rounded-full" />
                       <div className="h-3 w-16 bg-gray-100 rounded-full" />
                     </div>
                   </div>
-                  <div className="h-4 w-32 bg-gray-200 rounded mb-2" />
-                  <div className="h-3 w-24 bg-gray-100 rounded" />
-                  <div className="h-3 w-20 bg-gray-100 rounded mt-4" />
-                  <div className="h-9 w-full bg-gray-100 rounded-lg mt-5" />
+                  <div className="mt-5 h-5 w-32 rounded bg-gray-200" />
+                  <div className="mt-2 h-4 w-24 rounded bg-gray-100" />
+                  <div className="mt-4 h-3 w-28 rounded bg-gray-100" />
+                  <div className="mt-6 h-px w-full bg-gray-100" />
+                  <div className="mt-4 h-12 w-full rounded-xl bg-gray-100" />
                 </div>
               ))
-            : resolvedArtisans.map((artisan) => {
+            : resolvedArtisans.map((artisan, index) => {
                 const initials = getInitials(artisan.name);
                 const ratingLabel =
                   artisan.rating !== undefined
@@ -117,60 +132,68 @@ export default function ArtisansSection() {
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
+                const specialtyAccent = getSpecialtyAccent(index);
+                const isVerified = Boolean(artisan.identity_verified || artisan.insurance_verified);
                 return (
                   <div
                     key={artisan.id}
-                    className="relative bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow flex flex-col"
+                    className="flex min-h-80 flex-col rounded-[24px] border border-[#e9edf4] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
                   >
-                    <div className="flex items-start justify-between mb-4">
-                      {artisan.avatar ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={artisan.avatar}
-                          alt={artisan.name}
-                          className="w-14 h-14 rounded-full object-cover border border-gray-100"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div
-                          className={`w-14 h-14 rounded-full ${avatarColor} flex items-center justify-center text-white font-bold text-lg shrink-0`}
-                        >
-                          {initials}
-                        </div>
-                      )}
-                      <div className="flex flex-col items-end">
-                        <div className="flex items-center gap-1 bg-yellow-50 text-yellow-600 text-xs font-bold px-2.5 py-1 rounded-full">
-                          <StarIcon className="w-3.5 h-3.5 text-yellow-400" />
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="relative">
+                        {artisan.avatar ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={artisan.avatar}
+                            alt={artisan.name}
+                            className="h-14 w-14 rounded-full object-cover border border-white shadow-[0_1px_6px_rgba(15,23,42,0.12)]"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className={`h-14 w-14 rounded-full ${avatarColor} flex items-center justify-center text-lg font-bold text-white shadow-[0_1px_6px_rgba(15,23,42,0.12)]`}
+                          >
+                            {initials}
+                          </div>
+                        )}
+
+                        {isVerified ? (
+                          <span className="absolute -bottom-1 left-8 inline-flex items-center gap-1 rounded-full bg-[#17c964] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-[0_2px_8px_rgba(23,201,100,0.35)]">
+                            B3
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <div className="flex flex-col items-end pt-1">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-[#fff8e6] px-2.5 py-1 text-xs font-bold text-[#1f2937]">
+                          <StarIcon className="h-3.5 w-3.5 text-[#f5b70a]" />
                           {ratingLabel}
                         </div>
-                        <span className="text-gray-400 text-xs mt-1">
+                        <span className="mt-1 text-xs text-[#4c6ca8]">
                           {reviewsLabel}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="font-bold text-gray-900 text-base">
+                    <h3 className="mt-5 text-[20px] font-bold leading-tight text-[#111827]">
                       {artisan.name}
                     </h3>
-                    <p className="text-gray-500 text-sm mt-0.5">{specialty}</p>
+                    <p className={`mt-1 text-[15px] font-medium ${specialtyAccent}`}>
+                      {specialty}
+                    </p>
 
                     {artisan.location ? (
-                      <div className="flex items-center gap-1 mt-3 text-gray-400 text-xs">
-                        <svg
-                          className="w-3.5 h-3.5"
-                          fill="#00438C"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
-                        </svg>
-                        {artisan.location}
+                      <div className="mt-3 flex items-center gap-1.5 text-[13px] text-[#6b7da6]">
+                        <MapPin className="h-3.5 w-3.5 fill-[#1f4fbf] text-[#1f4fbf]" />
+                        <span>{artisan.location}</span>
                       </div>
                     ) : null}
 
+                    <div className="mt-6 border-t border-[#edf1f6]" />
+
                     <Link
                       href={`/artisans/${artisan.id}`}
-                      className="block mt-5 text-center text-gray-900 text-sm font-semibold border border-gray-200 rounded-lg py-2.5 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
+                      className="mt-4 inline-flex h-12 items-center justify-center rounded-[14px] border border-[#e4e7ec] bg-[#f8fafc] text-[15px] font-semibold text-[#101828] transition-colors hover:bg-[#eef2f7]"
                     >
                       Voir Profil
                     </Link>
