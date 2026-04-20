@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin } from "lucide-react";
+import { MapPin, ShieldCheck, Star } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
 
@@ -56,6 +56,13 @@ function getSpecialtyAccent(index: number) {
   return SPECIALTY_ACCENTS[index % SPECIALTY_ACCENTS.length];
 }
 
+const CARD_SPECIALTY_ACCENTS = [
+  "text-[#1f4fbf]",
+  "text-[#ff7a1a]",
+  "text-[#17a34a]",
+  "text-[#6366f1]",
+];
+
 async function fetchTopArtisans(): Promise<PublicArtisan[]> {
   const res = await apiClient.get<ApiListResponse<PublicArtisan>>(
     "/api/public/artisans/top",
@@ -77,6 +84,10 @@ function StarIcon({ className }: { className?: string }) {
   );
 }
 
+function getCardSpecialtyAccent(index: number) {
+  return CARD_SPECIALTY_ACCENTS[index % CARD_SPECIALTY_ACCENTS.length];
+}
+
 export default function ArtisansSection() {
   const { data: artisans = [], isLoading } = useQuery({
     queryKey: ["public", "artisans", "top"],
@@ -88,8 +99,8 @@ export default function ArtisansSection() {
 
   return (
     <section className="bg-[#f7f8fc] py-14 lg:py-18">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="text-center mb-12">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mb-12 text-center">
           <p className="text-orange-500 text-sm font-semibold tracking-wider uppercase mb-2">
             Qualité Garantie
           </p>
@@ -98,7 +109,7 @@ export default function ArtisansSection() {
           </h2>
           <p className="text-slate-500 text-lg mt-4">
             Découvrez les professionnels qui ont reçu les meilleures évaluations
-            de la part de nos <br></br> clients à Tunis, Sousse et Sfax.
+            de la part de nos clients à Tunis, Sousse et Sfax.
           </p>
         </div>
 
@@ -107,20 +118,20 @@ export default function ArtisansSection() {
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={`artisan-skeleton-${index}`}
-                  className="min-h-80 rounded-[24px] border border-[#e9edf4] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] skeleton-alive"
+                  className="min-h-119 rounded-[28px] border border-[#e7ebf2] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] skeleton-alive"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="h-14 w-14 rounded-full bg-gray-200" />
+                    <div className="h-16 w-16 rounded-full bg-gray-200" />
                     <div className="flex flex-col items-end gap-2">
-                      <div className="h-5 w-12 bg-gray-200 rounded-full" />
-                      <div className="h-3 w-16 bg-gray-100 rounded-full" />
+                      <div className="h-7 w-16 rounded-full bg-gray-200" />
+                      <div className="h-4 w-14 rounded-full bg-gray-100" />
                     </div>
                   </div>
-                  <div className="mt-5 h-5 w-32 rounded bg-gray-200" />
-                  <div className="mt-2 h-4 w-24 rounded bg-gray-100" />
-                  <div className="mt-4 h-3 w-28 rounded bg-gray-100" />
-                  <div className="mt-6 h-px w-full bg-gray-100" />
-                  <div className="mt-4 h-12 w-full rounded-xl bg-gray-100" />
+                  <div className="mt-8 h-7 w-40 rounded bg-gray-200" />
+                  <div className="mt-3 h-5 w-32 rounded bg-gray-100" />
+                  <div className="mt-6 h-4 w-40 rounded bg-gray-100" />
+                  <div className="mt-10 h-px w-full bg-gray-100" />
+                  <div className="mt-6 h-12 w-full rounded-[14px] bg-gray-100" />
                 </div>
               ))
             : resolvedArtisans.map((artisan, index) => {
@@ -132,12 +143,12 @@ export default function ArtisansSection() {
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
-                const specialtyAccent = getSpecialtyAccent(index);
+                const specialtyAccent = getCardSpecialtyAccent(index);
                 const isVerified = Boolean(artisan.identity_verified || artisan.insurance_verified);
                 return (
                   <div
                     key={artisan.id}
-                    className="flex min-h-80 flex-col rounded-[24px] border border-[#e9edf4] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
+                    className="flex min-h-119 flex-col rounded-[28px] border border-[#e7ebf2] bg-white p-5 shadow-[0_1px_8px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="relative">
@@ -146,54 +157,55 @@ export default function ArtisansSection() {
                           <img
                             src={artisan.avatar}
                             alt={artisan.name}
-                            className="h-14 w-14 rounded-full object-cover border border-white shadow-[0_1px_6px_rgba(15,23,42,0.12)]"
+                            className="h-16 w-16 rounded-full object-cover border-[3px] border-white shadow-[0_2px_10px_rgba(15,23,42,0.12)]"
                             loading="lazy"
                           />
                         ) : (
                           <div
-                            className={`h-14 w-14 rounded-full ${avatarColor} flex items-center justify-center text-lg font-bold text-white shadow-[0_1px_6px_rgba(15,23,42,0.12)]`}
+                            className={`h-16 w-16 rounded-full ${avatarColor} flex items-center justify-center text-lg font-bold text-white shadow-[0_2px_10px_rgba(15,23,42,0.12)]`}
                           >
                             {initials}
                           </div>
                         )}
 
                         {isVerified ? (
-                          <span className="absolute -bottom-1 left-8 inline-flex items-center gap-1 rounded-full bg-[#17c964] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-[0_2px_8px_rgba(23,201,100,0.35)]">
+                          <span className="absolute -bottom-1 left-8 inline-flex items-center gap-1 rounded-full bg-[#22c55e] px-2.5 py-1 text-[11px] font-bold text-white shadow-[0_2px_8px_rgba(34,197,94,0.35)]">
+                            <ShieldCheck className="h-3 w-3 fill-current" />
                             B3
                           </span>
                         ) : null}
                       </div>
 
                       <div className="flex flex-col items-end pt-1">
-                        <div className="inline-flex items-center gap-1 rounded-full bg-[#fff8e6] px-2.5 py-1 text-xs font-bold text-[#1f2937]">
-                          <StarIcon className="h-3.5 w-3.5 text-[#f5b70a]" />
+                        <div className="inline-flex items-center gap-1 rounded-full bg-[#fff8e6] px-3 py-1.5 text-[15px] font-bold text-[#111827]">
+                          <StarIcon className="h-4 w-4 text-[#f5b70a]" />
                           {ratingLabel}
                         </div>
-                        <span className="mt-1 text-xs text-[#4c6ca8]">
+                        <span className="mt-2 text-[16px] text-[#4c6ca8]">
                           {reviewsLabel}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-[20px] font-bold leading-tight text-[#111827]">
+                    <h3 className="mt-10 text-[21px] font-bold leading-tight text-[#111827]">
                       {artisan.name}
                     </h3>
-                    <p className={`mt-1 text-[15px] font-medium ${specialtyAccent}`}>
+                    <p className={`mt-2 text-[18px] font-medium ${specialtyAccent}`}>
                       {specialty}
                     </p>
 
                     {artisan.location ? (
-                      <div className="mt-3 flex items-center gap-1.5 text-[13px] text-[#6b7da6]">
-                        <MapPin className="h-3.5 w-3.5 fill-[#1f4fbf] text-[#1f4fbf]" />
+                      <div className="mt-5 flex items-center gap-2 text-[14px] text-[#6b7da6]">
+                        <MapPin className="h-4 w-4 fill-[#1f4fbf] text-[#1f4fbf]" />
                         <span>{artisan.location}</span>
                       </div>
                     ) : null}
 
-                    <div className="mt-6 border-t border-[#edf1f6]" />
+                    <div className="mt-8 border-t border-[#edf1f6]" />
 
                     <Link
                       href={`/artisans/${artisan.id}`}
-                      className="mt-4 inline-flex h-12 items-center justify-center rounded-[14px] border border-[#e4e7ec] bg-[#f8fafc] text-[15px] font-semibold text-[#101828] transition-colors hover:bg-[#eef2f7]"
+                      className="mt-6 inline-flex h-14 items-center justify-center rounded-[14px] border border-[#e5e7eb] bg-[#f8fafc] text-[16px] font-semibold text-[#101828] shadow-[0_1px_4px_rgba(15,23,42,0.06)] transition-colors hover:bg-[#eef2f7]"
                     >
                       Voir Profil
                     </Link>

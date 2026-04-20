@@ -133,7 +133,7 @@ export default function CategoriesSection() {
   const featuredCards = buildFeaturedCards(categoriesList);
 
   return (
-    <section className="bg-[#f7f8fc] py-16 lg:py-20">
+    <section className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mb-10 flex items-end justify-between">
           <div>
@@ -166,15 +166,15 @@ export default function CategoriesSection() {
                 className="group"
               >
                 <motion.div
-                  className="flex h-21 flex-col items-center justify-center gap-2 rounded-3xl border border-[#e7ebf2] bg-white px-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow group-hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
+                  className="flex h-23 flex-col items-center justify-center gap-2 rounded-[18px] border border-[#e7ebf2] bg-white px-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow group-hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
                   whileHover={{ y: -3 }}
                   transition={{ type: "spring", stiffness: 280, damping: 22 }}
                 >
-                  <div className={`flex h-8 w-8 items-center justify-center rounded-full ${theme.bg}`}>
-                    <IconComponent className={`h-4 w-4 ${theme.color}`} strokeWidth={2.25} />
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-full ${theme.bg}`}>
+                    <IconComponent className={`h-5 w-5 ${theme.color}`} strokeWidth={2.25} />
                   </div>
 
-                  <span className="text-[11px] font-semibold leading-tight text-slate-900">
+                  <span className="text-[13px] font-semibold leading-tight text-slate-900">
                     {category.displayName}
                   </span>
                 </motion.div>

@@ -45,11 +45,11 @@ export default function HeroSection() {
         className="absolute inset-0 bg-no-repeat"
         style={{
           backgroundImage: getStaticBackgroundImage("/accueil/homepage.png"),
-          backgroundSize: "clamp(1240px, 92vw, 1500px) auto",
-          backgroundPosition: "calc(50% + 12px) top -58px",
+          backgroundSize: "clamp(1480px, 108vw, 1760px) auto",
+          backgroundPosition: "calc(50% + 160px) top -92px",
         }}
       />
-      <div className="absolute inset-0 bg-[#091731]/78" />
+      <div className="absolute inset-0 bg-[#091731]/72" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.18),transparent_50%)]" />
 
       <div className="relative mx-auto flex min-h-107.5 max-w-7xl flex-col items-center justify-center px-6 py-16 text-center lg:min-h-110 lg:px-10 lg:py-20">
