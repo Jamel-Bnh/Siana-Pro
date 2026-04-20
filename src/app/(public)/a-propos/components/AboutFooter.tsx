@@ -71,7 +71,7 @@ export default function AboutFooter() {
                 categories.slice(0, 6).map((cat) => (
                   <li key={cat.id}>
                     <Link
-                      href={`/service-page?category_id=${cat.id}`}
+                      href={`/service-page?category_slug=${cat.slug}`}
                       className="text-gray-700 text-sm hover:text-blue-600 transition-colors"
                     >
                       {cat.name}

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, Star } from "lucide-react";
+import B3Badge from "@/components/ui/b3-badge";
 import { apiClient } from "@/lib/api-client";
-import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 import type { PublicArtisan } from "@/types/public-services";
 
 type ApiListResponse<T> = {
@@ -164,11 +164,7 @@ export default function ArtisansSection() {
                           )}
 
                           {isVerified ? (
-                            <img
-                              src={getStaticAssetUrl("/verifier.png")}
-                              alt="Vérifié"
-                              className="absolute -bottom-1 left-8 h-5.75 w-10.25 object-contain"
-                            />
+                            <B3Badge className="absolute -bottom-1 left-8" />
                           ) : null}
                         </div>
 

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Briefcase, MapPin, Star } from "lucide-react";
-import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
+import B3Badge from "@/components/ui/b3-badge";
 import type { PublicArtisan } from "@/types/public-services";
 
 type ArtisanIdentityCardProps = {
@@ -31,11 +31,7 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
               </div>
             )}
             {identityVerified ? (
-              <img
-                src={getStaticAssetUrl("/verifier.png")}
-                alt="Badge B3"
-                className="absolute -bottom-1 -right-1 h-6 w-11 object-contain"
-              />
+              <B3Badge className="absolute -bottom-1 -right-1" />
             ) : null}
           </div>
 

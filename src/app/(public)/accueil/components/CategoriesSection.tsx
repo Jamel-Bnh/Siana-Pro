@@ -162,7 +162,7 @@ export default function CategoriesSection() {
             return (
               <Link
                 key={`${category.id}-${category.slug}`}
-                href={`/service-page?category_id=${category.id}`}
+                href={`/service-page?category_slug=${category.slug}`}
                 className="group"
               >
                 <motion.div

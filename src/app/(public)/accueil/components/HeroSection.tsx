@@ -20,17 +20,19 @@ export default function HeroSection() {
 
   const handleSearch = useCallback(() => {
     const params = new URLSearchParams();
+    const serviceQuery = service.trim();
+    const locationQuery = location.trim();
 
-    if (service.trim()) {
-      params.set("q", service.trim());
+    if (serviceQuery) {
+      params.set("q", serviceQuery);
     }
 
-    if (location.trim()) {
-      params.set("location", location.trim());
+    if (locationQuery) {
+      params.set("location", locationQuery);
     }
 
     const queryString = params.toString();
-    router.push(queryString ? `/artisans?${queryString}` : "/artisans");
+    router.push(queryString ? `/service-page?${queryString}` : "/service-page");
   }, [location, router, service]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

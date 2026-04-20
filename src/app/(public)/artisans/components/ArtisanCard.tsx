@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
+import B3Badge from "@/components/ui/b3-badge";
 
 interface ArtisanCardProps {
   id: number;
@@ -159,11 +159,7 @@ export default function ArtisanCard({
               )}
             </div>
             {/* Verified badge */}
-            <img
-              src={getStaticAssetUrl("/verifier.png")}
-              alt="Vérifié"
-              className="absolute -bottom-0.5 -right-0.5 h-5 w-5 object-contain"
-            />
+            <B3Badge className="absolute -bottom-0.5 -right-0.5" />
           </div>
         </div>
 
