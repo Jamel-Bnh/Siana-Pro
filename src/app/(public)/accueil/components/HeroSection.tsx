@@ -1,129 +1,127 @@
 "use client";
 
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  CreditCard,
+  MapPin,
+  Search,
+  ShieldCheck,
+  ThumbsUp,
+} from "lucide-react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getStaticBackgroundImage } from "@/lib/cloudinary-static-assets";
-import { apiClient } from "@/lib/api-client";
-import type { ApiListResponse, PublicArtisan } from "@/types/public-services";
 
 export default function HeroSection() {
   const router = useRouter();
   const [service, setService] = useState("");
   const [location, setLocation] = useState("tunis");
-  const [totalArtisans, setTotalArtisans] = useState(0);
-
-  // Fetch total artisans
-  useEffect(() => {
-    let mounted = true;
-    apiClient
-      .get<ApiListResponse<PublicArtisan>>("/api/public/artisans", { params: { limit: 1 } })
-      .then((res) => {
-        if (mounted) setTotalArtisans(res.data.total ?? 0);
-      })
-      .catch(() => {
-        if (mounted) setTotalArtisans(0);
-      });
-
-    return () => { mounted = false; };
-  }, []);
 
   const handleSearch = useCallback(() => {
     const params = new URLSearchParams();
 
-    // Add service (search query) if user typed something
-    if (service?.trim()) {
-      params.set("q", service.trim());        // 'q' is common for search term
+    if (service.trim()) {
+      params.set("q", service.trim());
     }
 
-    // Add location if it's not empty
-    if (location?.trim()) {
+    if (location.trim()) {
       params.set("location", location.trim());
     }
 
     const queryString = params.toString();
-    const url = queryString ? `/artisans?${queryString}` : "/artisans";
+    router.push(queryString ? `/artisans?${queryString}` : "/artisans");
+  }, [location, router, service]);
 
-    router.push(url);
-  }, [service, location, router]);
-
-  // Allow pressing Enter in the service input
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
       handleSearch();
     }
   };
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Background & Overlay (unchanged) */}
+    <section className="relative isolate overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: getStaticBackgroundImage("/accueil/homepage.png") }}
       />
-      <div className="absolute inset-0 bg-[#0f1c3d]/80" />
+      <div className="absolute inset-0 bg-[#091731]/82" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.18),transparent_50%)]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20 lg:pt-20 lg:pb-28 text-center">
-        {/* Badge, Title, Description unchanged... */}
+      <div className="relative mx-auto flex min-h-107.5 max-w-7xl flex-col items-center justify-center px-6 py-16 text-center lg:min-h-110 lg:px-10 lg:py-20">
+        <span className="mb-4 inline-flex items-center rounded-full border border-[#ff7a1a]/30 bg-[#ff7a1a]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#ff7a1a]">
+          N°1 EN TUNISIE
+        </span>
 
-        {/* ==================== IMPROVED SEARCH BAR ==================== */}
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-white rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-2xl border border-gray-100">
-            
-            {/* Service Search Input */}
-            <div className="flex items-center gap-3 flex-1 px-5 py-4">
-              <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                type="text"
-                placeholder="Quel service recherchez-vous ? (plomberie, électricité...)"
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-gray-700 placeholder:text-gray-400 text-base outline-none"
-              />
+        <h1 className="max-w-4xl text-4xl font-extrabold leading-[0.98] text-white sm:text-5xl lg:text-[64px] lg:leading-[0.95]">
+          <span className="block">Votre maison entre de</span>
+          <span className="mt-2 block text-[#ff6a00]">bonnes mains</span>
+        </h1>
+
+        <p className="mt-5 max-w-3xl text-[15px] leading-7 text-white/80 sm:text-[17px]">
+          Trouvez des artisans qualifiés et vérifiés pour tous vos besoins de maintenance à domicile en Tunisie. Plomberie, électricité, climatisation et plus.
+        </p>
+
+        <div className="mt-8 w-full max-w-4xl">
+          <div className="rounded-[18px] border border-white/50 bg-white p-1.5 shadow-[0_18px_40px_rgba(15,23,42,0.28)] backdrop-blur-sm">
+            <div className="flex flex-col gap-1.5 md:flex-row md:items-stretch">
+              <label className="flex flex-1 items-center gap-3 rounded-[14px] px-4 py-3.5 md:px-5">
+                <Search className="h-5 w-5 shrink-0 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Quel service recherchez-vous ?"
+                  value={service}
+                  onChange={(event) => setService(event.target.value)}
+                  onKeyDown={handleKeyDown}
+                  className="min-w-0 flex-1 bg-transparent text-[15px] text-slate-700 outline-none placeholder:text-slate-400"
+                />
+              </label>
+
+              <div className="hidden w-px self-stretch bg-slate-200/90 md:block" />
+
+              <div className="flex items-center gap-3 rounded-[14px] px-4 py-3.5 md:min-w-45 md:px-5">
+                <MapPin className="h-5 w-5 shrink-0 text-[#2563eb]" />
+                <Select value={location} onValueChange={setLocation}>
+                  <SelectTrigger className="h-auto w-full border-0 bg-transparent p-0 text-[15px] font-medium text-slate-900 shadow-none focus:ring-0">
+                    <SelectValue placeholder="Tunis" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="tunis">Tunis</SelectItem>
+                      <SelectItem value="sfax">Sfax</SelectItem>
+                      <SelectItem value="sousse">Sousse</SelectItem>
+                      <SelectItem value="hammamet">Hammamet</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSearch}
+                className="inline-flex items-center justify-center gap-2 rounded-[14px] bg-[#2563eb] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#1d4ed8] md:min-w-47.5"
+              >
+                Rechercher
+                <ArrowRight className="h-5 w-5" />
+              </button>
             </div>
-
-            {/* Divider */}
-            <div className="hidden sm:block w-px h-10 bg-gray-200 self-center" />
-
-            {/* Location Selector */}
-            <div className="flex items-center gap-3 px-5 py-4 min-w-45">
-              <svg className="w-5 h-5 text-blue-600 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
-              </svg>
-              <Select value={location} onValueChange={setLocation}>
-                <SelectTrigger className="w-full border-0 bg-transparent p-0 focus:ring-0 text-base">
-                  <SelectValue placeholder="Choisir une ville" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="tunis">Tunis</SelectItem>
-                    <SelectItem value="sfax">Sfax</SelectItem>
-                    <SelectItem value="sousse">Sousse</SelectItem>
-                    <SelectItem value="hammamet">Hammamet</SelectItem>
-                    {/* Add more cities as needed */}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Search Button */}
-            <button
-              type="button"
-              onClick={handleSearch}
-              className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold px-10 py-4 rounded-xl transition-all duration-200 flex items-center gap-2 text-base"
-            >
-              <span>Rechercher</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7-7 7" />
-              </svg>
-            </button>
           </div>
         </div>
 
-        {/* Trust badges unchanged */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[13px] font-medium text-white/80">
+          <span className="inline-flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#22c55e]" />
+            Artisans Vérifiés
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <ThumbsUp className="h-4 w-4 text-[#22c55e]" />
+            Satisfaction Garantie
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <CreditCard className="h-4 w-4 text-[#22c55e]" />
+            Prix Fixes
+          </span>
+        </div>
       </div>
     </section>
   );
