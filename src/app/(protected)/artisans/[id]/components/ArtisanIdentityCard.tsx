@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Briefcase, MapPin, Star } from "lucide-react";
+import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 import type { PublicArtisan } from "@/types/public-services";
 
 type ArtisanIdentityCardProps = {
@@ -29,11 +30,13 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
                 {name.slice(0, 1).toUpperCase()}
               </div>
             )}
-            <span className={`absolute bottom-1 right-0 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-white ${
-              identityVerified ? "bg-[#17c964]" : "bg-[#98a2b3]"
-            }`}>
-              ✓
-            </span>
+            {identityVerified ? (
+              <img
+                src={getStaticAssetUrl("/verifier.png")}
+                alt="Badge B3"
+                className="absolute -bottom-1 -right-1 h-6 w-11 object-contain"
+              />
+            ) : null}
           </div>
 
           <div className="min-w-0">
@@ -63,10 +66,10 @@ export default function ArtisanIdentityCard({ artisan, tags }: ArtisanIdentityCa
 
         <span className={`inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold ${
           identityVerified
-            ? "border border-[#b8cffb] bg-[#eaf2ff] text-[#1f4fbf]"
+            ? "border border-[#b8ffd0] bg-[#e9fceb] text-[#16a34a]"
             : "border border-[#d0d5dd] bg-[#f2f4f7] text-[#667085]"
         }`}>
-          {identityVerified ? "Verifie" : "En verification"}
+          {identityVerified ? "B3" : "En verification"}
         </span>
       </div>
 
