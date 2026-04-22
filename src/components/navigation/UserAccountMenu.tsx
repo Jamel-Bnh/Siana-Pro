@@ -5,52 +5,27 @@ import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, InfoIcon, LogOut } from "lucide-react";
+import { ArrowLeftRight, Bell, InfoIcon, LogOut } from "lucide-react";
 
 import { ESPACE_ARTISAN_NAV_ITEMS } from "@/app/(protected)/espace-artisan/layout/components/EspaceArtisanSidebar";
 import { ESPACE_CLIENT_NAV_ITEMS } from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
 import { logoutAndRedirect } from "@/app/(auth)/actions";
-import { useSessionUser } from "@/components/auth/SessionUserProvider";
+import {
+  useAccountMode,
+  useSetAccountMode,
+  useSessionUser,
+} from "@/components/auth/SessionUserProvider";
 import {
   getUserAvatarFallbackUrl,
   getUserAvatarUrl,
   getUserDisplayName,
   getUserSubtitle,
 } from "@/lib/user-display";
-import type { SessionUser } from "@/types/auth";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
+import { isPartnerUser } from "@/lib/account-mode";
 
-const staticMenuItems = [
-  { href: "/a-propos", label: "À propos", icon: InfoIcon },
-] as const;
-
-function roleNameFromUser(user: SessionUser | null) {
-  if (!user) {
-    return "";
-  }
-
-  if (typeof user.role === "string") {
-    return user.role.trim().toLowerCase();
-  }
-
-  if (user.role && typeof user.role === "object" && user.role.name) {
-    return user.role.name.trim().toLowerCase();
-  }
-
-  const fallback = user.userType ?? user.type ?? "";
-  return fallback.trim().toLowerCase();
-}
-
-function isPartnerUser(user: SessionUser | null) {
-  const role = roleNameFromUser(user);
-  return (
-    role === "partner" ||
-    role === "artisan" ||
-    role === "provider" ||
-    role === "pro"
-  );
-}
+const staticMenuItems = [{ href: "/a-propos", label: "À propos", icon: InfoIcon }] as const;
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -72,8 +47,30 @@ function LogoutButton() {
   );
 }
 
+function AccessModeToggle({
+  mode,
+  onToggle,
+}: {
+  mode: "client" | "artisan";
+  onToggle: () => void;
+}) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      onClick={onToggle}
+      className="h-11 w-full justify-start gap-3 rounded-xl border-[#D9E1F1] bg-[#F8FAFD] px-4 text-left text-sm font-semibold text-[#35528c] shadow-none transition hover:border-[#C4D1E8] hover:bg-[#EEF4FF] hover:text-[#26427a]"
+    >
+      <ArrowLeftRight className="size-4" />
+      <span>{mode === "artisan" ? "Passer en mode client" : "Passer en mode artisan"}</span>
+    </Button>
+  );
+}
+
 export default function UserAccountMenu({ className }: { className?: string }) {
   const user = useSessionUser();
+  const accountMode = useAccountMode();
+  const setAccountMode = useSetAccountMode();
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -120,10 +117,12 @@ export default function UserAccountMenu({ className }: { className?: string }) {
 
   const displayName = getUserDisplayName(user);
   const subtitle = getUserSubtitle(user);
-  const roleMenuItems = isPartnerUser(user)
-    ? ESPACE_ARTISAN_NAV_ITEMS
-    : ESPACE_CLIENT_NAV_ITEMS;
+  const activeMode = isPartnerUser(user)
+    ? accountMode ?? "artisan"
+    : "client";
+  const roleMenuItems = activeMode === "artisan" ? ESPACE_ARTISAN_NAV_ITEMS : ESPACE_CLIENT_NAV_ITEMS;
   const menuItems = [...roleMenuItems, ...staticMenuItems];
+  const canSwitchModes = isPartnerUser(user) && Boolean(setAccountMode);
 
   return (
     <div
@@ -182,7 +181,18 @@ export default function UserAccountMenu({ className }: { className?: string }) {
           role="menu"
           className="absolute right-32 top-full z-50 mt-3 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.18)]"
         >
-          <div className=" space-y-1">
+          <div className="space-y-2">
+            {canSwitchModes ? (
+              <AccessModeToggle
+                mode={activeMode}
+                onToggle={() => {
+                  setAccountMode?.((current) =>
+                    current === "artisan" ? "client" : "artisan",
+                  );
+                }}
+              />
+            ) : null}
+
             {menuItems.map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}

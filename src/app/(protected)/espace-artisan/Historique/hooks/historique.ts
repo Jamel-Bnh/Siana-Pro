@@ -62,7 +62,7 @@ export function useArtisanHistorique() {
       );
     } catch (loadError) {
       setOrders([]);
-      setError(toErrorMessage(loadError, "Impossible de charger l'historique."));
+      setError(toErrorMessage(loadError, "Impossible de charger l'historique.")); 
     } finally {
       setLoading(false);
     }
