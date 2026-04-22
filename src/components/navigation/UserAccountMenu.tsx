@@ -25,7 +25,9 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { isPartnerUser } from "@/lib/account-mode";
 
-const staticMenuItems = [{ href: "/a-propos", label: "À propos", icon: InfoIcon }] as const;
+const staticMenuItems = [
+  { href: "/a-propos", label: "À propos", icon: InfoIcon },
+] as const;
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -62,7 +64,11 @@ function AccessModeToggle({
       className="h-11 w-full justify-start gap-3 rounded-xl border-[#D9E1F1] bg-[#F8FAFD] px-4 text-left text-sm font-semibold text-[#35528c] shadow-none transition hover:border-[#C4D1E8] hover:bg-[#EEF4FF] hover:text-[#26427a]"
     >
       <ArrowLeftRight className="size-4" />
-      <span>{mode === "artisan" ? "Passer en mode client" : "Passer en mode artisan"}</span>
+      <span>
+        {mode === "artisan"
+          ? "Passer en mode client"
+          : "Passer en mode artisan"}
+      </span>
     </Button>
   );
 }
@@ -118,9 +124,12 @@ export default function UserAccountMenu({ className }: { className?: string }) {
   const displayName = getUserDisplayName(user);
   const subtitle = getUserSubtitle(user);
   const activeMode = isPartnerUser(user)
-    ? accountMode ?? "artisan"
+    ? (accountMode ?? "artisan")
     : "client";
-  const roleMenuItems = activeMode === "artisan" ? ESPACE_ARTISAN_NAV_ITEMS : ESPACE_CLIENT_NAV_ITEMS;
+  const roleMenuItems =
+    activeMode === "artisan"
+      ? ESPACE_ARTISAN_NAV_ITEMS
+      : ESPACE_CLIENT_NAV_ITEMS;
   const menuItems = [...roleMenuItems, ...staticMenuItems];
   const canSwitchModes = isPartnerUser(user) && Boolean(setAccountMode);
 

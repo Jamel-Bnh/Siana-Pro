@@ -18,13 +18,13 @@ import {
 } from "@/lib/account-mode";
 
 const SessionUserContext = createContext<SessionUser | null>(null);
-const SessionUserSetterContext = createContext<
-  Dispatch<SetStateAction<SessionUser | null>> | null
->(null);
+const SessionUserSetterContext = createContext<Dispatch<
+  SetStateAction<SessionUser | null>
+> | null>(null);
 const AccountModeContext = createContext<AccountMode | null>(null);
-const AccountModeSetterContext = createContext<
-  Dispatch<SetStateAction<AccountMode>> | null
->(null);
+const AccountModeSetterContext = createContext<Dispatch<
+  SetStateAction<AccountMode>
+> | null>(null);
 
 export function SessionUserProvider({
   user,
@@ -77,15 +77,15 @@ export function SessionUserProvider({
       return;
     }
 
-    if (accountMode === "artisan" && getDefaultAccountMode(user) !== "artisan") {
+    if (
+      accountMode === "artisan" &&
+      getDefaultAccountMode(user) !== "artisan"
+    ) {
       setAccountMode("client");
       return;
     }
 
-    window.localStorage.setItem(
-      getAccountModeStorageKey(user.id),
-      accountMode,
-    );
+    window.localStorage.setItem(getAccountModeStorageKey(user.id), accountMode);
   }, [accountMode, user]);
 
   return (
