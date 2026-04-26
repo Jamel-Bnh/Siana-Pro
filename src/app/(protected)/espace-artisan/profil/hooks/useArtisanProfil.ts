@@ -1,18 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
-import type { PartnerDashboardData, PartnerDashboardSummary, PartnerDashboardVerificationStatus } from "@/types/partner-dashboard";
+import type {
+  PartnerDashboardData,
+  PartnerDashboardSummary,
+  PartnerDashboardVerificationStatus,
+} from "@/types/partner-dashboard";
 
 type PartnerProfile = {
   id: number;
   partner_id: number;
   category_id: number;
-  category?: {
-    id: number;
-    name: string;
-  } | null;
+  category?: { id: number; name: string } | null;
   base_price: number;
   description: string;
   tags: string[];
@@ -42,10 +43,7 @@ type PartnerReview = {
   comment?: string;
   status: string;
   created_at: number;
-  client?: {
-    id: number;
-    username: string;
-  };
+  client?: { id: number; username: string };
 };
 
 type CurrentUser = {
@@ -55,142 +53,112 @@ type CurrentUser = {
   avatar?: string;
 };
 
-type PartnerProfileResponse = {
-  status: string;
-  data: {
-    profile: PartnerProfile | null;
-    pricing: PartnerPricing[];
-  };
+type ProfilData = {
+  profile: PartnerProfile | null;
+  pricing: PartnerPricing[];
+  viewer: CurrentUser | null;
+  summary: PartnerDashboardSummary | null;
+  verificationStatus: PartnerDashboardVerificationStatus | "pending";
+  reviews: PartnerReview[];
 };
 
-type PartnerDashboardResponse = {
-  status: string;
-  data: PartnerDashboardData;
-};
+const QUERY_KEY = ["artisan-profil"] as const;
 
-type CurrentUserResponse = {
-  status: string;
-  user: CurrentUser;
-};
+async function fetchProfil(): Promise<ProfilData> {
+  const [profileResult, viewerResult, dashboardResult] =
+    await Promise.allSettled([
+      apiClient.get<{
+        status: string;
+        data: { profile: PartnerProfile | null; pricing: PartnerPricing[] };
+      }>("/api/partner/profil"),
+      apiClient.get<{ status: string; user: CurrentUser }>("/api/user/"),
+      apiClient.get<{ status: string; data: PartnerDashboardData }>(
+        "/api/partner/dashboard",
+      ),
+    ]);
 
-type ListResponse<T> = {
-  status: string;
-  data: T[];
-};
+  const hadSuccess =
+    profileResult.status === "fulfilled" ||
+    viewerResult.status === "fulfilled" ||
+    dashboardResult.status === "fulfilled";
 
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message?: unknown }).message || fallback);
+  if (!hadSuccess) {
+    throw new Error("Impossible de charger votre profil.");
   }
 
-  return fallback;
+  const profile =
+    profileResult.status === "fulfilled"
+      ? (profileResult.value.data.data?.profile ?? null)
+      : null;
+
+  const pricing =
+    profileResult.status === "fulfilled"
+      ? (profileResult.value.data.data?.pricing ?? [])
+      : [];
+
+  const viewer =
+    viewerResult.status === "fulfilled"
+      ? (viewerResult.value.data.user ?? null)
+      : null;
+
+  const summary =
+    dashboardResult.status === "fulfilled"
+      ? (dashboardResult.value.data.data?.summary ?? null)
+      : null;
+
+  const verificationStatus =
+    dashboardResult.status === "fulfilled"
+      ? (dashboardResult.value.data.data?.verification_status ?? "pending")
+      : "pending";
+
+  const partnerId = profile?.partner_id || viewer?.id || 0;
+
+  let reviews: PartnerReview[] = [];
+  if (partnerId > 0) {
+    try {
+      const res = await apiClient.get<{
+        status: string;
+        data: PartnerReview[];
+      }>(`/api/public/reviews/artisan/${partnerId}`);
+      reviews = res.data.data ?? [];
+    } catch {
+      reviews = [];
+    }
+  }
+
+  return { profile, pricing, viewer, summary, verificationStatus, reviews };
 }
 
 export function useArtisanProfil() {
-  const [profile, setProfile] = useState<PartnerProfile | null>(null);
-  const [pricing, setPricing] = useState<PartnerPricing[]>([]);
-  const [viewer, setViewer] = useState<CurrentUser | null>(null);
-  const [summary, setSummary] = useState<PartnerDashboardSummary | null>(null);
-  const [verificationStatus, setVerificationStatus] = useState<PartnerDashboardVerificationStatus | "pending">("pending");
-  const [reviews, setReviews] = useState<PartnerReview[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data,
+    isLoading: loading,
+    error: queryError,
+    refetch: reload,
+  } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchProfil,
+  });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const pricing = data?.pricing ?? [];
+  const profile = data?.profile ?? null;
 
-    try {
-      const [profileResult, viewerResult, dashboardResult] = await Promise.allSettled([
-        apiClient.get<PartnerProfileResponse>("/api/partner/profil"),
-        apiClient.get<CurrentUserResponse>("/api/user/"),
-        apiClient.get<PartnerDashboardResponse>("/api/partner/dashboard"),
-      ]);
-
-      let hadSuccess = false;
-      let partnerId = 0;
-
-      if (profileResult.status === "fulfilled") {
-        hadSuccess = true;
-        const nextProfile = profileResult.value.data.data?.profile ?? null;
-        setProfile(nextProfile);
-        setPricing(profileResult.value.data.data?.pricing ?? []);
-        partnerId = nextProfile?.partner_id || 0;
-      } else {
-        setProfile(null);
-        setPricing([]);
-      }
-
-      if (viewerResult.status === "fulfilled") {
-        hadSuccess = true;
-        const user = viewerResult.value.data.user ?? null;
-        setViewer(user);
-        if (!partnerId) {
-          partnerId = user?.id || 0;
-        }
-      } else {
-        setViewer(null);
-      }
-
-      if (dashboardResult.status === "fulfilled") {
-        hadSuccess = true;
-        setSummary(dashboardResult.value.data.data?.summary ?? null);
-        setVerificationStatus(dashboardResult.value.data.data?.verification_status || "pending");
-      } else {
-        setSummary(null);
-        setVerificationStatus("pending");
-      }
-
-      if (!hadSuccess) {
-        throw new Error("Impossible de charger votre profil.");
-      }
-
-      if (partnerId > 0) {
-        try {
-          const reviewsResponse = await apiClient.get<ListResponse<PartnerReview>>(`/api/public/reviews/artisan/${partnerId}`);
-          setReviews(reviewsResponse.data.data ?? []);
-        } catch {
-          setReviews([]);
-        }
-      } else {
-        setReviews([]);
-      }
-    } catch (loadError) {
-      setProfile(null);
-      setPricing([]);
-      setViewer(null);
-      setSummary(null);
-      setVerificationStatus("pending");
-      setReviews([]);
-      setError(toErrorMessage(loadError, "Impossible de charger votre profil."));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const highlightedPrice = useMemo(() => {
-    const hourly = pricing.find((item) => item.type === "hour");
-    if (hourly && hourly.amount > 0) {
-      return hourly.amount;
-    }
-
-    return profile?.base_price || 0;
-  }, [pricing, profile?.base_price]);
+  const hourly = pricing.find((item) => item.type === "hour");
+  const highlightedPrice =
+    hourly && hourly.amount > 0 ? hourly.amount : (profile?.base_price ?? 0);
 
   return {
     profile,
     pricing,
     highlightedPrice,
-    viewer,
-    summary,
-    verificationStatus,
-    reviews,
+    viewer: data?.viewer ?? null,
+    summary: data?.summary ?? null,
+    verificationStatus: data?.verificationStatus ?? "pending",
+    reviews: data?.reviews ?? [],
     loading,
-    error,
-    reload: load,
+    error: queryError
+      ? ((queryError as Error).message ?? "Impossible de charger votre profil.")
+      : null,
+    reload,
   };
 }

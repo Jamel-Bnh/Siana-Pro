@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
 import type { ReservationOrder } from "@/types/orders";
@@ -14,50 +14,36 @@ type OrdersResponse = {
   };
 };
 
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message?: unknown }).message || fallback);
-  }
+const QUERY_KEY = ["artisan-portfeuil"] as const;
 
-  return fallback;
+async function fetchPortfeuil() {
+  const response = await apiClient.get<OrdersResponse>(
+    "/api/partner/portfeuil",
+  );
+  return response.data.data;
 }
 
 export function useArtisanPortfeuil() {
-  const [walletData, setWalletData] = useState<OrdersResponse["data"] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await apiClient.get<OrdersResponse>("/api/partner/portfeuil");
-      setWalletData(response.data.data ?? null);
-    } catch (loadError) {
-      setWalletData(null);
-      setError(toErrorMessage(loadError, "Impossible de charger le portfeuil."));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const wallet = useMemo(() => {
-    return {
-      available: walletData?.available_balance || 0,
-      waiting: walletData?.pending_balance || 0,
-      transactions: walletData?.transactions || [],
-    };
-  }, [walletData]);
+  const {
+    data,
+    isLoading: loading,
+    error: queryError,
+    refetch: reload,
+  } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchPortfeuil,
+  });
 
   return {
-    wallet,
+    wallet: {
+      available: data?.available_balance ?? 0,
+      waiting: data?.pending_balance ?? 0,
+      transactions: data?.transactions ?? [],
+    },
     loading,
-    error,
-    reload: load,
+    error: queryError
+      ? ((queryError as Error).message ?? "Impossible de charger le portfeuil.")
+      : null,
+    reload,
   };
 }

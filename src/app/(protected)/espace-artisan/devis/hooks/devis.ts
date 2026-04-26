@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
 import type { ReservationOrder } from "@/types/orders";
@@ -8,159 +9,160 @@ import type { ReservationOrder } from "@/types/orders";
 export type QuoteTabKey = "new" | "editing" | "eliminated";
 
 export type QuoteOfferInput = {
-	price: number;
-	message: string;
-	scheduledAt?: number;
+  price: number;
+  message: string;
+  scheduledAt?: number;
 };
 
 type PartnerOrdersResponse = {
-	status: string;
-	data: ReservationOrder[];
+  status: string;
+  data: ReservationOrder[];
 };
 
-function toErrorMessage(error: unknown, fallback: string) {
-	if (error && typeof error === "object" && "message" in error) {
-		return String((error as { message?: unknown }).message || fallback);
-	}
-
-	return fallback;
-}
+const QUERY_KEY = ["partner-quotes"] as const;
 
 function isEliminated(order: ReservationOrder) {
-	return order.status === "cancelled" || order.quote_status === "rejected";
+  return order.status === "cancelled" || order.quote_status === "rejected";
 }
 
 function isEditing(order: ReservationOrder) {
-	return order.quote_status === "offered" || order.status === "in_progress";
+  return order.quote_status === "offered" || order.status === "in_progress";
 }
 
 function isNewQuote(order: ReservationOrder) {
-	return !isEliminated(order) && !isEditing(order);
+  return !isEliminated(order) && !isEditing(order);
+}
+
+async function fetchPartnerOrders(): Promise<ReservationOrder[]> {
+  const response = await apiClient.get<PartnerOrdersResponse>(
+    "/api/partner/orders",
+    {
+      params: { flow_type: "quote" },
+    },
+  );
+
+  return [...(response.data.data ?? [])].sort(
+    (left, right) => right.created_at - left.created_at,
+  );
 }
 
 export function usePartnerQuotes() {
-	const [orders, setOrders] = useState<ReservationOrder[]>([]);
-	const [activeTab, setActiveTab] = useState<QuoteTabKey>("new");
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
-	const [sendingOfferId, setSendingOfferId] = useState<number | null>(null);
-	const [rejectingOrderId, setRejectingOrderId] = useState<number | null>(null);
+  const queryClient = useQueryClient();
+  const [activeTab, setActiveTab] = useState<QuoteTabKey>("new");
 
-	const load = useCallback(async () => {
-		setLoading(true);
-		setError(null);
+  const {
+    data: orders = [],
+    isLoading: loading,
+    error: queryError,
+    refetch: reload,
+  } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchPartnerOrders,
+  });
 
-		try {
-			const response = await apiClient.get<PartnerOrdersResponse>("/api/partner/orders", {
-				params: { flow_type: "quote" },
-			});
+  const error = queryError
+    ? ((queryError as Error).message ?? "Impossible de charger les devis.")
+    : null;
 
-			const nextOrders = [...(response.data.data ?? [])].sort(
-				(left, right) => right.created_at - left.created_at,
-			);
+  const sendOfferMutation = useMutation({
+    mutationFn: async ({
+      order,
+      offer,
+    }: {
+      order: ReservationOrder;
+      offer: QuoteOfferInput;
+    }) => {
+      await apiClient.put(`/api/partner/orders/${order.id}/quote-offer`, {
+        body: {
+          price: offer.price,
+          message: offer.message,
+          scheduled_at:
+            offer.scheduledAt && offer.scheduledAt > 0
+              ? offer.scheduledAt
+              : order.scheduled_at && order.scheduled_at > 0
+                ? order.scheduled_at
+                : Math.floor(Date.now() / 1000) + 86400,
+        },
+      });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      setActiveTab("editing");
+    },
+  });
 
-			setOrders(nextOrders);
-		} catch (loadError) {
-			setOrders([]);
-			setError(toErrorMessage(loadError, "Impossible de charger les devis."));
-		} finally {
-			setLoading(false);
-		}
-	}, []);
+  const rejectMutation = useMutation({
+    mutationFn: async ({
+      orderId,
+      message,
+    }: {
+      orderId: number;
+      message?: string;
+    }) => {
+      await apiClient.put(`/api/partner/orders/${orderId}/quote-reject`, {
+        body: {
+          message:
+            message?.trim() ||
+            "Demande refusee pour le moment. N'hesitez pas a soumettre un nouveau devis avec plus de details.",
+        },
+      });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      setActiveTab("eliminated");
+    },
+  });
 
-	useEffect(() => {
-		void load();
-	}, [load]);
+  const sections = useMemo(
+    () => ({
+      new: orders.filter(isNewQuote),
+      editing: orders.filter(isEditing),
+      eliminated: orders.filter(isEliminated),
+    }),
+    [orders],
+  );
 
-	const sections = useMemo(() => {
-		const next = orders.filter(isNewQuote);
-		const editing = orders.filter(isEditing);
-		const eliminated = orders.filter(isEliminated);
+  const counts = useMemo(
+    () => ({
+      new: sections.new.length,
+      editing: sections.editing.length,
+      eliminated: sections.eliminated.length,
+    }),
+    [sections],
+  );
 
-		return {
-			new: next,
-			editing,
-			eliminated,
-		};
-	}, [orders]);
+  const sendQuickOffer = useCallback(
+    (order: ReservationOrder, offer: QuoteOfferInput) =>
+      sendOfferMutation.mutateAsync({ order, offer }),
+    [sendOfferMutation],
+  );
 
-	const counts = useMemo(
-		() => ({
-			new: sections.new.length,
-			editing: sections.editing.length,
-			eliminated: sections.eliminated.length,
-		}),
-		[sections],
-	);
+  const rejectQuote = useCallback(
+    (orderId: number, message?: string) =>
+      rejectMutation.mutateAsync({ orderId, message }),
+    [rejectMutation],
+  );
 
-	const displayedQuotes = sections[activeTab];
+  const mutationError =
+    sendOfferMutation.error || rejectMutation.error
+      ? ((sendOfferMutation.error || rejectMutation.error) as Error).message
+      : null;
 
-	const sendQuickOffer = useCallback(
-		async (order: ReservationOrder, offer: QuoteOfferInput) => {
-			setSendingOfferId(order.id);
-			setError(null);
-
-			try {
-				await apiClient.put(`/api/partner/orders/${order.id}/quote-offer`, {
-					body: {
-						price: offer.price,
-						message: offer.message,
-						scheduled_at:
-							offer.scheduledAt && offer.scheduledAt > 0
-								? offer.scheduledAt
-								: order.scheduled_at && order.scheduled_at > 0
-									? order.scheduled_at
-									: Math.floor(Date.now() / 1000) + 86400,
-					},
-				});
-
-				await load();
-				setActiveTab("editing");
-			} catch (offerError) {
-				setError(toErrorMessage(offerError, "Impossible d'envoyer l'offre."));
-			} finally {
-				setSendingOfferId(null);
-			}
-		},
-		[load],
-	);
-
-	const rejectQuote = useCallback(
-		async (orderId: number, message?: string) => {
-			setRejectingOrderId(orderId);
-			setError(null);
-
-			try {
-				await apiClient.put(`/api/partner/orders/${orderId}/quote-reject`, {
-					body: {
-						message:
-							message?.trim() ||
-							"Demande refusee pour le moment. N'hesitez pas a soumettre un nouveau devis avec plus de details.",
-					},
-				});
-
-				await load();
-				setActiveTab("eliminated");
-			} catch (rejectError) {
-				setError(toErrorMessage(rejectError, "Impossible de refuser le devis."));
-			} finally {
-				setRejectingOrderId(null);
-			}
-		},
-		[load],
-	);
-
-	return {
-		activeTab,
-		setActiveTab,
-		loading,
-		error,
-		counts,
-		displayedQuotes,
-		sendingOfferId,
-		rejectingOrderId,
-		sendQuickOffer,
-		rejectQuote,
-		reload: load,
-	};
+  return {
+    activeTab,
+    setActiveTab,
+    loading,
+    error: error ?? mutationError,
+    counts,
+    displayedQuotes: sections[activeTab],
+    sendingOfferId: sendOfferMutation.isPending
+      ? (sendOfferMutation.variables?.order.id ?? null)
+      : null,
+    rejectingOrderId: rejectMutation.isPending
+      ? (rejectMutation.variables?.orderId ?? null)
+      : null,
+    sendQuickOffer,
+    rejectQuote,
+    reload,
+  };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 
 export type ChartData = {
@@ -37,37 +37,40 @@ export type StatistiqueResponseData = {
   top_services: TopService[];
 };
 
+type StatistiqueApiResponse = {
+  status: string;
+  data: StatistiqueResponseData;
+};
+
+export const artisanStatistiqueKeys = {
+  all: ["artisanStatistique"] as const,
+  detail: () => [...artisanStatistiqueKeys.all, "detail"] as const,
+};
+
 export function useArtisanStatistique() {
-  const [data, setData] = useState<StatistiqueResponseData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const query = useQuery({
+    queryKey: artisanStatistiqueKeys.detail(),
+    queryFn: () =>
+      apiClient.get<StatistiqueApiResponse>("/api/partner/statistique"),
+    select: (res) => res.data.data,
+  });
 
-    try {
-      const response = await apiClient.get<any>("/api/partner/statistique");
-      setData(response.data.data);
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Erreur lors du chargement des statistiques",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const reload = () => {
+    void queryClient.invalidateQueries({
+      queryKey: artisanStatistiqueKeys.all,
+    });
+  };
 
   return {
-    data,
-    loading,
-    error,
-    reload: load,
+    data: query.data ?? null,
+    loading: query.isLoading,
+    error: query.isError
+      ? query.error instanceof Error
+        ? query.error.message
+        : "Erreur lors du chargement des statistiques"
+      : null,
+    reload,
   };
 }

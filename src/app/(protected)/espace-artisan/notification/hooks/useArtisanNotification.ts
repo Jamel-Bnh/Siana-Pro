@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
 
@@ -20,70 +20,78 @@ type NotificationsResponse = {
 
 type UnreadResponse = {
   status: string;
-  data: {
-    unread_count: number;
-  };
+  data: { unread_count: number };
 };
 
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message?: unknown }).message || fallback);
-  }
+const NOTIFICATIONS_KEY = ["artisan-notifications"] as const;
+const UNREAD_COUNT_KEY = ["artisan-notifications-unread"] as const;
 
-  return fallback;
+async function fetchNotifications(): Promise<NotificationItem[]> {
+  const res = await apiClient.get<NotificationsResponse>(
+    "/api/partner/notification",
+  );
+  return res.data.data ?? [];
+}
+
+async function fetchUnreadCount(): Promise<number> {
+  const res = await apiClient.get<UnreadResponse>(
+    "/api/partner/notification/unread-count",
+  );
+  return res.data.data?.unread_count ?? 0;
 }
 
 export function useArtisanNotification() {
-  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const {
+    data: notifications = [],
+    isLoading: notificationsLoading,
+    error: notificationsError,
+    refetch,
+  } = useQuery({
+    queryKey: NOTIFICATIONS_KEY,
+    queryFn: fetchNotifications,
+  });
 
-    try {
-      const [notificationsResponse, unreadResponse] = await Promise.all([
-        apiClient.get<NotificationsResponse>("/api/partner/notification"),
-        apiClient.get<UnreadResponse>("/api/partner/notification/unread-count"),
-      ]);
+  const { data: unreadCount = 0, isLoading: unreadLoading } = useQuery({
+    queryKey: UNREAD_COUNT_KEY,
+    queryFn: fetchUnreadCount,
+  });
 
-      setNotifications(notificationsResponse.data.data ?? []);
-      setUnreadCount(unreadResponse.data.data?.unread_count || 0);
-    } catch (loadError) {
-      setNotifications([]);
-      setUnreadCount(0);
-      setError(toErrorMessage(loadError, "Impossible de charger les notifications."));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const markAsRead = useCallback(
-    async (notificationId: string) => {
-      await apiClient.patch(`/api/partner/notification/${notificationId}/read`, { body: {} });
-      await load();
+  const markAsReadMutation = useMutation({
+    mutationFn: (notificationId: string) =>
+      apiClient.patch(`/api/partner/notification/${notificationId}/read`, {
+        body: {},
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
+      queryClient.invalidateQueries({ queryKey: UNREAD_COUNT_KEY });
     },
-    [load],
-  );
+  });
 
-  const markAllAsRead = useCallback(async () => {
-    await apiClient.patch("/api/partner/notification/read-all", { body: {} });
-    await load();
-  }, [load]);
+  const markAllAsReadMutation = useMutation({
+    mutationFn: () =>
+      apiClient.patch("/api/partner/notification/read-all", { body: {} }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY });
+      queryClient.invalidateQueries({ queryKey: UNREAD_COUNT_KEY });
+    },
+  });
 
   return {
     notifications,
     unreadCount,
-    loading,
-    error,
-    markAsRead,
-    markAllAsRead,
-    reload: load,
+    loading: notificationsLoading || unreadLoading,
+    error: notificationsError
+      ? ((notificationsError as Error).message ??
+        "Impossible de charger les notifications.")
+      : null,
+    markAsRead: markAsReadMutation.isPending
+      ? undefined
+      : (id: string) => markAsReadMutation.mutate(id),
+    markAllAsRead: markAllAsReadMutation.isPending
+      ? undefined
+      : () => markAllAsReadMutation.mutate(),
+    reload: refetch,
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { apiClient } from "@/lib/api-client";
 import type { ReservationOrder } from "@/types/orders";
@@ -22,72 +22,51 @@ type OrdersResponse = {
   };
 };
 
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message?: unknown }).message || fallback);
-  }
+const DEFAULT_SUMMARY: HistoriqueSummary = {
+  total_earned_30d: 0,
+  earned_trend: 0,
+  completed_missions: 0,
+  success_rate: 100,
+  pending_amount: 0,
+  open_invoices_count: 0,
+};
 
-  return fallback;
+const QUERY_KEY = ["artisan-historique"] as const;
+
+async function fetchHistorique() {
+  const response = await apiClient.get<OrdersResponse>(
+    "/api/partner/historique",
+  );
+  return response.data.data;
 }
 
 export function useArtisanHistorique() {
-  const [orders, setOrders] = useState<ReservationOrder[]>([]);
-  const [summary, setSummary] = useState<HistoriqueSummary>({
-    total_earned_30d: 0,
-    earned_trend: 0,
-    completed_missions: 0,
-    success_rate: 100,
-    pending_amount: 0,
-    open_invoices_count: 0,
+  const {
+    data,
+    isLoading: loading,
+    error: queryError,
+    refetch: reload,
+  } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchHistorique,
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await apiClient.get<OrdersResponse>("/api/partner/historique");
-      setOrders(response.data.data.history ?? []);
-      setSummary(
-        response.data.data.summary ?? {
-          total_earned_30d: 0,
-          earned_trend: 0,
-          completed_missions: 0,
-          success_rate: 100,
-          pending_amount: 0,
-          open_invoices_count: 0,
-        },
-      );
-    } catch (loadError) {
-      setOrders([]);
-      setError(toErrorMessage(loadError, "Impossible de charger l'historique.")); 
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const historyRows = useMemo(() => {
-    return orders
-      .filter(
-        (order) =>
-          order.status === "completed" ||
-          order.status === "cancelled" ||
-          order.quote_status === "rejected",
-      )
-      .sort((left, right) => right.updated_at - left.updated_at);
-  }, [orders]);
+  const historyRows = (data?.history ?? [])
+    .filter(
+      (order) =>
+        order.status === "completed" ||
+        order.status === "cancelled" ||
+        order.quote_status === "rejected",
+    )
+    .sort((left, right) => right.updated_at - left.updated_at);
 
   return {
     historyRows,
-    summary,
+    summary: data?.summary ?? DEFAULT_SUMMARY,
     loading,
-    error,
-    reload: load,
+    error: queryError
+      ? ((queryError as Error).message ?? "Impossible de charger l'historique.")
+      : null,
+    reload,
   };
 }

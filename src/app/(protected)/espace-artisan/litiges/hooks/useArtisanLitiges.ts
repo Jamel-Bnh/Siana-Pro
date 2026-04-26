@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 
 export type LitigeMessage = {
@@ -46,26 +46,31 @@ export type LitigeData = {
   };
 };
 
+const QUERY_KEY = ["artisan-litiges"] as const;
+
+async function fetchLitiges(): Promise<LitigeData> {
+  const res = await apiClient.get<{ status: string; data: LitigeData }>(
+    "/api/partner/litiges",
+  );
+  return res.data.data;
+}
+
 export function useArtisanLitiges() {
-  const [data, setData] = useState<LitigeData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data = null,
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchLitiges,
+  });
 
-  useEffect(() => {
-    const fetchLitiges = async () => {
-      try {
-        setLoading(true);
-        const res = await apiClient.get<{ status: string; data: LitigeData }>("/api/partner/litiges");
-        setData(res.data.data);
-      } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : "Erreur lors du chargement des litiges");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchLitiges();
-  }, []);
-
-  return { data, loading, error };
+  return {
+    data,
+    loading,
+    error: queryError
+      ? ((queryError as Error).message ??
+        "Erreur lors du chargement des litiges")
+      : null,
+  };
 }
