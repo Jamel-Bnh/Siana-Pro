@@ -44,7 +44,7 @@ export default function HowItWorksSection() {
                 className={`w-14 h-14 rounded-full font-bold text-xl flex items-center justify-center mx-auto mb-5 ${
                   step.number === 1
                     ? "bg-blue-600 text-white border-[3px] border-white shadow-[0_0_0_2px_#e5e7eb]"
-                    : "bg-white text-blue-600 border-2 border-blue-100"
+                    : "bg-white text-blue-600 border-2 border-blue-100 hover:bg-blue-600 hover:text-white"
                 }`}
               >
                 {step.number}

@@ -25,7 +25,7 @@ export function useServicesCatalog() {
   const searchParams = useSearchParams();
 
   const [categories, setCategories] = useState<PublicCategory[]>([]);
-  const [searchValue, setSearchValue] = useState("");
+  const [searchValue, setSearchValue] = useState(() => searchParams.get("q")?.trim() || "");
   const [selectedCategory, setSelectedCategory] = useState<string | "all">("all");
   const [loading, setLoading] = useState(true);
 

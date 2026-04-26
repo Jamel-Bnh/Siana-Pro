@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { MapPin, Star } from "lucide-react";
+import B3Badge from "@/components/ui/b3-badge";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
 
@@ -42,6 +44,13 @@ function getAvatarColor(name: string) {
   return AVATAR_COLORS[index];
 }
 
+const CARD_SPECIALTY_ACCENTS = [
+  "text-[#1f4fbf]",
+  "text-[#ff7a1a]",
+  "text-[#17a34a]",
+  "text-[#6366f1]",
+];
+
 async function fetchTopArtisans(): Promise<PublicArtisan[]> {
   const res = await apiClient.get<ApiListResponse<PublicArtisan>>(
     "/api/public/artisans/top",
@@ -63,6 +72,10 @@ function StarIcon({ className }: { className?: string }) {
   );
 }
 
+function getCardSpecialtyAccent(index: number) {
+  return CARD_SPECIALTY_ACCENTS[index % CARD_SPECIALTY_ACCENTS.length];
+}
+
 export default function ArtisansSection() {
   const { data: artisans = [], isLoading } = useQuery({
     queryKey: ["public", "artisans", "top"],
@@ -73,107 +86,122 @@ export default function ArtisansSection() {
   const resolvedArtisans = useMemo(() => artisans, [artisans]);
 
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="text-center mb-12">
-          <p className="text-orange-500 text-sm font-semibold tracking-wider uppercase mb-2">
+    <section className="border-t border-[#F3F4F6] bg-[#F8F9FC] py-20">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mx-auto flex max-w-300 flex-col items-center gap-2 text-center">
+          <p className="text-[14px] font-bold uppercase tracking-[0.7px] text-[#FF6B00]">
             Qualité Garantie
           </p>
-          <h2 className="text-3xl font-bold text-gray-900">
+          <h2 className="text-[36px] font-bold leading-10 text-[#0D121B]">
             Nos Artisans les Mieux Notés
           </h2>
-          <p className="text-slate-500 text-lg mt-4">
-            Découvrez les professionnels qui ont reçu les meilleures évaluations
-            de la part de nos <br></br> clients à Tunis, Sousse et Sfax.
+          <p className="max-w-2xl pt-2 text-[16px] leading-6 text-[#4C669A]">
+            Découvrez les professionnels qui ont reçu les meilleures évaluations de la part de nos clients à Tunis, Sousse et Sfax.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading && resolvedArtisans.length === 0
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div
                   key={`artisan-skeleton-${index}`}
-                  className="bg-white rounded-2xl border border-gray-100 p-6 skeleton-alive"
+                  className="mx-auto min-h-67.75 w-full max-w-70.5 rounded-2xl border border-[#F3F4F6] bg-white shadow-[0px_1px_2px_rgba(0,0,0,0.05)] skeleton-alive"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-14 h-14 rounded-full bg-gray-200" />
-                    <div className="flex flex-col items-end gap-2">
-                      <div className="h-5 w-12 bg-gray-200 rounded-full" />
-                      <div className="h-3 w-16 bg-gray-100 rounded-full" />
+                  <div className="relative h-full px-5.25 py-5.25">
+                    <div className="flex items-start justify-between">
+                      <div className="h-16 w-16 rounded-full border-2 border-white bg-gray-200 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]" />
+                      <div className="flex flex-col items-end gap-2">
+                        <div className="h-6 w-14 rounded-lg bg-gray-200" />
+                        <div className="h-4 w-12 rounded bg-gray-100" />
+                      </div>
+                    </div>
+                    <div className="mt-9 h-7 w-32 rounded bg-gray-200" />
+                    <div className="mt-2 h-5 w-28 rounded bg-gray-100" />
+                    <div className="mt-5 flex items-center gap-2">
+                      <div className="h-3.5 w-3.5 rounded-full bg-gray-100" />
+                      <div className="h-4 w-24 rounded bg-gray-100" />
+                    </div>
+                    <div className="mt-7 border-t border-[#F3F4F6] pt-4">
+                      <div className="h-9 w-full rounded-lg bg-gray-100" />
                     </div>
                   </div>
-                  <div className="h-4 w-32 bg-gray-200 rounded mb-2" />
-                  <div className="h-3 w-24 bg-gray-100 rounded" />
-                  <div className="h-3 w-20 bg-gray-100 rounded mt-4" />
-                  <div className="h-9 w-full bg-gray-100 rounded-lg mt-5" />
                 </div>
               ))
-            : resolvedArtisans.map((artisan) => {
+            : resolvedArtisans.map((artisan, index) => {
                 const initials = getInitials(artisan.name);
                 const ratingLabel =
-                  artisan.rating !== undefined
-                    ? artisan.rating.toFixed(1)
-                    : "N/A";
+                  artisan.rating !== undefined ? artisan.rating.toFixed(1) : "N/A";
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
+                const specialtyAccent = getCardSpecialtyAccent(index);
+                const isVerified = Boolean(
+                  artisan.identity_verified || artisan.insurance_verified,
+                );
+
                 return (
                   <div
                     key={artisan.id}
-                    className="relative bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-shadow flex flex-col"
+                    className="mx-auto flex min-h-67.75 w-full max-w-70.5 flex-col rounded-2xl border border-[#F3F4F6] bg-white shadow-[0px_1px_2px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_10px_25px_rgba(15,23,42,0.08)]"
                   >
-                    <div className="flex items-start justify-between mb-4">
-                      {artisan.avatar ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={artisan.avatar}
-                          alt={artisan.name}
-                          className="w-14 h-14 rounded-full object-cover border border-gray-100"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div
-                          className={`w-14 h-14 rounded-full ${avatarColor} flex items-center justify-center text-white font-bold text-lg shrink-0`}
+                    <div className="relative h-full px-5.25 py-5.25">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="relative">
+                          {artisan.avatar ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={artisan.avatar}
+                              alt={artisan.name}
+                              className="h-16 w-16 rounded-full border-2 border-white object-cover shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div
+                              className={`flex h-16 w-16 items-center justify-center rounded-full border-2 border-white ${avatarColor} text-lg font-bold text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]`}
+                            >
+                              {initials}
+                            </div>
+                          )}
+
+                          {isVerified ? (
+                            <B3Badge className="absolute -bottom-1 left-8" />
+                          ) : null}
+                        </div>
+
+                        <div className="flex flex-col items-end">
+                          <div className="inline-flex h-6 items-center gap-1 rounded-lg bg-[rgba(250,204,21,0.1)] px-2 py-1 text-[12px] font-bold leading-4 text-[#0D121B]">
+                            <StarIcon className="h-2.75 w-2.75 text-[#FACC15]" />
+                            {ratingLabel}
+                          </div>
+                          <span className="mt-1.5 text-[12px] font-normal leading-4 text-[#4C669A]">
+                            {reviewsLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      <h3 className="mt-8.5 text-[18px] font-bold leading-7 text-[#0D121B]">
+                        {artisan.name}
+                      </h3>
+                      <p className={`mt-0.5 text-[14px] font-medium leading-5 ${specialtyAccent}`}>
+                        {specialty}
+                      </p>
+
+                      {artisan.location ? (
+                        <div className="mt-4 flex items-center gap-2 text-[12px] font-normal leading-4 text-[#4C669A]">
+                          <MapPin className="h-2.75 w-2.75 fill-[#4C669A] text-[#4C669A]" />
+                          <span>{artisan.location}</span>
+                        </div>
+                      ) : null}
+
+                      <div className="mt-7 border-t border-[#F3F4F6] pt-4">
+                        <Link
+                          href={`/artisans/${artisan.id}`}
+                          className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-[#F9FAFB] text-[14px] font-bold leading-5 text-[#0D121B] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f3f4f6]"
                         >
-                          {initials}
-                        </div>
-                      )}
-                      <div className="flex flex-col items-end">
-                        <div className="flex items-center gap-1 bg-yellow-50 text-yellow-600 text-xs font-bold px-2.5 py-1 rounded-full">
-                          <StarIcon className="w-3.5 h-3.5 text-yellow-400" />
-                          {ratingLabel}
-                        </div>
-                        <span className="text-gray-400 text-xs mt-1">
-                          {reviewsLabel}
-                        </span>
+                          Voir Profil
+                        </Link>
                       </div>
                     </div>
-
-                    <h3 className="font-bold text-gray-900 text-base">
-                      {artisan.name}
-                    </h3>
-                    <p className="text-gray-500 text-sm mt-0.5">{specialty}</p>
-
-                    {artisan.location ? (
-                      <div className="flex items-center gap-1 mt-3 text-gray-400 text-xs">
-                        <svg
-                          className="w-3.5 h-3.5"
-                          fill="#00438C"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
-                        </svg>
-                        {artisan.location}
-                      </div>
-                    ) : null}
-
-                    <Link
-                      href={`/artisans/${artisan.id}`}
-                      className="block mt-5 text-center text-gray-900 text-sm font-semibold border border-gray-200 rounded-lg py-2.5 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
-                    >
-                      Voir Profil
-                    </Link>
                   </div>
                 );
               })}

@@ -111,6 +111,15 @@ const serviceDefinitions = [
     icon: getStaticAssetUrl("/Service-P/icons/jardinage.svg"),
   },
   {
+    key: "desinfection",
+    label: "Désinfection",
+    slug: "desinfection",
+    description:
+      "Désinfection des espaces, assainissement et traitement préventif des surfaces.",
+    image: getStaticAssetUrl("/Service-P/technicien.avif"),
+    icon: "/Service-P/icons/ramonnage.svg",
+  },
+  {
     key: "serrurerie",
     label: "Serrurerie",
     slug: "serrurerie",
@@ -185,6 +194,7 @@ export const categoryLabels: Record<ServiceKey, string> = {
   couverture: "Couverture",
   maconnerie: "Maçonnerie",
   jardinage: "Jardinage",
+  desinfection: "Désinfection",
   serrurerie: "Serrurerie",
   vitrerie: "Vitrerie",
   isolation: "Isolation",
@@ -218,6 +228,8 @@ export const fallbackDescriptions: Record<ServiceKey, string> = {
     "Construction, reprise de murs et petits ouvrages de maçonnerie.",
   jardinage:
     "Entretien des jardins, taille, tonte et amenagement paysager.",
+  desinfection:
+    "Désinfection des espaces, assainissement des surfaces et traitement préventif.",
   serrurerie:
     "Ouverture de porte, changement de serrure et securisation.",
   vitrerie:
@@ -266,6 +278,7 @@ export const fallbackServiceByKey: Record<ServiceKey, Pick<PublicService, "name"
   couverture: { name: "Couverture", description: fallbackDescriptions.couverture },
   maconnerie: { name: "Maçonnerie", description: fallbackDescriptions.maconnerie },
   jardinage: { name: "Jardinage", description: fallbackDescriptions.jardinage },
+  desinfection: { name: "Désinfection", description: fallbackDescriptions.desinfection },
   serrurerie: { name: "Serrurerie", description: fallbackDescriptions.serrurerie },
   vitrerie: { name: "Vitrerie", description: fallbackDescriptions.vitrerie },
   isolation: { name: "Isolation", description: fallbackDescriptions.isolation },
@@ -297,6 +310,7 @@ export function resolveServiceKey(value: string): ServiceKey {
   if (normalized.includes("couv") || normalized.includes("toit")) return "couverture";
   if (normalized.includes("macon") || normalized.includes("maçon")) return "maconnerie";
   if (normalized.includes("jardin") || normalized.includes("paysag")) return "jardinage";
+  if (normalized.includes("desinf") || normalized.includes("sanit")) return "desinfection";
   if (normalized.includes("serr")) return "serrurerie";
   if (normalized.includes("vitre") || normalized.includes("vitr")) return "vitrerie";
   if (normalized.includes("isol")) return "isolation";

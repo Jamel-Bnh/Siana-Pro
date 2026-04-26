@@ -13,8 +13,8 @@ export default function CategoryCard({ category }: CategoryCardProps) {
   return (
     <Link
       href={
-        category.id
-          ? `/service-page?category_id=${category.id}`
+        category.slug
+          ? `/service-page?category_slug=${category.slug}`
           : "/service-page"
       }
       className="group"
