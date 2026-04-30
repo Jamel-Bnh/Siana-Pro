@@ -21,6 +21,7 @@ interface ArtisanCardProps {
   isAvailable?: boolean;
   isFavorite?: boolean;
   favoriteBusy?: boolean;
+  view?: "grid" | "list";
   onToggleFavorite?: (id: number, nextValue: boolean) => void | Promise<void>;
 }
 
@@ -39,6 +40,7 @@ export default function ArtisanCard({
   isAvailable = true,
   isFavorite = false,
   favoriteBusy = false,
+  view = "grid",
   onToggleFavorite,
 }: ArtisanCardProps) {
   const router = useRouter();
@@ -55,6 +57,8 @@ export default function ArtisanCard({
     router.push(`/artisans/${id}`);
   }
 
+  const isList = view === "list";
+
   return (
     <article
       role="button"
@@ -66,11 +70,21 @@ export default function ArtisanCard({
           openProfile();
         }
       }}
-      className="w-full max-w-70.75 min-h-100.75 mx-auto overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)] cursor-pointer"
+      className={`group relative overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)] transition-all hover:border-blue-400 hover:shadow-lg cursor-pointer ${
+        isList
+          ? "flex flex-col sm:flex-row w-full"
+          : "flex flex-col w-full max-w-70.75 min-h-100.75 mx-auto"
+      }`}
       aria-label={`Ouvrir le profil de ${artisanName}`}
     >
       {/* Cover image — from backend service cover_image */}
-      <div className="relative h-40.25 overflow-hidden rounded-t-[18px] bg-[#DCE4EE]">
+      <div
+        className={`relative overflow-hidden bg-[#DCE4EE] shrink-0 transition-all ${
+          isList
+            ? "h-48 sm:h-auto sm:w-64 md:w-72 rounded-t-[18px] sm:rounded-t-none sm:rounded-l-[18px]"
+            : "h-40.25 rounded-t-[18px]"
+        }`}
+      >
         {coverImage?.trim() ? (
           <img
             src={coverImage}
@@ -132,12 +146,26 @@ export default function ArtisanCard({
       </div>
 
       {/* Card body */}
-      <div className="flex min-h-60.5 flex-col px-5 pb-5 pt-0">
-        {/* Avatar overlapping cover */}
-        <div className="relative h-9 overflow-visible">
-          <div className="absolute -top-7.25 left-0 h-14.5 w-14.5">
+      <div
+        className={`flex flex-col flex-1 px-5 pb-5 pt-0 ${
+          isList ? "sm:pt-0 sm:pl-5" : "min-h-60.5"
+        }`}
+      >
+        {/* Avatar */}
+        <div 
+          className={`relative overflow-visible ${
+            isList ? "h-0 sm:h-0 sm:block" : "h-9"
+          }`}
+        >
+          <div 
+            className={`absolute z-10 ${
+              isList 
+                ? "-top-7.25 sm:-top-7.25 left-0 h-14.5 w-14.5" 
+                : "-top-7.25 left-0 h-14.5 w-14.5"
+            }`}
+          >
             <div
-              className="relative h-full w-full overflow-hidden rounded-full border-[3px] border-white"
+              className={`relative h-full w-full overflow-hidden rounded-full border-[3px] border-white transition-all`}
               style={{ boxShadow: "0 4px 10px rgba(15,23,42,0.18)" }}
             >
               {artisanAvatar?.trim() ? (
@@ -163,16 +191,20 @@ export default function ArtisanCard({
           </div>
         </div>
 
-        {/* Name + rating */}
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <Link
-            href={`/artisans/${id}`}
-            onClick={(event) => event.stopPropagation()}
-            className="truncate text-[18px] font-bold leading-tight text-[#101827] hover:text-[#1f4fbf]"
-          >
-            {artisanName}
-          </Link>
-          {displayRating && (
+        {/* Content spacing adjustments for list mode */}
+        <div className={`${isList ? "mt-10 sm:mt-5" : ""}`}>
+          {/* Name + rating */}
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <Link
+              href={`/artisans/${id}`}
+              onClick={(event) => event.stopPropagation()}
+              className={`truncate font-bold leading-tight text-[#101827] hover:text-[#1f4fbf] ${
+                isList ? "text-[20px]" : "text-[18px]"
+              }`}
+            >
+              {artisanName}
+            </Link>
+            {displayRating && (
             <span className="inline-flex h-8.5 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
               <svg
                 width="13"
@@ -194,28 +226,31 @@ export default function ArtisanCard({
         </div>
 
         {/* Specialty · Location */}
-        <p className="mb-3 text-[14px] font-medium leading-tight text-[#5071A6]">
+        <p className={`mb-3 font-medium leading-tight text-[#5071A6] ${isList ? "text-[15px]" : "text-[14px]"}`}>
           {specialtyAndLocation || "Artisan professionnel"}
         </p>
 
         {/* Description */}
         <p
-          className="mb-4 min-h-10 text-[14px] leading-[1.45] text-[#4B5563]"
+          className={`mb-4 leading-[1.45] text-[#4B5563] ${
+            isList ? "min-h-0 text-[15px]" : "min-h-10 text-[14px]"
+          }`}
           style={{
             display: "-webkit-box",
-            WebkitLineClamp: 2,
+            WebkitLineClamp: isList ? 3 : 2,
             WebkitBoxOrient: "vertical",
             overflow: "hidden",
           }}
         >
           {description || "Expert en installations et dépannage."}
         </p>
+        </div>
 
         {/* Divider */}
-        <div className="mt-auto mb-3.5 border-t border-[#DCE3EE]" />
+        <div className={`mt-auto mb-3.5 border-t border-[#DCE3EE] ${isList ? "hidden sm:block sm:my-4" : ""}`} />
 
         {/* Price + CTA */}
-        <div className="flex items-end justify-between gap-3">
+        <div className={`flex items-end justify-between gap-3 ${isList ? "mt-4 sm:mt-auto" : ""}`}>
           <div className="shrink-0 leading-tight">
             <p className="whitespace-nowrap text-[11px] text-[#6C7FA5]">
               {priceLabel}

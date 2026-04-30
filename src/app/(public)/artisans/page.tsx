@@ -304,6 +304,7 @@ function ArtisansPageInner() {
                     isAvailable
                     isFavorite={card.isFavorite}
                     favoriteBusy={Boolean(favoriteBusy[card.id])}
+                    view={view}
                     onToggleFavorite={handleToggleFavorite}
                   />
                 ))}
