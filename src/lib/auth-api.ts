@@ -133,6 +133,27 @@ export async function apiGetFacebookOAuthUrl(
   );
 }
 
+export async function apiForgotPassword(
+  email: string,
+): Promise<{ ok: boolean; status: number; data: any }> {
+  return safeRequest(() =>
+    apiClient.post<any>("/api/auth/forgot-password", {
+      body: { email },
+    }),
+  );
+}
+
+export async function apiResetPassword(
+  token: string,
+  password: string,
+): Promise<{ ok: boolean; status: number; data: any }> {
+  return safeRequest(() =>
+    apiClient.post<any>("/api/auth/reset-password", {
+      body: { token, password },
+    }),
+  );
+}
+
 // ── authenticated requests helper ───────────
 
 export async function apiAuthFetch<T>(
