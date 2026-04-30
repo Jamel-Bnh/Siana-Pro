@@ -151,59 +151,47 @@ export default function ArtisanCard({
           isList ? "sm:pt-0 sm:pl-5" : "min-h-60.5"
         }`}
       >
-        {/* Avatar */}
-        <div 
-          className={`relative overflow-visible ${
-            isList ? "h-0 sm:h-0 sm:block" : "h-9"
-          }`}
-        >
-          <div 
-            className={`absolute z-10 ${
-              isList 
-                ? "-top-7.25 sm:-top-7.25 left-0 h-14.5 w-14.5" 
-                : "-top-7.25 left-0 h-14.5 w-14.5"
-            }`}
-          >
-            <div
-              className={`relative h-full w-full overflow-hidden rounded-full border-[3px] border-white transition-all`}
-              style={{ boxShadow: "0 4px 10px rgba(15,23,42,0.18)" }}
-            >
-              {artisanAvatar?.trim() ? (
-                <img
-                  src={artisanAvatar}
-                  alt={artisanName}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-blue-100">
-                  <svg
-                    className="h-7 w-7 text-blue-400"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-                  </svg>
+        {/* Content spacing */}
+        <div className="mt-4 sm:mt-5">
+          {/* Avatar + Name + rating */}
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="relative h-12 w-12 shrink-0">
+                <div
+                  className="relative h-full w-full overflow-hidden rounded-full border-2 border-white transition-all"
+                  style={{ boxShadow: "0 2px 8px rgba(15,23,42,0.12)" }}
+                >
+                  {artisanAvatar?.trim() ? (
+                    <img
+                      src={artisanAvatar}
+                      alt={artisanName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-blue-100">
+                      <svg
+                        className="h-6 w-6 text-blue-400"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+                      </svg>
+                    </div>
+                  )}
                 </div>
-              )}
+                {/* Verified badge */}
+                <B3Badge className="absolute -bottom-1 -right-1 scale-75 origin-bottom-right" />
+              </div>
+              <Link
+                href={`/artisans/${id}`}
+                onClick={(event) => event.stopPropagation()}
+                className={`truncate font-bold leading-tight text-[#101827] hover:text-[#1f4fbf] ${
+                  isList ? "text-[20px]" : "text-[18px]"
+                }`}
+              >
+                {artisanName}
+              </Link>
             </div>
-            {/* Verified badge */}
-            <B3Badge className="absolute -bottom-0.5 -right-0.5" />
-          </div>
-        </div>
-
-        {/* Content spacing adjustments for list mode */}
-        <div className={`${isList ? "mt-10 sm:mt-5" : ""}`}>
-          {/* Name + rating */}
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <Link
-              href={`/artisans/${id}`}
-              onClick={(event) => event.stopPropagation()}
-              className={`truncate font-bold leading-tight text-[#101827] hover:text-[#1f4fbf] ${
-                isList ? "text-[20px]" : "text-[18px]"
-              }`}
-            >
-              {artisanName}
-            </Link>
             {displayRating && (
             <span className="inline-flex h-8.5 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
               <svg

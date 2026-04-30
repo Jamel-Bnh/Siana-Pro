@@ -86,12 +86,8 @@ export function useArtisanNotification() {
       ? ((notificationsError as Error).message ??
         "Impossible de charger les notifications.")
       : null,
-    markAsRead: markAsReadMutation.isPending
-      ? undefined
-      : (id: string) => markAsReadMutation.mutate(id),
-    markAllAsRead: markAllAsReadMutation.isPending
-      ? undefined
-      : () => markAllAsReadMutation.mutate(),
+    markAsRead: (id: string) => markAsReadMutation.mutate(id),
+    markAllAsRead: () => markAllAsReadMutation.mutate(),
     reload: refetch,
   };
 }
