@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, Star } from "lucide-react";
-import B3Badge from "@/components/ui/b3-badge";
+import { BadgeCheck, MapPin, Star } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
+import Image from "next/image";
 
 type ApiListResponse<T> = {
   status: string;
@@ -63,7 +63,7 @@ async function fetchTopArtisans(): Promise<PublicArtisan[]> {
 function StarIcon({ className }: { className?: string }) {
   return (
     <svg
-      className={className || "w-3.5 h-3.5"}
+      className={className || "h-3.5 w-3.5"}
       fill="currentColor"
       viewBox="0 0 20 20"
     >
@@ -96,7 +96,8 @@ export default function ArtisansSection() {
             Nos Artisans les Mieux Notés
           </h2>
           <p className="max-w-2xl pt-2 text-[16px] leading-6 text-[#4C669A]">
-            Découvrez les professionnels qui ont reçu les meilleures évaluations de la part de nos clients à Tunis, Sousse et Sfax.
+            Découvrez les professionnels qui ont reçu les meilleures évaluations
+            de la part de nos clients à Tunis, Sousse et Sfax.
           </p>
         </div>
 
@@ -130,7 +131,9 @@ export default function ArtisansSection() {
             : resolvedArtisans.map((artisan, index) => {
                 const initials = getInitials(artisan.name);
                 const ratingLabel =
-                  artisan.rating !== undefined ? artisan.rating.toFixed(1) : "N/A";
+                  artisan.rating !== undefined
+                    ? artisan.rating.toFixed(1)
+                    : "N/A";
                 const reviewsLabel = `${artisan.reviews} avis`;
                 const specialty = artisan.specialty?.trim() || "Artisan";
                 const avatarColor = getAvatarColor(artisan.name);
@@ -146,28 +149,29 @@ export default function ArtisansSection() {
                   >
                     <div className="relative h-full px-5.25 py-5.25">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="relative">
+                        <div className="relative h-full w-full overflow-hidden rounded-full">
                           {artisan.avatar ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <Image
                               src={artisan.avatar}
                               alt={artisan.name}
-                              className="h-16 w-16 rounded-full border-2 border-white object-cover shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
-                              loading="lazy"
+                              fill
+                              sizes="64px"
+                              className="object-cover"
                             />
                           ) : (
                             <div
-                              className={`flex h-16 w-16 items-center justify-center rounded-full border-2 border-white ${avatarColor} text-lg font-bold text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]`}
+                              className={`flex h-full w-full items-center justify-center ${avatarColor} text-lg font-bold text-white`}
                             >
                               {initials}
                             </div>
                           )}
-
-                          {isVerified ? (
-                            <B3Badge className="absolute -bottom-1 left-8" />
-                          ) : null}
                         </div>
 
+                        {isVerified && (
+                          <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow ring-1 ring-[#E5E7EB]">
+                            <BadgeCheck className="h-3.5 w-3.5 text-[#22c55e]" />
+                          </div>
+                        )}
                         <div className="flex flex-col items-end">
                           <div className="inline-flex h-6 items-center gap-1 rounded-lg bg-[rgba(250,204,21,0.1)] px-2 py-1 text-[12px] font-bold leading-4 text-[#0D121B]">
                             <StarIcon className="h-2.75 w-2.75 text-[#FACC15]" />
@@ -182,7 +186,9 @@ export default function ArtisansSection() {
                       <h3 className="mt-8.5 text-[18px] font-bold leading-7 text-[#0D121B]">
                         {artisan.name}
                       </h3>
-                      <p className={`mt-0.5 text-[14px] font-medium leading-5 ${specialtyAccent}`}>
+                      <p
+                        className={`mt-0.5 text-[14px] font-medium leading-5 ${specialtyAccent}`}
+                      >
                         {specialty}
                       </p>
 
