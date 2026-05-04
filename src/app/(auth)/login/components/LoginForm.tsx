@@ -57,9 +57,9 @@ export default function LoginForm() {
 
   const getRedirectTarget = () => {
     const redirectFromQuery =
-      new URLSearchParams(window.location.search).get("redirect") ??
-      "/";
-    return redirectFromQuery.startsWith("/") && !redirectFromQuery.startsWith("//")
+      new URLSearchParams(window.location.search).get("redirect") ?? "/";
+    return redirectFromQuery.startsWith("/") &&
+      !redirectFromQuery.startsWith("//")
       ? redirectFromQuery
       : "/";
   };
@@ -118,9 +118,9 @@ export default function LoginForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-5 animate-stagger">
         {/* Email Field */}
-        <div>
+        <div className="stagger-item">
           <label className="block text-sm font-semibold text-gray-700 mb-2">
             Email ou Téléphone
           </label>
@@ -137,7 +137,7 @@ export default function LoginForm() {
         </div>
 
         {/* Password Field */}
-        <div>
+        <div className="stagger-item">
           <div className="flex items-center justify-between mb-2">
             <label className="block text-sm font-semibold text-gray-700">
               Mot de passe
@@ -173,7 +173,7 @@ export default function LoginForm() {
         </div>
 
         {/* Remember Me */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 stagger-item">
           <input
             type="checkbox"
             id="remember"
@@ -190,7 +190,7 @@ export default function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed stagger-item pop"
         >
           {loading ? "Connexion..." : "Se connecter"}
         </button>

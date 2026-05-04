@@ -301,9 +301,9 @@ export default function RegisterForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-3 animate-stagger">
           {/* Full Name */}
-          <div>
+          <div className="stagger-item">
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Nom complet
             </label>
@@ -320,7 +320,7 @@ export default function RegisterForm() {
           </div>
 
           {/* Email */}
-          <div>
+          <div className="stagger-item">
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Adresse e-mail
             </label>
@@ -337,7 +337,7 @@ export default function RegisterForm() {
           </div>
 
           {/* Phone */}
-          <div>
+          <div className="stagger-item">
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Numéro de téléphone
             </label>
@@ -354,7 +354,7 @@ export default function RegisterForm() {
           </div>
 
           {/* City Dropdown */}
-          <div>
+          <div className="stagger-item">
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Ville
             </label>
@@ -399,7 +399,7 @@ export default function RegisterForm() {
           </div>
 
           {/* Password */}
-          <div>
+          <div className="stagger-item">
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Mot de passe
             </label>
@@ -427,7 +427,7 @@ export default function RegisterForm() {
           </div>
 
           {/* Terms Checkbox */}
-          <div className="flex items-start gap-2.5 pt-1">
+          <div className="flex items-start gap-2.5 pt-1 stagger-item">
             <input
               type="checkbox"
               id="terms"
@@ -454,7 +454,7 @@ export default function RegisterForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed pop stagger-item"
           >
             {loading ? "Création..." : "Créer mon compte"}
           </button>

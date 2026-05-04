@@ -8,18 +8,13 @@ export const metadata = {
 
 export default function RegisterPage() {
   return (
-    <div className="h-screen overflow-hidden bg-[#f8f7f4]">
-      <div
-        className="flex min-h-[133.333vh] w-[133.333%] origin-top-left scale-[0.75] flex-col"
-        style={{ transformOrigin: "top left" }}
-      >
-        {/* Navbar */}
-        <Navbar />
+    <div className="h-screen bg-[#f8f7f4] flex flex-col overflow-hidden">
+      {/* Navbar */}
+      <Navbar />
 
-        {/* Main Content */}
-        <div className="flex-1 min-h-0 flex items-start justify-center overflow-y-auto">
-          <RegisterForm />
-        </div>
+      {/* Main Content */}
+      <div className="flex-1 min-h-0 flex items-center justify-center overflow-y-auto pt-20">
+        <RegisterForm />
       </div>
     </div>
   );
