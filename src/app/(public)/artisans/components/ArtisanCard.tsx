@@ -54,7 +54,7 @@ export default function ArtisanCard({
     .join(" \u00B7 ");
 
   function openProfile() {
-    router.push(`/artisans/${id}`);
+    router.push(`/artisan/${id}`);
   }
 
   const isList = view === "list";
@@ -183,7 +183,7 @@ export default function ArtisanCard({
                 <B3Badge className="absolute -bottom-1 -right-1 scale-75 origin-bottom-right" />
               </div>
               <Link
-                href={`/artisans/${id}`}
+                href={`/artisan/${id}`}
                 onClick={(event) => event.stopPropagation()}
                 className={`truncate font-bold leading-tight text-[#101827] hover:text-[#1f4fbf] ${
                   isList ? "text-[20px]" : "text-[18px]"

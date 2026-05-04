@@ -13,15 +13,23 @@ interface FavoriteArtisanCardProps {
 
 function getSpecialtyTheme(specialty?: string) {
   const value = specialty?.toLowerCase().trim() || "";
-  if (value.includes("plomb") || value.includes("plumber"))    return "bg-[#eef4ff] text-[#2f63ff] border-[#d7e3ff]";
-  if (value.includes("elect"))                                  return "bg-[#fff6df] text-[#b17000] border-[#f4de9b]";
-  if (value.includes("peint") || value.includes("paint"))      return "bg-[#f0fff4] text-[#1a7f3c] border-[#b7ebc8]";
-  if (value.includes("menuis") || value.includes("carpent"))   return "bg-[#fff1e5] text-[#c56a12] border-[#ffd8b2]";
-  if (value.includes("jardin") || value.includes("garden"))    return "bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0]";
-  if (value.includes("macon") || value.includes("mason"))      return "bg-[#fdf4ff] text-[#9333ea] border-[#e9d5ff]";
-  if (value.includes("climat") || value.includes("hvac"))      return "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]";
-  if (value.includes("serru") || value.includes("lock"))       return "bg-[#fef3c7] text-[#92400e] border-[#fde68a]";
-  return                                                               "bg-[#f4f4f5] text-[#52525b] border-[#e4e4e7]";
+  if (value.includes("plomb") || value.includes("plumber"))
+    return "bg-[#eef4ff] text-[#2f63ff] border-[#d7e3ff]";
+  if (value.includes("elect"))
+    return "bg-[#fff6df] text-[#b17000] border-[#f4de9b]";
+  if (value.includes("peint") || value.includes("paint"))
+    return "bg-[#f0fff4] text-[#1a7f3c] border-[#b7ebc8]";
+  if (value.includes("menuis") || value.includes("carpent"))
+    return "bg-[#fff1e5] text-[#c56a12] border-[#ffd8b2]";
+  if (value.includes("jardin") || value.includes("garden"))
+    return "bg-[#f0fdf4] text-[#15803d] border-[#bbf7d0]";
+  if (value.includes("macon") || value.includes("mason"))
+    return "bg-[#fdf4ff] text-[#9333ea] border-[#e9d5ff]";
+  if (value.includes("climat") || value.includes("hvac"))
+    return "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]";
+  if (value.includes("serru") || value.includes("lock"))
+    return "bg-[#fef3c7] text-[#92400e] border-[#fde68a]";
+  return "bg-[#f4f4f5] text-[#52525b] border-[#e4e4e7]";
 }
 
 export default function FavoriteArtisanCard({
@@ -49,7 +57,6 @@ export default function FavoriteArtisanCard({
 
   return (
     <article className="group w-full overflow-hidden rounded-4xl border border-[#e8e0d6] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
-
       {/* Cover image */}
       <div className="relative h-45 overflow-hidden bg-[#f0e6d9]">
         {imageSrc ? (
@@ -80,10 +87,11 @@ export default function FavoriteArtisanCard({
 
       {/* Body */}
       <div className="px-5 pb-5 pt-4">
-
         {/* Specialty badge + Rating */}
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${getSpecialtyTheme(artisan.specialty)}`}>
+          <span
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${getSpecialtyTheme(artisan.specialty)}`}
+          >
             {specialty}
           </span>
           {ratingValue && (
@@ -113,10 +121,12 @@ export default function FavoriteArtisanCard({
 
         {/* Price + Reserve */}
         <div className="flex items-center justify-between gap-3">
-          <div className="text-[14px] font-medium text-[#22150f]">{priceLabel}</div>
+          <div className="text-[14px] font-medium text-[#22150f]">
+            {priceLabel}
+          </div>
           <div className="flex items-center gap-2">
             <Link
-              href={`/artisans/${artisan.id}`}
+              href={`/artisan/${artisan.id}`}
               className="rounded-full border border-[#ffd6b8] bg-[#fff4ea] px-4 py-2 text-[13px] font-semibold text-[#d95e00] transition-colors hover:bg-[#ffecdd]"
             >
               Profil

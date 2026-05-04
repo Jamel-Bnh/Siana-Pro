@@ -202,7 +202,7 @@ export default function ArtisansSection() {
 
                       <div className="mt-7 border-t border-[#F3F4F6] pt-4">
                         <Link
-                          href={`/artisans/${artisan.id}`}
+                          href={`/artisan/${artisan.id}`}
                           className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-[#F9FAFB] text-[14px] font-bold leading-5 text-[#0D121B] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f3f4f6]"
                         >
                           Voir Profil
