@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BadgeCheck, MapPin, Star } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import type { PublicArtisan } from "@/types/public-services";
 import Image from "next/image";
@@ -149,29 +149,30 @@ export default function ArtisansSection() {
                   >
                     <div className="relative h-full px-5.25 py-5.25">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="relative h-full w-full overflow-hidden rounded-full">
-                          {artisan.avatar ? (
-                            <Image
-                              src={artisan.avatar}
-                              alt={artisan.name}
-                              fill
-                              sizes="64px"
-                              className="object-cover"
-                            />
-                          ) : (
-                            <div
-                              className={`flex h-full w-full items-center justify-center ${avatarColor} text-lg font-bold text-white`}
-                            >
-                              {initials}
+                        <div className="relative h-16 w-16 shrink-0">
+                          <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]">
+                            {artisan.avatar ? (
+                              <Image
+                                src={artisan.avatar}
+                                alt={artisan.name}
+                                fill
+                                sizes="64px"
+                                className="object-cover"
+                              />
+                            ) : (
+                              <div
+                                className={`flex h-full w-full items-center justify-center ${avatarColor} text-lg font-bold text-white`}
+                              >
+                                {initials}
+                              </div>
+                            )}
+                          </div>
+                          {isVerified && (
+                            <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow ring-1 ring-[#E5E7EB]">
+                              <BadgeCheck className="h-3.5 w-3.5 text-[#22c55e]" />
                             </div>
                           )}
                         </div>
-
-                        {isVerified && (
-                          <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow ring-1 ring-[#E5E7EB]">
-                            <BadgeCheck className="h-3.5 w-3.5 text-[#22c55e]" />
-                          </div>
-                        )}
                         <div className="flex flex-col items-end">
                           <div className="inline-flex h-6 items-center gap-1 rounded-lg bg-[rgba(250,204,21,0.1)] px-2 py-1 text-[12px] font-bold leading-4 text-[#0D121B]">
                             <StarIcon className="h-2.75 w-2.75 text-[#FACC15]" />
