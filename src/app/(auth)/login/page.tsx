@@ -21,7 +21,7 @@ export default function LoginPage() {
         </div>
 
         {/* Right: Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center bg-white overflow-y-auto">
+        <div className="w-full lg:w-1/2 flex items-center justify-center bg-white overflow-y-auto pb-20 md:pb-0">
           <LoginForm />
         </div>
       </div>

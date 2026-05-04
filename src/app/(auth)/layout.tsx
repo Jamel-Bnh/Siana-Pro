@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { SessionUserProvider } from "@/components/auth/SessionUserProvider";
+import MobileNav from "@/components/navigation/MobileNav";
 import { getCurrentSessionUser } from "@/lib/auth-session";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
 
@@ -13,5 +14,10 @@ export default async function AuthLayout({
     redirect(DEFAULT_AUTH_REDIRECT);
   }
 
-  return <SessionUserProvider user={user}>{children}</SessionUserProvider>;
+  return (
+    <SessionUserProvider user={user}>
+      {children}
+      <MobileNav />
+    </SessionUserProvider>
+  );
 }

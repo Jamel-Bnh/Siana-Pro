@@ -13,7 +13,7 @@ export default function RegisterPage() {
       <Navbar />
 
       {/* Main Content */}
-      <div className="flex-1 min-h-0 flex items-center justify-center overflow-y-auto pt-20">
+      <div className="flex-1 min-h-0 flex items-center justify-center overflow-y-auto pt-20 pb-20 md:pb-0">
         <RegisterForm />
       </div>
     </div>
