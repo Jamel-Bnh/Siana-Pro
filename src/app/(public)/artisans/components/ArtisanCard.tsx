@@ -73,7 +73,7 @@ export default function ArtisanCard({
       className={`group relative overflow-hidden rounded-[18px] border border-[#D9E1EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.07)] transition-all hover:border-blue-400 hover:shadow-lg cursor-pointer ${
         isList
           ? "flex flex-col sm:flex-row w-full"
-          : "flex flex-col w-full max-w-70.75 min-h-100.75 mx-auto"
+          : "mx-auto flex w-full min-w-0 max-w-full flex-col sm:max-w-70.75 sm:min-h-100.75"
       }`}
       aria-label={`Ouvrir le profil de ${artisanName}`}
     >
@@ -81,7 +81,7 @@ export default function ArtisanCard({
       <div
         className={`relative overflow-hidden bg-[#DCE4EE] shrink-0 transition-all ${
           isList
-            ? "h-48 sm:h-auto sm:w-64 md:w-72 rounded-t-[18px] sm:rounded-t-none sm:rounded-l-[18px]"
+            ? "h-48 rounded-t-[18px] sm:h-auto sm:w-56 sm:rounded-l-[18px] sm:rounded-t-none md:w-64"
             : "h-40.25 rounded-t-[18px]"
         }`}
       >
@@ -147,15 +147,15 @@ export default function ArtisanCard({
 
       {/* Card body */}
       <div
-        className={`flex flex-col flex-1 px-5 pb-5 pt-0 ${
-          isList ? "sm:pt-0 sm:pl-5" : "min-h-60.5"
+        className={`flex flex-1 flex-col px-4 pb-4 pt-0 sm:px-5 sm:pb-5 ${
+          isList ? "sm:pl-5 sm:pt-0" : "sm:min-h-60.5"
         }`}
       >
         {/* Content spacing */}
         <div className="mt-4 sm:mt-5">
           {/* Avatar + Name + rating */}
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <div className="relative h-12 w-12 shrink-0">
                 <div
                   className="relative h-full w-full overflow-hidden rounded-full border-2 border-white transition-all"
@@ -186,59 +186,67 @@ export default function ArtisanCard({
                 href={`/artisan/${id}`}
                 onClick={(event) => event.stopPropagation()}
                 className={`truncate font-bold leading-tight text-[#101827] hover:text-[#1f4fbf] ${
-                  isList ? "text-[20px]" : "text-[18px]"
+                  isList
+                    ? "text-[18px] sm:text-[20px]"
+                    : "text-[17px] sm:text-[18px]"
                 }`}
               >
                 {artisanName}
               </Link>
             </div>
             {displayRating && (
-            <span className="inline-flex h-8.5 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[15px] font-semibold text-[#1F2937]">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="#F5B70A"
-                aria-hidden="true"
-              >
-                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-              </svg>
-              {displayRating}
-              {typeof artisanReviews === "number" && artisanReviews > 0 && (
-                <span className="text-[13px] font-medium text-[#4C6CA8]">
-                  ({artisanReviews})
-                </span>
-              )}
-            </span>
-          )}
-        </div>
+              <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl border border-[#F1E1B9] bg-[#FDF8E8] px-2.5 text-[14px] font-semibold text-[#1F2937] sm:h-8.5 sm:text-[15px]">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="#F5B70A"
+                  aria-hidden="true"
+                >
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+                {displayRating}
+                {typeof artisanReviews === "number" && artisanReviews > 0 && (
+                  <span className="text-[13px] font-medium text-[#4C6CA8]">
+                    ({artisanReviews})
+                  </span>
+                )}
+              </span>
+            )}
+          </div>
 
-        {/* Specialty · Location */}
-        <p className={`mb-3 font-medium leading-tight text-[#5071A6] ${isList ? "text-[15px]" : "text-[14px]"}`}>
-          {specialtyAndLocation || "Artisan professionnel"}
-        </p>
+          {/* Specialty · Location */}
+          <p
+            className={`mb-3 font-medium leading-tight text-[#5071A6] ${isList ? "text-[15px]" : "text-[14px]"}`}
+          >
+            {specialtyAndLocation || "Artisan professionnel"}
+          </p>
 
-        {/* Description */}
-        <p
-          className={`mb-4 leading-[1.45] text-[#4B5563] ${
-            isList ? "min-h-0 text-[15px]" : "min-h-10 text-[14px]"
-          }`}
-          style={{
-            display: "-webkit-box",
-            WebkitLineClamp: isList ? 3 : 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
-          {description || "Expert en installations et dépannage."}
-        </p>
+          {/* Description */}
+          <p
+            className={`mb-4 leading-[1.45] text-[#4B5563] ${
+              isList ? "min-h-0 text-[15px]" : "min-h-10 text-[14px]"
+            }`}
+            style={{
+              display: "-webkit-box",
+              WebkitLineClamp: isList ? 3 : 2,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+            }}
+          >
+            {description || "Expert en installations et dépannage."}
+          </p>
         </div>
 
         {/* Divider */}
-        <div className={`mt-auto mb-3.5 border-t border-[#DCE3EE] ${isList ? "hidden sm:block sm:my-4" : ""}`} />
+        <div
+          className={`mt-auto mb-3.5 border-t border-[#DCE3EE] ${isList ? "hidden sm:block sm:my-4" : ""}`}
+        />
 
         {/* Price + CTA */}
-        <div className={`flex items-end justify-between gap-3 ${isList ? "mt-4 sm:mt-auto" : ""}`}>
+        <div
+          className={`flex flex-wrap items-end justify-between gap-3 ${isList ? "mt-4 sm:mt-auto" : ""}`}
+        >
           <div className="shrink-0 leading-tight">
             <p className="whitespace-nowrap text-[11px] text-[#6C7FA5]">
               {priceLabel}
@@ -256,7 +264,7 @@ export default function ArtisanCard({
               },
             }}
             onClick={(event) => event.stopPropagation()}
-            className="inline-flex h-9.5 min-w-25 items-center justify-center rounded-xl bg-[#E7ECF8] px-4 text-[15px] font-semibold text-[#135FDD] transition-colors hover:bg-[#DCE5F7]"
+            className="inline-flex h-9.5 w-full min-w-0 items-center justify-center rounded-xl bg-[#E7ECF8] px-4 text-[15px] font-semibold text-[#135FDD] transition-colors hover:bg-[#DCE5F7] sm:w-auto sm:min-w-25"
           >
             Contacter
           </Link>
