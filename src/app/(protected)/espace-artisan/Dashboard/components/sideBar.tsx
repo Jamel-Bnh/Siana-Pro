@@ -31,6 +31,8 @@ import type {
 type SideBarProps = {
 	dashboard: PartnerDashboardData | null;
 	loading: boolean;
+	className?: string;
+	onNavigate?: () => void;
 };
 
 const iconByKey: Record<PartnerDashboardMenuIconKey, React.ComponentType<{ className?: string }>> = {
@@ -68,7 +70,7 @@ function verificationHint(status: PartnerDashboardVerificationStatus | undefined
 	return "Non renseigne";
 }
 
-export default function SideBar({ dashboard, loading }: SideBarProps) {
+export default function SideBar({ dashboard, loading, className, onNavigate }: SideBarProps) {
 	const pathname = usePathname();
 	const menuItems = dashboard?.sidebar.menu ?? [];
 	const brandTitle = dashboard?.sidebar.brand_title ?? "";
@@ -81,7 +83,7 @@ export default function SideBar({ dashboard, loading }: SideBarProps) {
 	const logoutText = dashboard?.sidebar.logout_text ?? "";
 
 	return (
-		<aside className="flex min-h-screen w-full max-w-61.25 flex-col border-r border-[#dfe5f1] bg-[#f3f5f9] px-4 py-5">
+		<aside className={cn("flex min-h-screen w-full max-w-61.25 flex-col border-r border-[#dfe5f1] bg-[#f3f5f9] px-4 py-5", className)}>
 			<div className="rounded-2xl bg-transparent px-2">
 				<div className="flex items-center gap-3">
 					<span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2a56d3] text-white shadow-[0_10px_22px_rgba(42,86,211,0.3)]">
@@ -108,6 +110,7 @@ export default function SideBar({ dashboard, loading }: SideBarProps) {
 						<Link
 							key={href}
 							href={href}
+							onClick={onNavigate}
 							className={cn(
 								"group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
 								active
@@ -143,6 +146,7 @@ export default function SideBar({ dashboard, loading }: SideBarProps) {
 			<div className="mt-auto border-t border-[#d7deeb] pt-4">
 				<Link
 					href={availabilityHref}
+					onClick={onNavigate}
 					className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#ff7300] px-4 text-[15px] font-extrabold text-white shadow-[0_8px_18px_rgba(255,115,0,0.28)] transition-colors hover:bg-[#ea6900]"
 				>
 					{availabilityText.replace("Disponibilite", "Disponibilité")}
@@ -151,6 +155,7 @@ export default function SideBar({ dashboard, loading }: SideBarProps) {
 				<div className="mt-4 space-y-1 px-1">
 					<Link
 						href={helpHref}
+						onClick={onNavigate}
 						className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#4d5f7d] transition-colors hover:bg-white hover:text-[#21479f]"
 					>
 						<CircleHelp className="h-5 w-5" />
