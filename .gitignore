@@ -43,3 +43,6 @@ next-env.d.ts
 
 # air (go live-reload) temp folder
 /tmp
+
+# Sentry Config File
+.env.sentry-build-plugin

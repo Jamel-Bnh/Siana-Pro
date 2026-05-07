@@ -10,7 +10,9 @@ type EspaceArtisanShellProps = {
   children: React.ReactNode;
 };
 
-export default function EspaceArtisanShell({ children }: EspaceArtisanShellProps) {
+export default function EspaceArtisanShell({
+  children,
+}: EspaceArtisanShellProps) {
   const { dashboard, loading } = usePartnerDashboard();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
