@@ -13,18 +13,15 @@ import {
 } from "@/lib/auth-api";
 import type { ActionResult, SessionUser } from "@/types/auth";
 async function verifyTurnstile(token: string): Promise<boolean> {
+  if (process.env.NODE_ENV === "development") return true;
+
   const formData = new FormData();
   formData.append("secret", process.env.TURNSTILE_SECRET_KEY!);
   formData.append("response", token);
-
   const res = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    {
-      method: "POST",
-      body: formData,
-    },
+    { method: "POST", body: formData },
   );
-
   const data = await res.json();
   return Boolean(data.success);
 }
@@ -37,7 +34,6 @@ export async function loginAction(
 ): Promise<ActionResult<{ user?: SessionUser }>> {
   try {
     const verified = await verifyTurnstile(turnstileToken);
-
     if (!verified) {
       return {
         success: false,

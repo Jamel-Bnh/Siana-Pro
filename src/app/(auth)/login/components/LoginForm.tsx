@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -9,7 +9,12 @@ import {
   getGoogleOAuthUrlAction,
   getFacebookOAuthUrlAction,
 } from "@/app/(auth)/actions";
-import { useAuth } from "@/hooks/auth/useAuth";
+
+declare global {
+  interface Window {
+    __turnstileCallback?: (token: string) => void;
+  }
+}
 
 const MailIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -56,6 +61,20 @@ export default function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development") {
+      setTurnstileToken("dev-bypass");
+      return;
+    }
+
+    window.__turnstileCallback = (token: string) => {
+      setTurnstileToken(token);
+    };
+    return () => {
+      delete window.__turnstileCallback;
+    };
+  }, []);
   const getRedirectTarget = () => {
     const redirectFromQuery =
       new URLSearchParams(window.location.search).get("redirect") ?? "/";
@@ -69,7 +88,7 @@ export default function LoginForm() {
     e.preventDefault();
     setError("");
     setLoading(true);
-
+    console.log("Submitting login with Turnstile token:", turnstileToken);
     try {
       const result = await loginAction(email, password, turnstileToken);
 
@@ -79,7 +98,6 @@ export default function LoginForm() {
       }
 
       const redirectTo = getRedirectTarget();
-
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -186,11 +204,15 @@ export default function LoginForm() {
             Se souvenir de moi
           </label>
         </div>
-        <div
-          className="cf-turnstile"
-          data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-          data-callback={(token: string) => setTurnstileToken(token)}
-        />
+
+        {/* Turnstile Widget */}
+        {process.env.NODE_ENV !== "development" && (
+          <div
+            className="cf-turnstile"
+            data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+            data-callback="__turnstileCallback"
+          />
+        )}
 
         {/* Submit Button */}
         <button
