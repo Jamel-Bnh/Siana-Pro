@@ -12,14 +12,39 @@ import {
   apiGetFacebookOAuthUrl,
 } from "@/lib/auth-api";
 import type { ActionResult, SessionUser } from "@/types/auth";
+async function verifyTurnstile(token: string): Promise<boolean> {
+  const formData = new FormData();
+  formData.append("secret", process.env.TURNSTILE_SECRET_KEY!);
+  formData.append("response", token);
 
+  const res = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      body: formData,
+    },
+  );
+
+  const data = await res.json();
+  return Boolean(data.success);
+}
 // ── Login ───────────────────────────────────
 
 export async function loginAction(
   identity: string,
   password: string,
+  turnstileToken: string,
 ): Promise<ActionResult<{ user?: SessionUser }>> {
   try {
+    const verified = await verifyTurnstile(turnstileToken);
+
+    if (!verified) {
+      return {
+        success: false,
+        message: "Vérification anti-bot échouée",
+      };
+    }
+
     const { ok, data, status } = await apiLogin(identity, password);
 
     if (!ok || !data?.tokens) {
@@ -31,7 +56,6 @@ export async function loginAction(
       };
     }
 
-    // Store tokens in httpOnly cookies
     await setAuthCookies(data.tokens.access_token, data.tokens.refresh_token);
 
     return {
@@ -46,7 +70,6 @@ export async function loginAction(
     };
   }
 }
-
 // ── Register ────────────────────────────────
 
 export async function registerAction(

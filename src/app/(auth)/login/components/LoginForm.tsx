@@ -9,6 +9,7 @@ import {
   getGoogleOAuthUrlAction,
   getFacebookOAuthUrlAction,
 } from "@/app/(auth)/actions";
+import { useAuth } from "@/hooks/auth/useAuth";
 
 const MailIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -54,7 +55,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const [turnstileToken, setTurnstileToken] = useState("");
   const getRedirectTarget = () => {
     const redirectFromQuery =
       new URLSearchParams(window.location.search).get("redirect") ?? "/";
@@ -70,7 +71,7 @@ export default function LoginForm() {
     setLoading(true);
 
     try {
-      const result = await loginAction(email, password);
+      const result = await loginAction(email, password, turnstileToken);
 
       if (!result.success) {
         setError(result.message);
@@ -185,6 +186,11 @@ export default function LoginForm() {
             Se souvenir de moi
           </label>
         </div>
+        <div
+          className="cf-turnstile"
+          data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+          data-callback={(token: string) => setTurnstileToken(token)}
+        />
 
         {/* Submit Button */}
         <button
