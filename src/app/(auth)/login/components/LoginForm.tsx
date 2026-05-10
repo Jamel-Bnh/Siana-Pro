@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
 import Script from "next/script";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import {
@@ -29,7 +29,6 @@ declare global {
       reset: (widgetId?: string) => void;
       remove: (widgetId?: string) => void;
     };
-    onTurnstileLoad?: () => void;
   }
 }
 
@@ -70,7 +69,7 @@ const EyeOffIcon = ({ className }: { className?: string }) => (
 );
 
 const TURNSTILE_SCRIPT_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -88,44 +87,38 @@ export default function LoginForm() {
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (isDev) return;
-
+  // Stable ref so onLoad can call it without stale-closure issues.
+  const mountTurnstile = useRef(() => {
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-    if (!siteKey) {
-      console.error("Missing NEXT_PUBLIC_TURNSTILE_SITE_KEY");
+    if (
+      !window.turnstile ||
+      !siteKey ||
+      !turnstileContainerRef.current ||
+      turnstileWidgetIdRef.current
+    ) {
       return;
     }
+    turnstileWidgetIdRef.current = window.turnstile.render(
+      turnstileContainerRef.current,
+      {
+        sitekey: siteKey,
+        callback: (token: string) => setTurnstileToken(token),
+        "error-callback": () => setTurnstileToken(""),
+        "expired-callback": () => setTurnstileToken(""),
+      },
+    );
+  });
 
-    const renderWidget = () => {
-      if (
-        !window.turnstile ||
-        !turnstileContainerRef.current ||
-        turnstileWidgetIdRef.current
-      ) {
-        return;
-      }
-      turnstileWidgetIdRef.current = window.turnstile.render(
-        turnstileContainerRef.current,
-        {
-          sitekey: siteKey,
-          callback: (token: string) => setTurnstileToken(token),
-          "error-callback": () => setTurnstileToken(""),
-          "expired-callback": () => setTurnstileToken(""),
-        },
-      );
-    };
-
-    window.onTurnstileLoad = renderWidget;
-    // If the script was already loaded (e.g. client-side navigation), render now.
-    renderWidget();
-
+  useEffect(() => {
+    if (isDev) return;
+    // Handles the case where the script was already loaded on a previous navigation
+    // and onLoad won't fire again.
+    mountTurnstile.current();
     return () => {
       if (turnstileWidgetIdRef.current && window.turnstile) {
         window.turnstile.remove(turnstileWidgetIdRef.current);
         turnstileWidgetIdRef.current = null;
       }
-      delete window.onTurnstileLoad;
     };
   }, []);
 
@@ -279,8 +272,7 @@ export default function LoginForm() {
             <Script
               src={TURNSTILE_SCRIPT_SRC}
               strategy="afterInteractive"
-              async
-              defer
+              onLoad={() => mountTurnstile.current()}
             />
             <div ref={turnstileContainerRef} className="stagger-item" />
           </>
