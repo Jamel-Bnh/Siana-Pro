@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 
 import {
@@ -10,9 +11,25 @@ import {
   getFacebookOAuthUrlAction,
 } from "@/app/(auth)/actions";
 
+type TurnstileRenderOptions = {
+  sitekey: string;
+  callback?: (token: string) => void;
+  "error-callback"?: () => void;
+  "expired-callback"?: () => void;
+  theme?: "light" | "dark" | "auto";
+};
+
 declare global {
   interface Window {
-    __turnstileCallback?: (token: string) => void;
+    turnstile?: {
+      render: (
+        container: HTMLElement | string,
+        options: TurnstileRenderOptions,
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+    onTurnstileLoad?: () => void;
   }
 }
 
@@ -52,6 +69,11 @@ const EyeOffIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const TURNSTILE_SCRIPT_SRC =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";
+
+const isDev = process.env.NODE_ENV === "development";
+
 export default function LoginForm() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -60,21 +82,60 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState(
+    isDev ? "dev-bypass" : "",
+  );
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (process.env.NODE_ENV === "development") {
-      setTurnstileToken("dev-bypass");
+    if (isDev) return;
+
+    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    if (!siteKey) {
+      console.error("Missing NEXT_PUBLIC_TURNSTILE_SITE_KEY");
       return;
     }
 
-    window.__turnstileCallback = (token: string) => {
-      setTurnstileToken(token);
+    const renderWidget = () => {
+      if (
+        !window.turnstile ||
+        !turnstileContainerRef.current ||
+        turnstileWidgetIdRef.current
+      ) {
+        return;
+      }
+      turnstileWidgetIdRef.current = window.turnstile.render(
+        turnstileContainerRef.current,
+        {
+          sitekey: siteKey,
+          callback: (token: string) => setTurnstileToken(token),
+          "error-callback": () => setTurnstileToken(""),
+          "expired-callback": () => setTurnstileToken(""),
+        },
+      );
     };
+
+    window.onTurnstileLoad = renderWidget;
+    // If the script was already loaded (e.g. client-side navigation), render now.
+    renderWidget();
+
     return () => {
-      delete window.__turnstileCallback;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+      delete window.onTurnstileLoad;
     };
   }, []);
+
+  const resetTurnstile = () => {
+    if (isDev) return;
+    setTurnstileToken("");
+    if (turnstileWidgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetIdRef.current);
+    }
+  };
   const getRedirectTarget = () => {
     const redirectFromQuery =
       new URLSearchParams(window.location.search).get("redirect") ?? "/";
@@ -87,13 +148,19 @@ export default function LoginForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    if (!isDev && !turnstileToken) {
+      setError("Veuillez compléter la vérification anti-bot");
+      return;
+    }
+
     setLoading(true);
-    console.log("Submitting login with Turnstile token:", turnstileToken);
     try {
       const result = await loginAction(email, password, turnstileToken);
 
       if (!result.success) {
         setError(result.message);
+        resetTurnstile();
         return;
       }
 
@@ -102,6 +169,7 @@ export default function LoginForm() {
       router.refresh();
     } catch {
       setError("Erreur de connexion au serveur");
+      resetTurnstile();
     } finally {
       setLoading(false);
     }
@@ -206,12 +274,16 @@ export default function LoginForm() {
         </div>
 
         {/* Turnstile Widget */}
-        {process.env.NODE_ENV !== "development" && (
-          <div
-            className="cf-turnstile"
-            data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-            data-callback="__turnstileCallback"
-          />
+        {!isDev && (
+          <>
+            <Script
+              src={TURNSTILE_SCRIPT_SRC}
+              strategy="afterInteractive"
+              async
+              defer
+            />
+            <div ref={turnstileContainerRef} className="stagger-item" />
+          </>
         )}
 
         {/* Submit Button */}
