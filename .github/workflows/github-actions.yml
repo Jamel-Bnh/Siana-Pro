@@ -12,18 +12,24 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
+      - name: 🥟 Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: 🔐 Login to registry
-        env:
-          USER: ${{ secrets.REGISTRY_USERNAME }}
-          PASS: ${{ secrets.REGISTRY_PASSWORD }}
         run: |
-          printf "%s" "$PASS" | docker login registry.sianapro.tech -u "$USER" --password-stdin
+          echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.sianapro.tech \
+            -u "${{ secrets.REGISTRY_USERNAME }}" \
+            --password-stdin
 
       - name: 🐳 Build Docker image
-        run: docker build -t registry.sianapro.tech/dashboard-admin:latest .
+        run: |
+          docker build \
+            -t registry.sianapro.tech/dashboard-admin:latest \
+            .
 
       - name: 📤 Push Docker image
-        run: docker push registry.sianapro.tech/dashboard-admin:latest
+        run: |
+          docker push registry.sianapro.tech/dashboard-admin:latest
 
       - name: 🎉 Done
         run: echo "Image pushed successfully 🚀"
