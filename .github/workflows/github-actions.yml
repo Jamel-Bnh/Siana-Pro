@@ -12,9 +12,9 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-     - name: 🔐 Login to registry
-  run: |
-    echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.sianapro.tech -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
+      - name: 🔐 Login to registry
+        run: |
+          echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.sianapro.tech -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
 
       - name: 🐳 Build Docker image
         run: docker build -t registry.sianapro.tech/dashboard-admin:latest .
