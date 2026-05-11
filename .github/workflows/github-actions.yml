@@ -1,34 +1,25 @@
-name: Next.js CI 🚀
-
-run-name: ${{ github.actor }} is building the Next.js app
+name: Next.js CI/CD 🚀
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  build:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: 🥟 Install Bun
-        uses: oven-sh/setup-bun@v1
-        with:
-          bun-version: latest
+      - name: 🔐 Login to registry
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.sianapro.tech -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
 
-      - name: 📦 Install dependencies
-        run: bun install
+      - name: 🐳 Build Docker image
+        run: docker build -t registry.sianapro.tech/dashboard-admin:latest .
 
-      - name: 🏗️ Build Next.js app
-        run: bun run build
+      - name: 📤 Push Docker image
+        run: docker push registry.sianapro.tech/dashboard-admin:latest
 
-      - name: 📂 List build output
-        run: ls -lah
-
-      - name: ✅ Done
-        run: echo "Build finished successfully 🎉"
+      - name: 🎉 Done
+        run: echo "Image pushed successfully 🚀"
