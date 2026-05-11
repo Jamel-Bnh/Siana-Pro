@@ -13,8 +13,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: 🔐 Login to registry
+        env:
+          USER: ${{ secrets.REGISTRY_USERNAME }}
+          PASS: ${{ secrets.REGISTRY_PASSWORD }}
         run: |
-          printf "%s" "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.sianapro.tech -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
+          printf "%s" "$PASS" | docker login registry.sianapro.tech -u "$USER" --password-stdin
 
       - name: 🐳 Build Docker image
         run: docker build -t registry.sianapro.tech/dashboard-admin:latest .
