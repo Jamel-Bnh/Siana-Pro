@@ -15,21 +15,24 @@ jobs:
       - name: 🥟 Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: 🔐 Login to registry
+        env:
+          USER: ${{ secrets.REGISTRY_USERNAME }}
+          PASS: ${{ secrets.REGISTRY_PASSWORD }}
+        run: |
+          printf "%s" "$PASS" | docker login registry.sianapro.tech -u "$USER" --password-stdin
+
       - name: 🐳 Build Docker image
         run: |
           docker build \
-            --build-arg NEXT_PUBLIC_API_URL=https://api.sianapro.tech \
+            --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }} \
+            --build-arg NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }} \
+            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }} \
+            --build-arg TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }} \
             -t registry.sianapro.tech/dashboard-admin:latest .
 
-      - name: 🐳 Build Docker image
-        run: |
-          docker build \
-            -t registry.sianapro.tech/dashboard-admin:latest \
-            .
-
       - name: 📤 Push Docker image
-        run: |
-          docker push registry.sianapro.tech/dashboard-admin:latest
+        run: docker push registry.sianapro.tech/dashboard-admin:latest
 
       - name: 🎉 Done
         run: echo "Image pushed successfully 🚀"
