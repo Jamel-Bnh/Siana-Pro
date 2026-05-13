@@ -1,10 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { ServiceCard } from "./services-catalog";
+import type { ServiceCard } from "../hooks/useServicesCatalog";
+import { resolveCategoryAssetUrl } from "@/lib/image-url-handler";
 
 type ServicesCardsGridProps = {
   loading: boolean;
@@ -19,6 +23,12 @@ export default function ServicesCardsGrid({
   loading,
   cards,
 }: ServicesCardsGridProps) {
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
+
+  const handleImageError = (cardId: number) => {
+    setFailedImages((prev) => new Set([...prev, String(cardId)]));
+  };
+
   if (loading) {
     return (
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -41,10 +51,21 @@ export default function ServicesCardsGrid({
       </Card>
     );
   }
-
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
       {cards.map((card) => {
+        const transformedImage = resolveCategoryAssetUrl(
+          card.image,
+          card.categorySlug,
+          "image",
+        );
+        const transformedIcon = resolveCategoryAssetUrl(
+          card.icon,
+          card.categorySlug,
+          "icon",
+        );
+        const imageHasFailed = failedImages.has(String(card.categoryId));
+
         return (
           <Link
             key={`${card.categoryName}-${card.categoryId}`}
@@ -59,13 +80,14 @@ export default function ServicesCardsGrid({
               <div
                 className={`relative z-10 ${DEFAULT_MEDIA_HEIGHT_CLASS} overflow-hidden bg-[#E8EDF5]`}
               >
-                {card.image ? (
+                {transformedImage && !imageHasFailed ? (
                   <Image
-                    src={card.image}
+                    src={transformedImage}
                     alt={card.categoryName}
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    onError={() => handleImageError(card.categoryId)}
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-[#E8EDF5] text-sm font-medium text-[#64748B]">
@@ -73,9 +95,9 @@ export default function ServicesCardsGrid({
                   </div>
                 )}
 
-                {card.icon ? (
+                {transformedIcon ? (
                   <Image
-                    src={card.icon}
+                    src={transformedIcon}
                     alt={`${card.categoryName} icon`}
                     width={DEFAULT_ICON_SIZE}
                     height={DEFAULT_ICON_SIZE}

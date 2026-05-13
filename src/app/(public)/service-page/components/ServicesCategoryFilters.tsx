@@ -1,4 +1,4 @@
-import type { CategoryWithKey } from "./services-catalog";
+import type { CategoryWithKey } from "../hooks/useServicesCatalog";
 
 type ServicesCategoryFiltersProps = {
   categories: CategoryWithKey[];

@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { PublicCategory } from "@/types/public-services";
 import { useFetchCategories } from "../hooks/fetchCategories";
+import { resolveCategoryAssetUrl } from "@/lib/image-url-handler";
 
 type FeaturedCard = PublicCategory & {
   overlayClass: string;
@@ -52,7 +54,8 @@ function buildFeaturedCards(categories: PublicCategory[]): FeaturedCard[] {
 
 export default function CategoriesSection() {
   const { categories } = useFetchCategories();
-  
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
+
   // Sort categories by position and filter active ones
   const sortedCategories = (categories || [])
     .filter((cat) => cat.status === "active")
@@ -98,6 +101,11 @@ export default function CategoriesSection() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {sortedCategories.map((category, index) => {
             const theme = getThemeByIndex(index);
+            const transformedIcon = resolveCategoryAssetUrl(
+              category.icon,
+              category.slug,
+              "icon",
+            );
 
             return (
               <Link
@@ -113,9 +121,9 @@ export default function CategoriesSection() {
                   <div
                     className={`relative flex h-14 w-14 items-center justify-center rounded-full ${theme.bg}`}
                   >
-                    {category.icon ? (
+                    {transformedIcon ? (
                       <Image
-                        src={category.icon}
+                        src={transformedIcon}
                         alt={category.name}
                         width={28}
                         height={28}
@@ -136,39 +144,53 @@ export default function CategoriesSection() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {featuredCards.map((card, index) => (
-            <motion.article
-              key={card.id}
-              className="group relative h-44.5 overflow-hidden rounded-4xl bg-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            >
-              {card.image ? (
-                <Image
-                  src={card.image}
-                  alt={card.name}
-                  fill
-                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+          {featuredCards.map((card, index) => {
+            const transformedImage = resolveCategoryAssetUrl(
+              card.image,
+              card.slug,
+              "image",
+            );
+            const imageFailed = failedImages.has(String(card.id));
+
+            return (
+              <motion.article
+                key={card.id}
+                className="group relative h-44.5 overflow-hidden rounded-4xl bg-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              >
+                {transformedImage && !imageFailed ? (
+                  <Image
+                    src={transformedImage}
+                    alt={card.name}
+                    fill
+                    sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                    onError={() =>
+                      setFailedImages(
+                        (prev) => new Set([...prev, String(card.id)]),
+                      )
+                    }
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-slate-300" />
+                )}
+
+                <div
+                  className={`absolute inset-0 bg-linear-to-t ${getOverlayGradient(index)}`}
                 />
-              ) : (
-                <div className="absolute inset-0 bg-slate-300" />
-              )}
 
-              <div
-                className={`absolute inset-0 bg-linear-to-t ${getOverlayGradient(index)}`}
-              />
-
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <h3 className="text-[17px] font-semibold leading-tight">
-                  {card.name}
-                </h3>
-                <p className="mt-1 text-[12px] text-white/80">
-                  {card.description}
-                </p>
-              </div>
-            </motion.article>
-          ))}
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                  <h3 className="text-[17px] font-semibold leading-tight">
+                    {card.name}
+                  </h3>
+                  <p className="mt-1 text-[12px] text-white/80">
+                    {card.description}
+                  </p>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

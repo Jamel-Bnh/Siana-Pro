@@ -4,20 +4,29 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { apiClient } from "@/lib/api-client";
-import type {
-  ApiListResponse,
-  PublicCategory,
-} from "@/types/public-services";
-import {
-  categoryImages,
-  categoryIcons,
-  fallbackCategories,
-  fallbackServiceByKey,
-  normalizeText,
-  resolveServiceKey,
-  type CategoryWithKey,
-  type ServiceCard,
-} from "../components/services-catalog";
+import type { ApiListResponse, PublicCategory } from "@/types/public-services";
+
+export type CategoryWithKey = PublicCategory & {
+  key: string;
+};
+
+export type ServiceCard = {
+  categoryId: number;
+  categoryKey: string;
+  categorySlug: string;
+  categoryName: string;
+  description: string;
+  image: string;
+  icon: string;
+};
+
+function normalizeText(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
 
 export function useServicesCatalog() {
   const router = useRouter();
@@ -25,8 +34,12 @@ export function useServicesCatalog() {
   const searchParams = useSearchParams();
 
   const [categories, setCategories] = useState<PublicCategory[]>([]);
-  const [searchValue, setSearchValue] = useState(() => searchParams.get("q")?.trim() || "");
-  const [selectedCategory, setSelectedCategory] = useState<string | "all">("all");
+  const [searchValue, setSearchValue] = useState(
+    () => searchParams.get("q")?.trim() || "",
+  );
+  const [selectedCategory, setSelectedCategory] = useState<string | "all">(
+    "all",
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,13 +48,17 @@ export function useServicesCatalog() {
     async function loadPublicData() {
       try {
         const [categoryResult] = await Promise.allSettled([
-          apiClient.get<ApiListResponse<PublicCategory>>("/api/public/category"),
+          apiClient.get<ApiListResponse<PublicCategory>>(
+            "/api/public/category",
+          ),
         ]);
 
         if (!mounted) return;
 
         const loadedCategories =
-          categoryResult.status === "fulfilled" ? categoryResult.value.data.data ?? [] : [];
+          categoryResult.status === "fulfilled"
+            ? (categoryResult.value.data.data ?? [])
+            : [];
 
         setCategories(loadedCategories);
       } finally {
@@ -59,32 +76,14 @@ export function useServicesCatalog() {
   }, []);
 
   const categoriesToShow = useMemo<CategoryWithKey[]>(() => {
-    const fallbackBySlug = new Map(
-      fallbackCategories.map((fallbackCategory) => [fallbackCategory.slug, fallbackCategory]),
-    );
-
-    const mergedCategories = new Map<string, PublicCategory>();
-
-    for (const fallbackCategory of fallbackCategories) {
-      mergedCategories.set(fallbackCategory.slug, fallbackCategory);
-    }
-
-    for (const category of categories) {
-      const fallbackCategory = fallbackBySlug.get(category.slug);
-      mergedCategories.set(category.slug, {
-        ...(fallbackCategory ?? category),
-        ...category,
-        icon: category.icon || fallbackCategory?.icon || "",
-        image: category.image || fallbackCategory?.image || "",
-        description: category.description || fallbackCategory?.description || "",
-      });
-    }
-
-    return [...mergedCategories.values()]
-      .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name, "fr"))
+    return categories
+      .filter((category) => category.status === "active")
+      .sort(
+        (a, b) => a.position - b.position || a.name.localeCompare(b.name, "fr"),
+      )
       .map((category) => ({
         ...category,
-        key: resolveServiceKey(`${category.slug} ${category.name}`),
+        key: category.slug,
       }));
   }, [categories]);
 
@@ -116,31 +115,26 @@ export function useServicesCatalog() {
 
   const cards = useMemo<ServiceCard[]>(() => {
     return categoriesToShow.map((category) => {
-      const fallbackService = fallbackServiceByKey[category.key];
-      const categoryDescription = category.description?.trim();
-      const categoryImage = category.image?.trim();
-      const categoryIcon = category.icon?.trim();
-
       return {
         categoryId: category.id,
         categoryKey: category.key,
         categorySlug: category.slug,
         categoryName: category.name,
-        serviceName: category.name || fallbackService.name,
-        description: categoryDescription || fallbackService.description,
-        image: categoryImage || categoryImages[category.key],
-        icon: categoryIcon || categoryIcons[category.key],
+        description: category.description?.trim() || "",
+        image: category.image?.trim() || "",
+        icon: category.icon?.trim() || "",
       };
     });
   }, [categoriesToShow]);
 
   const filteredCards = useMemo(() => {
     const normalizedSearch = normalizeText(searchValue);
-    const matchedSearchKey = normalizedSearch ? resolveServiceKey(normalizedSearch) : "autre";
 
     return cards.filter((card) => {
       const categoryMatch =
-        selectedCategory === "all" ? true : card.categorySlug === selectedCategory;
+        selectedCategory === "all"
+          ? true
+          : card.categorySlug === selectedCategory;
 
       if (!categoryMatch) {
         return false;
@@ -150,13 +144,10 @@ export function useServicesCatalog() {
         return true;
       }
 
-      const cardKey = card.categoryKey;
+      const haystack = normalizeText(
+        `${card.categoryName} ${card.categorySlug} ${card.description}`,
+      );
 
-      if (matchedSearchKey !== "autre") {
-        return cardKey === matchedSearchKey;
-      }
-
-      const haystack = normalizeText(card.categoryName);
       return haystack.includes(normalizedSearch);
     });
   }, [cards, searchValue, selectedCategory]);
