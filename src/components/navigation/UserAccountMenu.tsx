@@ -124,7 +124,7 @@ export default function UserAccountMenu({ className }: { className?: string }) {
   const displayName = getUserDisplayName(user);
   const subtitle = getUserSubtitle(user);
   const activeMode = isPartnerUser(user)
-    ? (accountMode ?? "artisan")
+    ? (accountMode ?? "client")
     : "client";
   const roleMenuItems =
     activeMode === "artisan"

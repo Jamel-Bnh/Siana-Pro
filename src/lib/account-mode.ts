@@ -31,7 +31,7 @@ export function isPartnerUser(user: SessionUser | null) {
 }
 
 export function getDefaultAccountMode(user: SessionUser | null): AccountMode {
-  return isPartnerUser(user) ? "artisan" : "client";
+  return "client";
 }
 
 export function getAccountModeStorageKey(userId: string | number) {

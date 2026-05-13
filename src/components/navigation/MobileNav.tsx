@@ -69,7 +69,7 @@ export default function MobileNav() {
   const openSheet = () => setOpenAtPath(pathname);
 
   const displayName = getUserDisplayName(user);
-  const activeMode = user && isPartnerUser(user) ? (accountMode ?? "artisan") : "client";
+  const activeMode = user && isPartnerUser(user) ? (accountMode ?? "client") : "client";
   const roleItems = activeMode === "artisan" ? ESPACE_ARTISAN_NAV_ITEMS : ESPACE_CLIENT_NAV_ITEMS;
   const canSwitch = Boolean(user && isPartnerUser(user) && setAccountMode);
 
