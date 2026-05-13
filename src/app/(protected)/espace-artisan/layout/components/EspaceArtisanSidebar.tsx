@@ -31,10 +31,18 @@ export const ESPACE_ARTISAN_NAV_ITEMS = [
     icon: CalendarCheck2,
   },
   { label: "Messages", href: "/espace-artisan/messages", icon: MessageSquare },
-  { label: "Calendrier", href: "/espace-artisan/calendrier", icon: CalendarCheck2 },
+  {
+    label: "Calendrier",
+    href: "/espace-artisan/calendrier",
+    icon: CalendarCheck2,
+  },
   { label: "Notifications", href: "/espace-artisan/notification", icon: Bell },
   { label: "Litiges", href: "/espace-artisan/litiges", icon: AlertTriangle },
-  { label: "Statistiques", href: "/espace-artisan/statistique", icon: BarChart3 },
+  {
+    label: "Statistiques",
+    href: "/espace-artisan/statistique",
+    icon: BarChart3,
+  },
   { label: "Historique", href: "/espace-artisan/Historique", icon: Clock3 },
   { label: "Portefeuille", href: "/espace-artisan/portfeuil", icon: Wallet },
   {
