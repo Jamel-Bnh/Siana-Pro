@@ -303,28 +303,6 @@ function ReservationDetailsInner() {
                 </div>
               ) : null}
 
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  void rebookReservation()
-                    .then(() =>
-                      setFeedbackMessage("Nouvelle reservation creee."),
-                    )
-                    .catch((rebookError) => {
-                      setFeedbackMessage(
-                        rebookError instanceof Error
-                          ? rebookError.message
-                          : "Action impossible.",
-                      );
-                    });
-                }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#ff6b00] text-sm font-semibold text-[#ff6b00] hover:bg-[#fff3ea] disabled:opacity-60"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Reserver a nouveau
-              </button>
-
               <Link
                 href="/espace-client/reservations"
                 className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-[#d0d5dd] text-sm font-medium text-[#475467] hover:bg-[#f8fafc]"
