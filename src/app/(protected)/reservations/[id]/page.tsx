@@ -54,6 +54,19 @@ function ReservationDetailsInner() {
   );
 
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  const [optimisticCanceled, setOptimisticCanceled] = useState(false);
+
+  const locallyCanceled = useMemo(() => {
+    if (optimisticCanceled) return true;
+    if (!reservation || typeof reservation !== "object") return false;
+    return (
+      // non-standard fields we may receive from backend
+      "cancelled_at" in reservation ||
+      "is_cancelled" in reservation ||
+      "canceled" in reservation ||
+      reservation.status === "cancelled"
+    );
+  }, [optimisticCanceled, reservation]);
 
   const isPaid = useMemo(
     () => reservation?.payment_status === "paid",
@@ -91,9 +104,17 @@ function ReservationDetailsInner() {
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
             <section className="rounded-3xl border border-[#e4e7ec] bg-white p-6">
-              <h1 className="text-3xl font-semibold text-[#101828]">
-                {isQuote ? "Demande de devis" : "Reservation"} #{reservation.id}
-              </h1>
+              <div className="flex items-center gap-3">
+                <h1 className="text-3xl font-semibold text-[#101828]">
+                  {isQuote ? "Demande de devis" : "Reservation"} #
+                  {reservation.id}
+                </h1>
+                {locallyCanceled ? (
+                  <span className="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-sm font-medium text-red-700">
+                    Annulée
+                  </span>
+                ) : null}
+              </div>
               <p className="mt-2 text-sm text-[#667085]">
                 {reservation.service_label || artisan?.specialty || "Service"}
               </p>
@@ -216,7 +237,35 @@ function ReservationDetailsInner() {
 
               <button
                 type="button"
-                disabled={busy || isPaid || (isQuote ? !canPayQuote : false)}
+                disabled={busy || locallyCanceled}
+                onClick={() => {
+                  void cancelReservation()
+                    .then(() => {
+                      setOptimisticCanceled(true);
+                      setFeedbackMessage("Demande annulee.");
+                    })
+                    .catch((cancelError) => {
+                      setFeedbackMessage(
+                        cancelError instanceof Error
+                          ? cancelError.message
+                          : "Annulation impossible.",
+                      );
+                    });
+                }}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#fda29b] text-sm font-semibold text-[#d92d20] hover:bg-[#fff5f5] disabled:opacity-60"
+              >
+                <XCircle className="h-4 w-4" />
+                {locallyCanceled ? "Annulée" : "Annuler"}
+              </button>
+
+              <button
+                type="button"
+                disabled={
+                  busy ||
+                  isPaid ||
+                  (isQuote ? !canPayQuote : false) ||
+                  locallyCanceled
+                }
                 onClick={() => {
                   void payReservation()
                     .then(() =>
@@ -253,6 +302,28 @@ function ReservationDetailsInner() {
                   </p>
                 </div>
               ) : null}
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  void rebookReservation()
+                    .then(() =>
+                      setFeedbackMessage("Nouvelle reservation creee."),
+                    )
+                    .catch((rebookError) => {
+                      setFeedbackMessage(
+                        rebookError instanceof Error
+                          ? rebookError.message
+                          : "Action impossible.",
+                      );
+                    });
+                }}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#ff6b00] text-sm font-semibold text-[#ff6b00] hover:bg-[#fff3ea] disabled:opacity-60"
+              >
+                <RotateCcw className="h-4 w-4" />
+                Reserver a nouveau
+              </button>
 
               <Link
                 href="/espace-client/reservations"

@@ -13,8 +13,8 @@ export default function DangerZoneCard({
         Zone de danger
       </p>
       <p className="mt-2 text-[12px] leading-relaxed text-[#e66f68]">
-        Une fois votre compte supprime, il n'y a pas de retour en arriere. Soyez
-        certain de votre choix.
+        Une fois votre compte supprime, il n&apos;y a pas de retour en arriere.
+        Soyez certain de votre choix.
       </p>
       <button
         type="button"

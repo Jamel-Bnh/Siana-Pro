@@ -32,10 +32,13 @@ export default function PasswordChangeModal({
       return;
     }
 
-    setCurrentPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-    setValidationError(null);
+    // schedule reset asynchronously to avoid synchronous setState in effect
+    Promise.resolve().then(() => {
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setValidationError(null);
+    });
   }, [open]);
 
   async function handleSubmit() {

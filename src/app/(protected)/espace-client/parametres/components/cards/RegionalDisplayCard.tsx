@@ -33,7 +33,7 @@ export default function RegionalDisplayCard({
       <div className="mt-3 space-y-3">
         <div>
           <p className="mb-1.5 text-[12px] font-semibold text-[#445b86]">
-            Langue de l'interface
+            Langue de l&apos;interface
           </p>
           <label className="relative block">
             <select

@@ -30,7 +30,7 @@ export default function AccountSecurityCard({
             Securite du compte
           </h2>
           <p className="text-[13px] text-[#5f739b]">
-            Protegez l'acces a votre espace Siana Pro.
+            Protegez l&apos;acces a votre espace Siana Pro.
           </p>
         </div>
       </div>
