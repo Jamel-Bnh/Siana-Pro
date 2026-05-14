@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 
 import NewServiceCard from "@/app/(protected)/reservations/components/NewServiceCard";
@@ -36,14 +37,18 @@ export default function ReservationsPageContent() {
     updateReservation,
     cancelReservation,
     payReservation,
+    refreshKonnectPaymentStatus,
     rebookReservation,
     getInvoice,
   } = useReservations();
 
+  const searchParams = useSearchParams();
   const [searchInput, setSearchInput] = useState(searchValue);
   const [editingReservation, setEditingReservation] =
     useState<ReservationOrder | null>(null);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  const paymentStatus = searchParams.get("payment");
+  const paymentOrderId = Number(searchParams.get("order_id") || 0);
 
   useEffect(() => {
     setSearchInput(searchValue);
@@ -57,6 +62,30 @@ export default function ReservationsPageContent() {
     const timeoutId = window.setTimeout(() => setFeedbackMessage(null), 3200);
     return () => window.clearTimeout(timeoutId);
   }, [feedbackMessage]);
+
+  useEffect(() => {
+    if (!paymentStatus) {
+      return;
+    }
+
+    if (paymentStatus === "success") {
+      setFeedbackMessage("Paiement Konnect confirme.");
+    } else if (paymentStatus === "failed") {
+      setFeedbackMessage("Paiement Konnect refuse ou expire.");
+    } else {
+      setFeedbackMessage("Paiement Konnect en cours de verification.");
+    }
+
+    if (Number.isFinite(paymentOrderId) && paymentOrderId > 0) {
+      void refreshKonnectPaymentStatus(paymentOrderId).catch((statusError) => {
+        setFeedbackMessage(
+          statusError instanceof Error
+            ? statusError.message
+            : "Impossible de verifier le paiement.",
+        );
+      });
+    }
+  }, [paymentOrderId, paymentStatus, refreshKonnectPaymentStatus]);
 
   const renderedOrders = useMemo(() => visibleOrders, [visibleOrders]);
 
@@ -213,7 +242,7 @@ export default function ReservationsPageContent() {
               onPay={(orderId) => {
                 void payReservation(orderId)
                   .then(() =>
-                    setFeedbackMessage("Paiement enregistre avec succes."),
+                    setFeedbackMessage("Redirection vers Konnect..."),
                   )
                   .catch((payError) => {
                     setFeedbackMessage(

@@ -219,7 +219,7 @@ function ReservationDetailsInner() {
                 disabled={busy || isPaid || (isQuote ? !canPayQuote : false)}
                 onClick={() => {
                   void payReservation()
-                    .then(() => setFeedbackMessage("Paiement enregistre."))
+                    .then(() => setFeedbackMessage("Redirection vers Konnect..."))
                     .catch((payError) => {
                       setFeedbackMessage(
                         payError instanceof Error
@@ -231,7 +231,7 @@ function ReservationDetailsInner() {
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#ff6b00] text-sm font-semibold text-white hover:bg-[#e86000] disabled:opacity-60"
               >
                 <CreditCard className="h-4 w-4" />
-                {isPaid ? "Deja paye" : isQuote ? "Payer le devis" : "Payer"}
+                {isPaid ? "Deja paye" : isQuote ? "Payer le devis" : "Payer avec Konnect"}
               </button>
 
               {invoice ? (
