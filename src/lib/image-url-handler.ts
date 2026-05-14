@@ -1,8 +1,8 @@
 import { getStaticAssetUrl } from "@/lib/cloudinary-static-assets";
 
 /**
- * Transform Cloudinary collection URLs to direct delivery URLs
- * collection.cloudinary.com URLs are not directly loadable - need to convert to res.cloudinary.com
+ * Transform Cloudinary collection URLs to direct delivery URLs.
+ * collection.cloudinary.com URLs are not directly loadable - need to convert to res.cloudinary.com.
  */
 export function transformImageUrl(
   url: string | null | undefined,
@@ -24,14 +24,17 @@ export function transformImageUrl(
   return url;
 }
 
-type CategoryAssetType = "image" | "icon";
+export type CategoryAssetType = "image" | "icon";
 
-const categoryAssetFallbacks = {
+const categoryAssetFallbacks: Record<
+  string,
+  Partial<Record<CategoryAssetType, string>>
+> = {
   plomberie: {
     image: getStaticAssetUrl("/Service-P/Plombier.jpg"),
     icon: getStaticAssetUrl("/Service-P/icons/plomberie.svg"),
   },
-} satisfies Record<string, Partial<Record<CategoryAssetType, string>>>;
+};
 
 export function getCategoryAssetFallbackUrl(
   categorySlug: string | null | undefined,
