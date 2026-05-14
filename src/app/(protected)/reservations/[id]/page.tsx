@@ -49,7 +49,9 @@ function ReservationDetailsInner() {
     cancelReservation,
     payReservation,
     rebookReservation,
-  } = useReservationDetails(Number.isFinite(reservationId) ? reservationId : null);
+  } = useReservationDetails(
+    Number.isFinite(reservationId) ? reservationId : null,
+  );
 
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
@@ -114,10 +116,15 @@ function ReservationDetailsInner() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-[#1f2a44]">
-                        {artisan?.name || reservation.partner?.name || reservation.partner?.username || "Non attribue"}
+                        {artisan?.name ||
+                          reservation.partner?.name ||
+                          reservation.partner?.username ||
+                          "Non attribue"}
                       </p>
                       <p className="text-xs text-[#667085]">
-                        {artisan?.specialty || reservation.service_label || "Service"}
+                        {artisan?.specialty ||
+                          reservation.service_label ||
+                          "Service"}
                       </p>
                     </div>
                   </div>
@@ -128,7 +135,12 @@ function ReservationDetailsInner() {
                     {isQuote ? "Budget / offre" : "Montant"}
                   </p>
                   <p className="mt-2 text-2xl font-semibold text-[#101828]">
-                    {(reservation.total_price || reservation.requested_budget || 0).toFixed(0)} TND
+                    {(
+                      reservation.total_price ||
+                      reservation.requested_budget ||
+                      0
+                    ).toFixed(0)}{" "}
+                    TND
                   </p>
                   <p className="mt-1 text-xs text-[#667085]">
                     Paiement: {reservation.payment_status}
@@ -150,7 +162,9 @@ function ReservationDetailsInner() {
                     <MapPin className="h-4 w-4" />
                     Adresse
                   </p>
-                  <p className="mt-2 text-sm text-[#344054]">{reservation.address || "-"}</p>
+                  <p className="mt-2 text-sm text-[#344054]">
+                    {reservation.address || "-"}
+                  </p>
                 </div>
               </div>
 
@@ -159,14 +173,20 @@ function ReservationDetailsInner() {
                   <p className="text-xs font-medium text-[#667085]">
                     {isQuote ? "Description du besoin" : "Notes"}
                   </p>
-                  <p className="mt-2 text-sm text-[#344054]">{reservation.notes}</p>
+                  <p className="mt-2 text-sm text-[#344054]">
+                    {reservation.notes}
+                  </p>
                 </div>
               ) : null}
 
               {reservation.quote_response ? (
                 <div className="mt-5 rounded-2xl border border-[#d7e3ff] bg-[#f7faff] p-4">
-                  <p className="text-xs font-medium text-[#4f67a0]">Reponse de l&apos;artisan</p>
-                  <p className="mt-2 text-sm text-[#1f2a44]">{reservation.quote_response}</p>
+                  <p className="text-xs font-medium text-[#4f67a0]">
+                    Reponse de l&apos;artisan
+                  </p>
+                  <p className="mt-2 text-sm text-[#1f2a44]">
+                    {reservation.quote_response}
+                  </p>
                 </div>
               ) : null}
 
@@ -196,30 +216,12 @@ function ReservationDetailsInner() {
 
               <button
                 type="button"
-                disabled={busy}
-                onClick={() => {
-                  void cancelReservation()
-                    .then(() => setFeedbackMessage("Demande annulee."))
-                    .catch((cancelError) => {
-                      setFeedbackMessage(
-                        cancelError instanceof Error
-                          ? cancelError.message
-                          : "Annulation impossible.",
-                      );
-                    });
-                }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#fda29b] text-sm font-semibold text-[#d92d20] hover:bg-[#fff5f5] disabled:opacity-60"
-              >
-                <XCircle className="h-4 w-4" />
-                Annuler
-              </button>
-
-              <button
-                type="button"
                 disabled={busy || isPaid || (isQuote ? !canPayQuote : false)}
                 onClick={() => {
                   void payReservation()
-                    .then(() => setFeedbackMessage("Redirection vers Konnect..."))
+                    .then(() =>
+                      setFeedbackMessage("Redirection vers Konnect..."),
+                    )
                     .catch((payError) => {
                       setFeedbackMessage(
                         payError instanceof Error
@@ -231,40 +233,26 @@ function ReservationDetailsInner() {
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#ff6b00] text-sm font-semibold text-white hover:bg-[#e86000] disabled:opacity-60"
               >
                 <CreditCard className="h-4 w-4" />
-                {isPaid ? "Deja paye" : isQuote ? "Payer le devis" : "Payer avec Konnect"}
+                {isPaid
+                  ? "Deja paye"
+                  : isQuote
+                    ? "Payer le devis"
+                    : "Payer avec Konnect"}
               </button>
 
               {invoice ? (
                 <div className="rounded-2xl border border-[#d0d5dd] p-4 text-sm text-[#475467]">
                   <p className="font-semibold text-[#1f2a44]">Facture</p>
                   <p className="mt-1">N° {invoice.invoice_number}</p>
-                  <p className="mt-1">Emise le {formatDate(invoice.issued_at)}</p>
+                  <p className="mt-1">
+                    Emise le {formatDate(invoice.issued_at)}
+                  </p>
                   <p className="mt-2 inline-flex items-center gap-2 text-[#344054]">
                     <FileText className="h-4 w-4" />
                     Montant {invoice.amount} TND
                   </p>
                 </div>
               ) : null}
-
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  void rebookReservation()
-                    .then(() => setFeedbackMessage("Nouvelle reservation creee."))
-                    .catch((rebookError) => {
-                      setFeedbackMessage(
-                        rebookError instanceof Error
-                          ? rebookError.message
-                          : "Action impossible.",
-                      );
-                    });
-                }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#ff6b00] text-sm font-semibold text-[#ff6b00] hover:bg-[#fff3ea] disabled:opacity-60"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Reserver a nouveau
-              </button>
 
               <Link
                 href="/espace-client/reservations"
