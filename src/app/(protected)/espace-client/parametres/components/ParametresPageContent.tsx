@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { Shield } from "lucide-react";
@@ -14,11 +15,6 @@ import NotificationPreferencesCard from "./cards/NotificationPreferencesCard";
 import RegionalDisplayCard from "./cards/RegionalDisplayCard";
 import SubscriptionCard from "./cards/SubscriptionCard";
 import PasswordChangeModal from "./modals/PasswordChangeModal";
-
-type FeedbackState = {
-  type: "success" | "error";
-  message: string;
-};
 
 export default function ParametresPageContent() {
   const router = useRouter();
@@ -48,40 +44,20 @@ export default function ParametresPageContent() {
     notificationEvents,
   } = useParametres();
 
-  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
+  // feedback state removed, handled by toast
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!feedback || feedback.type !== "success") {
-      return;
-    }
-
-    const timeoutId = window.setTimeout(() => {
-      setFeedback(null);
-    }, 2400);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [feedback]);
-
   async function handleSaveSettings() {
-    setFeedback(null);
     try {
       await saveSettings();
-      setFeedback({
-        type: "success",
-        message: "Parametres enregistres avec succes.",
-      });
+      toast.success("Parametres enregistres avec succes.");
     } catch (saveError) {
-      setFeedback({
-        type: "error",
-        message:
-          saveError instanceof Error
-            ? saveError.message
-            : "Impossible de synchroniser les reglages.",
-      });
+      toast.error(
+        saveError instanceof Error
+          ? saveError.message
+          : "Impossible de synchroniser les reglages.",
+      );
     }
   }
 
@@ -95,22 +71,18 @@ export default function ParametresPageContent() {
     try {
       await changePassword(payload);
       setPasswordModalOpen(false);
-      setFeedback({
-        type: "success",
-        message: "Mot de passe modifie avec succes.",
-      });
+      toast.success("Mot de passe modifie avec succes.");
     } catch (changeError) {
-      setPasswordError(
+      const msg =
         changeError instanceof Error
           ? changeError.message
-          : "Impossible de modifier le mot de passe.",
-      );
+          : "Impossible de modifier le mot de passe.";
+      setPasswordError(msg);
+      toast.error(msg);
     }
   }
 
   async function handleDeleteAccount() {
-    setFeedback(null);
-
     const userConfirmed = window.confirm(
       "Voulez-vous vraiment supprimer votre compte ? Cette action est irreversible.",
     );
@@ -124,10 +96,7 @@ export default function ParametresPageContent() {
     );
 
     if (confirmText !== "SUPPRIMER") {
-      setFeedback({
-        type: "error",
-        message: "Confirmation invalide. Suppression annulee.",
-      });
+      toast.error("Confirmation invalide. Suppression annulee.");
       return;
     }
 
@@ -137,13 +106,11 @@ export default function ParametresPageContent() {
       router.replace("/login");
       router.refresh();
     } catch (deleteError) {
-      setFeedback({
-        type: "error",
-        message:
-          deleteError instanceof Error
-            ? deleteError.message
-            : "Impossible de supprimer le compte.",
-      });
+      toast.error(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Impossible de supprimer le compte.",
+      );
     }
   }
 
@@ -177,23 +144,8 @@ export default function ParametresPageContent() {
           </p>
         </div>
 
-        {feedback ? (
-          <div
-            className={`mb-5 rounded-xl border px-4 py-3 text-sm font-medium ${
-              feedback.type === "success"
-                ? "border-[#bfdbfe] bg-[#eff6ff] text-[#1d4ed8]"
-                : "border-red-200 bg-red-50 text-red-600"
-            }`}
-          >
-            {feedback.message}
-          </div>
-        ) : null}
-
-        {error ? (
-          <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
-            {error}
-          </div>
-        ) : null}
+        {/* Feedback and error messages now shown via toast */}
+        {null}
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[2fr_1fr]">
           <div className="space-y-4">

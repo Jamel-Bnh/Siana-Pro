@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useMemo, useState } from "react";
+import { toast } from "sonner";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -53,7 +54,7 @@ function ReservationDetailsInner() {
     Number.isFinite(reservationId) ? reservationId : null,
   );
 
-  const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  // Remove feedbackMessage state, use toast instead
   const [optimisticCanceled, setOptimisticCanceled] = useState(false);
 
   const locallyCanceled = useMemo(() => {
@@ -78,12 +79,6 @@ function ReservationDetailsInner() {
   return (
     <div className="min-h-screen bg-[#f4f4f5]">
       <ReservationsNavbar profile={null} />
-
-      {feedbackMessage ? (
-        <div className="fixed right-6 top-24 z-50 rounded-xl bg-[#111827] px-5 py-3 text-sm text-white shadow-xl">
-          {feedbackMessage}
-        </div>
-      ) : null}
 
       <main className="mx-auto w-full max-w-360 px-7 py-8">
         <button
@@ -242,10 +237,10 @@ function ReservationDetailsInner() {
                   void cancelReservation()
                     .then(() => {
                       setOptimisticCanceled(true);
-                      setFeedbackMessage("Demande annulee.");
+                      toast.success("Demande annulee.");
                     })
                     .catch((cancelError) => {
-                      setFeedbackMessage(
+                      toast.error(
                         cancelError instanceof Error
                           ? cancelError.message
                           : "Annulation impossible.",
@@ -268,11 +263,11 @@ function ReservationDetailsInner() {
                 }
                 onClick={() => {
                   void payReservation()
-                    .then(() =>
-                      setFeedbackMessage("Redirection vers Konnect..."),
-                    )
+                    .then(() => {
+                      toast.success("Redirection vers Konnect...");
+                    })
                     .catch((payError) => {
-                      setFeedbackMessage(
+                      toast.error(
                         payError instanceof Error
                           ? payError.message
                           : "Paiement impossible.",

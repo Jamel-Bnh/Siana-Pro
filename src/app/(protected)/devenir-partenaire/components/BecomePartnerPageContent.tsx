@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { toast } from "sonner";
 
 import StatusBadge from "./StatusBadge";
 import GallerySection from "./form/GallerySection";
@@ -41,7 +42,13 @@ export default function BecomePartnerPageContent() {
         "Annuler cette demande ? Vous pourrez en soumettre une nouvelle plus tard.",
       )
     ) {
-      void cancelRequest();
+      void cancelRequest()
+        .then(() => toast.success("Demande annulée."))
+        .catch((err) =>
+          toast.error(
+            err instanceof Error ? err.message : "Erreur lors de l'annulation.",
+          ),
+        );
     }
   };
 
@@ -161,17 +168,9 @@ export default function BecomePartnerPageContent() {
           </div>
         ) : null}
 
-        {feedback ? (
-          <p className="mt-5 rounded-2xl border border-[#abefc6] bg-[#ecfdf3] px-4 py-3 text-sm text-[#067647]">
-            {feedback}
-          </p>
-        ) : null}
-
-        {error ? (
-          <p className="mt-5 rounded-2xl border border-[#fecdca] bg-[#fef3f2] px-4 py-3 text-sm text-[#b42318]">
-            {error}
-          </p>
-        ) : null}
+        {/* Feedback and error messages now shown via toast */}
+        {feedback ? toast.success(feedback) : null}
+        {error ? toast.error(error) : null}
 
         {isApproved ? (
           <div className="mt-6 rounded-2xl border border-[#c7d7fe] bg-[#eef4ff] p-5 text-sm text-[#29447a]">

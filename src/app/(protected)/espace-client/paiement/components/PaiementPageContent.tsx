@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import Link from "next/link";
 import { ArrowRight, LifeBuoy, Plus, Tag } from "lucide-react";
 
@@ -36,6 +37,11 @@ export default function PaiementPageContent() {
     null,
   );
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  if (feedback) {
+    toast(feedback);
+    setFeedback(null);
+  }
   const [promoCode, setPromoCode] = useState("");
 
   const walletBalance = useMemo(() => {
@@ -81,11 +87,7 @@ export default function PaiementPageContent() {
 
   return (
     <section className="mx-auto min-h-[72vh] w-full max-w-7xl px-2 py-3 sm:px-4 lg:px-6">
-      {feedback ? (
-        <div className="mb-4 rounded-2xl bg-[#111827] px-4 py-3 text-sm text-white">
-          {feedback}
-        </div>
-      ) : null}
+      {/* Feedback now shown via toast */}
 
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
@@ -111,11 +113,7 @@ export default function PaiementPageContent() {
         </button>
       </div>
 
-      {error ? (
-        <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-          {error}
-        </div>
-      ) : null}
+      {error ? toast.error(error) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.9fr_0.9fr]">
         <div className="space-y-6">

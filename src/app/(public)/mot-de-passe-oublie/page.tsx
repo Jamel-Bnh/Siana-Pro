@@ -21,10 +21,12 @@ export default function ForgotPasswordPage() {
     try {
       const res = await apiForgotPassword(email);
       if (res.ok) {
-        setSuccess("Un e-mail de réinitialisation vous a été envoyé si votre compte existe.");
+        setSuccess(
+          "Un e-mail de réinitialisation vous a été envoyé si votre compte existe.",
+        );
         setEmail("");
       } else {
-        setError(res.data?.message || "Une erreur est survenue. Veuillez réessayer.");
+        setError("Une erreur est survenue. Veuillez réessayer.");
       }
     } catch {
       setError("Erreur de connexion au serveur.");
@@ -37,10 +39,14 @@ export default function ForgotPasswordPage() {
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-bold text-[#101828]">Mot de passe oublié</h1>
       <p className="mt-4 text-[#475467]">
-        Entrez l&apos;adresse e-mail associée à votre compte Pro pour recevoir un lien de réinitialisation.
+        Entrez l&apos;adresse e-mail associée à votre compte Pro pour recevoir
+        un lien de réinitialisation.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 rounded-2xl border border-[#d9e3f4] bg-white p-6 shadow-sm space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 rounded-2xl border border-[#d9e3f4] bg-white p-6 shadow-sm space-y-4"
+      >
         {error && (
           <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm">
             {error}
@@ -51,9 +57,12 @@ export default function ForgotPasswordPage() {
             {success}
           </div>
         )}
-        
+
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+          <label
+            htmlFor="email"
+            className="block text-sm font-semibold text-gray-700 mb-2"
+          >
             Adresse e-mail
           </label>
           <input
@@ -78,7 +87,10 @@ export default function ForgotPasswordPage() {
       </form>
 
       <div className="mt-8">
-        <Link href="/login" className="text-sm font-semibold text-[#1f4fbf] hover:text-[#18398e] transition-colors">
+        <Link
+          href="/login"
+          className="text-sm font-semibold text-[#1f4fbf] hover:text-[#18398e] transition-colors"
+        >
           &larr; Retour vers la connexion
         </Link>
       </div>
