@@ -245,9 +245,7 @@ export default function ReservationsPageContent() {
               }}
               onPay={(orderId) => {
                 void payReservation(orderId)
-                  .then(() =>
-                    setFeedbackMessage("Redirection vers Konnect..."),
-                  )
+                  .then(() => setFeedbackMessage("Redirection vers Konnect..."))
                   .catch((payError) => {
                     setFeedbackMessage(
                       payError instanceof Error

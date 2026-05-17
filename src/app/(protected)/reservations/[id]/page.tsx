@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Suspense, useMemo, useState } from "react";
-import { toast } from "sonner";
 import { useParams, useRouter } from "next/navigation";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   CalendarDays,
@@ -11,7 +11,6 @@ import {
   FileImage,
   FileText,
   MapPin,
-  RotateCcw,
   UserCircle2,
   XCircle,
 } from "lucide-react";
@@ -49,7 +48,6 @@ function ReservationDetailsInner() {
     busy,
     cancelReservation,
     payReservation,
-    rebookReservation,
   } = useReservationDetails(
     Number.isFinite(reservationId) ? reservationId : null,
   );
@@ -80,42 +78,42 @@ function ReservationDetailsInner() {
     <div className="min-h-screen bg-[#f4f4f5]">
       <ReservationsNavbar profile={null} />
 
-      <main className="mx-auto w-full max-w-360 px-7 py-8">
+      <main className="mx-auto w-full max-w-360 px-3 py-4 sm:px-6 sm:py-6 lg:px-7 lg:py-8">
         <button
           type="button"
           onClick={() => router.push("/espace-client/reservations")}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#475467] hover:text-[#ff6b00]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#475467] hover:text-[#ff6b00] sm:text-sm"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           Retour aux reservations
         </button>
 
         {loading ? (
-          <div className="mt-6 h-90 rounded-2xl bg-[#e9eaee]" />
+          <div className="mt-4 h-80 rounded-lg bg-[#e9eaee] sm:mt-6 sm:h-90 sm:rounded-2xl" />
         ) : error || !reservation ? (
-          <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:mt-6 sm:rounded-2xl sm:p-6 sm:text-sm">
             {error || "Reservation introuvable."}
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
-            <section className="rounded-3xl border border-[#e4e7ec] bg-white p-6">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-4 lg:gap-6 lg:grid-cols-[2fr_1fr]">
+            <section className="rounded-lg border border-[#e4e7ec] bg-white p-3 sm:rounded-3xl sm:p-6">
               <div className="flex items-center gap-3">
-                <h1 className="text-3xl font-semibold text-[#101828]">
+                <h1 className="text-lg font-semibold text-[#101828] sm:text-2xl lg:text-3xl">
                   {isQuote ? "Demande de devis" : "Reservation"} #
                   {reservation.id}
                 </h1>
                 {locallyCanceled ? (
-                  <span className="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-sm font-medium text-red-700">
+                  <span className="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 sm:px-3 sm:py-1 sm:text-sm">
                     Annulée
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-sm text-[#667085]">
+              <p className="mt-1 text-xs text-[#667085] sm:mt-2 sm:text-sm">
                 {reservation.service_label || artisan?.specialty || "Service"}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div className="rounded-2xl bg-[#f8fafc] p-4">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:mt-6 sm:gap-3 md:grid-cols-2 lg:gap-5">
+                <div className="rounded-lg bg-[#f8fafc] p-2.5 sm:rounded-2xl sm:p-4">
                   <p className="text-xs font-medium text-[#667085]">Artisan</p>
                   <div className="mt-2 flex items-center gap-3">
                     <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#eef2f7]">
@@ -146,11 +144,11 @@ function ReservationDetailsInner() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#f8fafc] p-4">
+                <div className="rounded-lg bg-[#f8fafc] p-2.5 sm:rounded-2xl sm:p-4">
                   <p className="text-xs font-medium text-[#667085]">
                     {isQuote ? "Budget / offre" : "Montant"}
                   </p>
-                  <p className="mt-2 text-2xl font-semibold text-[#101828]">
+                  <p className="mt-1 text-xl font-semibold text-[#101828] sm:mt-2 sm:text-2xl">
                     {(
                       reservation.total_price ||
                       reservation.requested_budget ||
@@ -163,63 +161,63 @@ function ReservationDetailsInner() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#f8fafc] p-4">
-                  <p className="inline-flex items-center gap-2 text-xs font-medium text-[#667085]">
-                    <CalendarDays className="h-4 w-4" />
+                <div className="rounded-lg bg-[#f8fafc] p-2.5 sm:rounded-2xl sm:p-4">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#667085] sm:gap-2">
+                    <CalendarDays className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     Date souhaitée
                   </p>
-                  <p className="mt-2 text-sm text-[#344054]">
+                  <p className="mt-1 line-clamp-2 text-xs text-[#344054] sm:mt-2 sm:text-sm">
                     {formatDate(reservation.scheduled_at)}
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#f8fafc] p-4">
-                  <p className="inline-flex items-center gap-2 text-xs font-medium text-[#667085]">
-                    <MapPin className="h-4 w-4" />
+                <div className="rounded-lg bg-[#f8fafc] p-2.5 sm:rounded-2xl sm:p-4">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#667085] sm:gap-2">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     Adresse
                   </p>
-                  <p className="mt-2 text-sm text-[#344054]">
+                  <p className="mt-1 line-clamp-2 text-xs text-[#344054] sm:mt-2 sm:text-sm">
                     {reservation.address || "-"}
                   </p>
                 </div>
               </div>
 
               {reservation.notes ? (
-                <div className="mt-5 rounded-2xl border border-[#e4e7ec] p-4">
+                <div className="mt-3 rounded-lg border border-[#e4e7ec] p-2.5 sm:mt-5 sm:rounded-2xl sm:p-4">
                   <p className="text-xs font-medium text-[#667085]">
                     {isQuote ? "Description du besoin" : "Notes"}
                   </p>
-                  <p className="mt-2 text-sm text-[#344054]">
+                  <p className="mt-1 text-xs text-[#344054] sm:mt-2 sm:text-sm">
                     {reservation.notes}
                   </p>
                 </div>
               ) : null}
 
               {reservation.quote_response ? (
-                <div className="mt-5 rounded-2xl border border-[#d7e3ff] bg-[#f7faff] p-4">
+                <div className="mt-3 rounded-lg border border-[#d7e3ff] bg-[#f7faff] p-2.5 sm:mt-5 sm:rounded-2xl sm:p-4">
                   <p className="text-xs font-medium text-[#4f67a0]">
                     Reponse de l&apos;artisan
                   </p>
-                  <p className="mt-2 text-sm text-[#1f2a44]">
+                  <p className="mt-1 text-xs text-[#1f2a44] sm:mt-2 sm:text-sm">
                     {reservation.quote_response}
                   </p>
                 </div>
               ) : null}
 
               {reservation.quote_images.length > 0 ? (
-                <div className="mt-5 rounded-2xl border border-[#e4e7ec] p-4">
-                  <p className="inline-flex items-center gap-2 text-xs font-medium text-[#667085]">
-                    <FileImage className="h-4 w-4" />
+                <div className="mt-3 rounded-lg border border-[#e4e7ec] p-2.5 sm:mt-5 sm:rounded-2xl sm:p-4">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#667085] sm:gap-2">
+                    <FileImage className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     Photos envoyees
                   </p>
-                  <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+                  <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 sm:gap-3 md:grid-cols-3">
                     {reservation.quote_images.map((image) => (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         key={image}
                         src={image}
                         alt="Photo du devis"
-                        className="h-28 w-full rounded-2xl object-cover"
+                        className="h-20 w-full rounded-lg object-cover sm:h-28 sm:rounded-2xl"
                       />
                     ))}
                   </div>
@@ -227,8 +225,10 @@ function ReservationDetailsInner() {
               ) : null}
             </section>
 
-            <aside className="space-y-4 rounded-3xl border border-[#e4e7ec] bg-white p-6">
-              <h2 className="text-lg font-semibold text-[#101828]">Actions</h2>
+            <aside className="space-y-2 rounded-lg border border-[#e4e7ec] bg-white p-2.5 sm:space-y-4 sm:rounded-3xl sm:p-6">
+              <h2 className="text-sm font-semibold text-[#101828] sm:text-lg">
+                Actions
+              </h2>
 
               <button
                 type="button"
@@ -247,9 +247,9 @@ function ReservationDetailsInner() {
                       );
                     });
                 }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-[#fda29b] text-sm font-semibold text-[#d92d20] hover:bg-[#fff5f5] disabled:opacity-60"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#fda29b] text-xs font-semibold text-[#d92d20] hover:bg-[#fff5f5] disabled:opacity-60 sm:h-11 sm:gap-2 sm:rounded-2xl sm:text-sm"
               >
-                <XCircle className="h-4 w-4" />
+                <XCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {locallyCanceled ? "Annulée" : "Annuler"}
               </button>
 
@@ -274,9 +274,9 @@ function ReservationDetailsInner() {
                       );
                     });
                 }}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#ff6b00] text-sm font-semibold text-white hover:bg-[#e86000] disabled:opacity-60"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#ff6b00] text-xs font-semibold text-white hover:bg-[#e86000] disabled:opacity-60 sm:h-11 sm:gap-2 sm:rounded-2xl sm:text-sm"
               >
-                <CreditCard className="h-4 w-4" />
+                <CreditCard className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {isPaid
                   ? "Deja paye"
                   : isQuote
@@ -285,22 +285,24 @@ function ReservationDetailsInner() {
               </button>
 
               {invoice ? (
-                <div className="rounded-2xl border border-[#d0d5dd] p-4 text-sm text-[#475467]">
+                <div className="rounded-lg border border-[#d0d5dd] p-2.5 text-xs text-[#475467] sm:rounded-2xl sm:p-4 sm:text-sm">
                   <p className="font-semibold text-[#1f2a44]">Facture</p>
                   <p className="mt-1">N° {invoice.invoice_number}</p>
-                  <p className="mt-1">
+                  <p className="mt-1 truncate">
                     Emise le {formatDate(invoice.issued_at)}
                   </p>
-                  <p className="mt-2 inline-flex items-center gap-2 text-[#344054]">
-                    <FileText className="h-4 w-4" />
-                    Montant {invoice.amount} TND
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-[#344054] sm:gap-2">
+                    <FileText className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span className="truncate">
+                      Montant {invoice.amount} TND
+                    </span>
                   </p>
                 </div>
               ) : null}
 
               <Link
                 href="/espace-client/reservations"
-                className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-[#d0d5dd] text-sm font-medium text-[#475467] hover:bg-[#f8fafc]"
+                className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-[#d0d5dd] text-xs font-medium text-[#475467] hover:bg-[#f8fafc] sm:h-11 sm:rounded-2xl sm:text-sm"
               >
                 Retour a la liste
               </Link>
