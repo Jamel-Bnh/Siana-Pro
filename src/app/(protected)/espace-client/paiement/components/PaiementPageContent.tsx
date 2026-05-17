@@ -86,15 +86,15 @@ export default function PaiementPageContent() {
   }
 
   return (
-    <section className="mx-auto min-h-[72vh] w-full max-w-7xl px-2 py-3 sm:px-4 lg:px-6">
+    <section className="mx-auto min-h-[72vh] w-full max-w-7xl overflow-x-hidden px-3 py-3 sm:px-4 lg:px-6">
       {/* Feedback now shown via toast */}
 
-      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <h1 className="text-[34px] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#111827] md:text-[50px]">
+      <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+        <div className="min-w-0">
+          <h1 className="max-w-2xl min-w-0 break-words text-[28px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#111827] sm:text-[36px] md:text-[48px]">
             Paiement &amp; Facturation
           </h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-7 text-[#4b679b]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4b679b] sm:text-[15px] sm:leading-7">
             Gerez vos methodes de paiement securisees et consultez
             l&apos;historique de vos factures pour vos services de maintenance.
           </p>
@@ -106,7 +106,7 @@ export default function PaiementPageContent() {
             setEditingMethod(null);
             setModalOpen(true);
           }}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1d5fd4] px-5 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(29,95,212,0.28)] hover:bg-[#1a57c2]"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1d5fd4] px-5 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(29,95,212,0.28)] hover:bg-[#1a57c2] sm:w-auto"
         >
           <Plus className="h-4 w-4" />
           Ajouter une carte
@@ -115,8 +115,8 @@ export default function PaiementPageContent() {
 
       {error ? toast.error(error) : null}
 
-      <div className="grid gap-6 xl:grid-cols-[1.9fr_0.9fr]">
-        <div className="space-y-6">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.9fr)_minmax(320px,0.9fr)]">
+        <div className="min-w-0 space-y-6">
           <PaymentMethodsPanel
             methods={paymentMethods}
             saving={savingMethod}
@@ -158,12 +158,12 @@ export default function PaiementPageContent() {
           />
         </div>
 
-        <div className="space-y-5">
-          <article className="rounded-2xl bg-[linear-gradient(130deg,#1f63d8_0%,#2152bd_100%)] p-5 text-white shadow-[0_16px_35px_rgba(24,76,190,0.34)]">
+        <div className="min-w-0 space-y-5">
+          <article className="rounded-2xl bg-[linear-gradient(130deg,#1f63d8_0%,#2152bd_100%)] p-5 text-white shadow-[0_16px_35px_rgba(24,76,190,0.34)] sm:p-6">
             <p className="text-[18px] font-medium text-white/88">
               Solde Siana Pro
             </p>
-            <p className="mt-2 text-[46px] font-extrabold leading-[1.05] tracking-[-0.02em]">
+            <p className="mt-2 min-w-0 break-all text-[32px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[46px]">
               {walletBalance}
             </p>
 
@@ -184,14 +184,14 @@ export default function PaiementPageContent() {
           </article>
 
           <article className="rounded-2xl border border-[#dbe3f1] bg-white p-4 shadow-[0_10px_25px_rgba(15,23,42,0.05)]">
-            <div className="flex items-center gap-2 text-[#7d58d8]">
-              <Tag className="h-4 w-4" />
-              <p className="text-[25px] font-semibold text-[#1f2937]">
+            <div className="flex min-w-0 items-center gap-2 text-[#7d58d8]">
+              <Tag className="h-4 w-4 shrink-0" />
+              <p className="min-w-0 break-words text-[20px] font-semibold text-[#1f2937] sm:text-[25px]">
                 Code Promo
               </p>
             </div>
 
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
               <input
                 value={promoCode}
                 onChange={(event) => setPromoCode(event.target.value)}
@@ -201,7 +201,7 @@ export default function PaiementPageContent() {
               <button
                 type="button"
                 onClick={handlePromoApply}
-                className="inline-flex h-11 items-center justify-center rounded-xl bg-[#141923] px-4 text-sm font-semibold text-white hover:bg-[#0f141d]"
+                className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#141923] px-4 text-sm font-semibold text-white hover:bg-[#0f141d] sm:w-auto"
               >
                 Appliquer
               </button>
@@ -214,7 +214,7 @@ export default function PaiementPageContent() {
                 <LifeBuoy className="h-5 w-5" />
               </span>
 
-              <div>
+              <div className="min-w-0">
                 <p className="text-lg font-semibold text-[#1a2f59]">
                   Besoin d&apos;aide ?
                 </p>

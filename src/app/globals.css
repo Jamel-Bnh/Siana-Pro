@@ -50,6 +50,11 @@
 
 body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  overflow-x: hidden;
 }
 
 @keyframes skeleton-breathe {

@@ -59,15 +59,15 @@ export default function PaymentMethodsPanel({
 }: PaymentMethodsPanelProps) {
   return (
     <section className="overflow-hidden rounded-2xl border border-[#d3dce9] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.05)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[#e6ecf5] px-5 py-4">
-        <div className="flex items-center gap-2 text-[#121926]">
-          <CreditCard className="h-5 w-5 text-[#1e5fd4]" />
-          <h2 className="text-[31px] font-semibold">
+      <div className="flex flex-col gap-3 border-b border-[#e6ecf5] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex min-w-0 items-start gap-2 text-[#121926] sm:items-center">
+          <CreditCard className="mt-1 h-5 w-5 shrink-0 text-[#1e5fd4] sm:mt-0" />
+          <h2 className="min-w-0 break-words text-[20px] font-semibold leading-tight sm:text-[24px] lg:text-[31px]">
             Methodes de paiement enregistrees
           </h2>
         </div>
 
-        <div className="inline-flex items-center gap-1 rounded-full border border-[#ccead2] bg-[#ecfdf3] px-2.5 py-1 text-xs font-medium text-[#16a34a]">
+        <div className="inline-flex w-fit items-center gap-1 rounded-full border border-[#ccead2] bg-[#ecfdf3] px-2.5 py-1 text-xs font-medium text-[#16a34a]">
           <Lock className="h-3.5 w-3.5" />
           Securise
         </div>
@@ -75,7 +75,7 @@ export default function PaymentMethodsPanel({
 
       <div>
         {methods.length === 0 ? (
-          <div className="px-5 py-8 text-center">
+          <div className="px-4 py-8 text-center sm:px-5">
             <p className="text-base font-semibold text-[#1f2937]">
               Aucun moyen de paiement enregistre
             </p>
@@ -89,12 +89,12 @@ export default function PaymentMethodsPanel({
             return (
               <article
                 key={method.id}
-                className="border-t border-[#e6ecf5] px-5 py-4 first:border-t-0"
+                className="border-t border-[#e6ecf5] px-4 py-4 first:border-t-0 sm:px-5"
               >
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <div className="flex items-start gap-4">
+                  <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                     <span
-                      className={`inline-flex h-11 min-w-15 items-center justify-center rounded-xl border px-2 text-sm font-bold uppercase tracking-[0.03em] ${
+                      className={`inline-flex h-11 min-w-[60px] shrink-0 items-center justify-center rounded-xl border px-2 text-sm font-bold uppercase tracking-[0.03em] ${
                         method.type === "wallet"
                           ? "border-[#d8d1ff] bg-[linear-gradient(135deg,#8b76ff_0%,#6ea4ff_100%)] text-white"
                           : "border-[#d7e2fb] bg-[#f5f8ff] text-[#2657b8]"
@@ -103,9 +103,9 @@ export default function PaymentMethodsPanel({
                       {providerBadgeLabel(method)}
                     </span>
 
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-[17px] font-semibold text-[#111827]">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <p className="min-w-0 break-words text-[16px] font-semibold text-[#111827] sm:text-[17px]">
                           {cardTitle(method)}
                         </p>
                         {method.is_default ? (
@@ -114,7 +114,7 @@ export default function PaymentMethodsPanel({
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 text-sm text-[#5f739b]">
+                      <p className="mt-1 break-words text-sm text-[#5f739b]">
                         {cardSubtitle(method)}
                       </p>
                     </div>
