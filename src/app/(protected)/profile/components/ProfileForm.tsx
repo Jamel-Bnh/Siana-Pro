@@ -56,7 +56,7 @@
     return (
       <div className="flex flex-col gap-1.5">
         <label className="text-sm font-semibold text-gray-800">{label}</label>
-        <div className="flex items-center gap-2.5 border border-gray-200 rounded-xl px-3.5 py-2.5 bg-gray-100 focus-within:border-blue-400 focus-within:ring-1 focus-within:ring-blue-100 transition-all">
+        <div className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 transition-all focus-within:border-blue-400 focus-within:ring-1 focus-within:ring-blue-100 sm:px-3.5">
           <span className="text-[rgba(76,102,154,1)] shrink-0">{icon}</span>
           {children}
         </div>
@@ -140,22 +140,6 @@
         strokeLinejoin="round"
         strokeWidth={2}
         d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-      />
-    </svg>
-  );
-
-  const DelegationIcon = (
-    <svg
-      className="w-4 h-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M8 10h.01M12 10h.01M16 10h.01M9 16h6M4 6h16M4 18h16M5 6v12M19 6v12"
       />
     </svg>
   );
@@ -255,9 +239,6 @@
     }, [districtId, districts, profile?.delegation_id]);
     /* eslint-enable react-hooks/set-state-in-effect */
 
-    const selectedDistrict =
-      districts.find((district) => String(district.id) === districtId) ?? null;
-
     function handleDistrictChange(nextDistrictId: string) {
       setDistrictId(nextDistrictId);
       if (!nextDistrictId) {
@@ -311,22 +292,22 @@
     }
 
     return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+      <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
         {/* Avatar Section */}
         {avatarSection && (
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8">
             {avatarSection}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
           <Field label="Nom" icon={PersonIcon}>
             <input
               type="text"
               value={lastName}
               onChange={(event) => setLastName(event.target.value)}
               placeholder="Votre nom"
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+              className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
             />
           </Field>
 
@@ -336,7 +317,7 @@
               value={firstName}
               onChange={(event) => setFirstName(event.target.value)}
               placeholder="Votre prenom"
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+              className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
             />
           </Field>
 
@@ -346,7 +327,7 @@
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Votre adresse email"
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+              className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
             />
           </Field>
 
@@ -356,7 +337,7 @@
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="+216 XX XXX XXX"
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+              className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
             />
           </Field>
 
@@ -367,7 +348,7 @@
                 value={address}
                 onChange={(event) => setAddress(event.target.value)}
                 placeholder="Rue, numero, appartement..."
-                className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+                className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
               />
             </Field>
           </div>
@@ -377,7 +358,7 @@
               value={districtId}
               onChange={(event) => handleDistrictChange(event.target.value)}
               disabled={locationsLoading}
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent appearance-none border-none focus:ring-0 cursor-pointer disabled:text-gray-400 pr-6"
+              className="w-full flex-1 cursor-pointer appearance-none border-none bg-transparent pr-6 text-sm text-gray-800 outline-none focus:ring-0 disabled:text-gray-400"
             >
               <option value="">
                 {locationsLoading ? "Chargement..." : "Aucun gouvernorat"}
@@ -399,18 +380,18 @@
               value={postalCode}
               onChange={(event) => setPostalCode(event.target.value)}
               placeholder="1001"
-              className="flex-1 text-sm text-gray-800 outline-none bg-transparent placeholder:text-gray-400"
+              className="w-full flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
             />
           </Field>
         </div>
 
         {saveError && <p className="mt-4 text-sm text-red-500">{saveError}</p>}
 
-        <div className="flex items-center justify-between mt-8 pt-5 border-t border-gray-100">
+        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={onCancel}
-            className="text-sm font-semibold text-blue-600 hover:underline"
+            className="text-sm font-semibold text-blue-600 hover:underline sm:px-0"
           >
             Annuler
           </button>
@@ -418,7 +399,7 @@
             type="button"
             onClick={handleSubmit}
             disabled={saveStatus === "saving"}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:bg-blue-400 sm:w-auto"
           >
             {saveStatus === "saving" ? (
               <>

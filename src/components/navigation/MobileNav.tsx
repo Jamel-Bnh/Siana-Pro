@@ -33,12 +33,24 @@ import { logoutAndRedirect } from "@/app/(auth)/actions";
 import { cn } from "@/lib/utils";
 import type { SessionUser } from "@/types/auth";
 
-const MOBILE_LINKS = [
+type MobileLink = {
+  href: string;
+  icon: typeof Home;
+  label: string;
+  showIf?: (user: SessionUser | null) => boolean;
+};
+
+const MOBILE_LINKS: MobileLink[] = [
   { href: "/", icon: Home, label: "Accueil" },
   { href: "/service-page", icon: Briefcase, label: "Services" },
-  { href: "/devenir-partenaire", icon: Briefcase, label: "Partenaire" },
+  {
+    href: "/devenir-partenaire",
+    icon: Briefcase,
+    label: "Partenaire",
+    showIf: (user: SessionUser | null) => !isPartnerUser(user),
+  },
   { href: "/aide", icon: LifeBuoy, label: "Aide" },
-];
+] as const;
 
 // Keyed by user.id so state resets automatically when the user changes — no effect needed.
 function Avatar({
@@ -103,12 +115,15 @@ export default function MobileNav() {
       ? ESPACE_ARTISAN_NAV_ITEMS
       : ESPACE_CLIENT_NAV_ITEMS;
   const canSwitch = Boolean(user && isPartnerUser(user) && setAccountMode);
+  const visibleMobileLinks = MOBILE_LINKS.filter(
+    (link) => !link.showIf || link.showIf(user),
+  );
 
   return (
     <>
       <nav className="fixed bottom-0 left-0 right-0 md:hidden bg-white border-t border-gray-200 z-40">
         <div className="flex items-center h-16">
-          {MOBILE_LINKS.map(({ href, icon: Icon, label }) => {
+          {visibleMobileLinks.map(({ href, icon: Icon, label }) => {
             const active =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (

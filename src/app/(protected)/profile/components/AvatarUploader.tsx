@@ -83,12 +83,12 @@ export default function AvatarUploader({
   const busy = uploading || removing;
 
   return (
-    <div className="flex items-start gap-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
       {/* Avatar preview */}
-      <div className="relative shrink-0">
-        <div className="w-20 h-20 rounded-full overflow-hidden bg-[#8B9E8E] border-2 border-gray-200">
+      <div className="relative shrink-0 self-center sm:self-auto">
+        <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-gray-200 bg-[#8B9E8E]">
           {uploading ? (
-            <div className="w-full h-full flex items-center justify-center bg-gray-100">
+            <div className="flex h-full w-full items-center justify-center bg-gray-100">
               <svg className="w-6 h-6 text-gray-400 animate-spin" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -108,18 +108,18 @@ export default function AvatarUploader({
       </div>
 
       {/* Info + actions */}
-      <div className="flex-1 min-w-0">
-        <p className="font-bold text-gray-900 text-base mb-1">Photo de profil</p>
-        <p className="text-gray-400 text-sm mb-3 leading-snug">
+      <div className="min-w-0 flex-1 text-center sm:text-left">
+        <p className="mb-1 text-base font-bold text-gray-900">Photo de profil</p>
+        <p className="mb-3 text-sm leading-snug text-gray-400">
           Cette photo sera visible par les prestataires. PNG, JPG ou GIF (Max. 2MB).
         </p>
         {error && <p className="text-red-500 text-xs mb-2">{error}</p>}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="px-4 py-2 border border-[rgba(17,82,212,0.15)] rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors disabled:opacity-50"
+            className="rounded-lg border border-[rgba(17,82,212,0.15)] px-4 py-2 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 disabled:opacity-50"
           >
             {uploading ? "Telechargement..." : "Changer la photo"}
           </button>

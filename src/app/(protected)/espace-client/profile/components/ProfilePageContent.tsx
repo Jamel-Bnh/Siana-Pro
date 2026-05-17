@@ -41,15 +41,15 @@ export default function ProfilePageContent() {
   }
 
   return (
-    <section className="min-h-[72vh] px-1 pt-1 pb-10">
-      <h1 className="text-3xl font-bold text-[#1f3d7a]">
+    <section className="min-h-[72vh] px-4 pb-10 pt-2 sm:px-6 lg:px-0">
+      <h1 className="text-2xl font-bold text-[#1f3d7a] sm:text-3xl">
         Informations personnelles
       </h1>
-      <p className="mt-1 text-sm text-[#5f739b]">
+      <p className="mt-1 max-w-2xl text-sm leading-6 text-[#5f739b]">
         Gerez vos informations personnelles et vos preferences de contact.
       </p>
 
-      <div className="mt-6">
+      <div className="mt-5 sm:mt-6">
         <ProfileForm
           profile={profile}
           loading={loading}
