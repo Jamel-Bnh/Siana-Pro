@@ -60,11 +60,11 @@ export default function FavoriteArtisanCard({
       {/* Cover image */}
       <div className="relative h-44 sm:h-56 md:h-48 lg:h-52 overflow-hidden bg-[#f0e6d9]">
         {imageSrc ? (
-            <img
-              src={imageSrc}
-              alt={artisan.name}
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            />
+          <img
+            src={imageSrc}
+            alt={artisan.name}
+            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#f6d7b4] via-[#f3e4cc] to-[#ead5b0] text-3xl font-bold text-[#7c4a1b]">
             {artisan.name?.trim()?.slice(0, 1).toUpperCase() || "A"}
@@ -121,7 +121,9 @@ export default function FavoriteArtisanCard({
 
         {/* Price + Reserve */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="text-[14px] font-medium text-[#22150f]">{priceLabel}</div>
+          <div className="text-[14px] font-medium text-[#22150f]">
+            {priceLabel}
+          </div>
           <div className="flex items-center gap-2">
             <Link
               href={`/artisan/${artisan.id}`}
