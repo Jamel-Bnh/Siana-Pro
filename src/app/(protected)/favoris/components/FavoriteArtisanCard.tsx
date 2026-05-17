@@ -56,15 +56,15 @@ export default function FavoriteArtisanCard({
   const location = artisan.location?.trim() || "Tunisie";
 
   return (
-    <article className="group w-full overflow-hidden rounded-4xl border border-[#e8e0d6] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+    <article className="group w-full min-w-0 overflow-hidden rounded-4xl border border-[#e8e0d6] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
       {/* Cover image */}
-      <div className="relative h-45 overflow-hidden bg-[#f0e6d9]">
+      <div className="relative h-44 sm:h-56 md:h-48 lg:h-52 overflow-hidden bg-[#f0e6d9]">
         {imageSrc ? (
-          <img
-            src={imageSrc}
-            alt={artisan.name}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+            <img
+              src={imageSrc}
+              alt={artisan.name}
+              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#f6d7b4] via-[#f3e4cc] to-[#ead5b0] text-3xl font-bold text-[#7c4a1b]">
             {artisan.name?.trim()?.slice(0, 1).toUpperCase() || "A"}
@@ -86,7 +86,7 @@ export default function FavoriteArtisanCard({
       </div>
 
       {/* Body */}
-      <div className="px-5 pb-5 pt-4">
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 sm:pt-4">
         {/* Specialty badge + Rating */}
         <div className="mb-3 flex items-center justify-between gap-2">
           <span
@@ -106,13 +106,13 @@ export default function FavoriteArtisanCard({
         </div>
 
         {/* Name */}
-        <h3 className="mb-1 text-[18px] font-bold leading-tight text-[#1a0e08]">
+        <h3 className="mb-1 text-[16px] sm:text-[18px] font-bold leading-tight text-[#1a0e08] truncate">
           {artisan.name}
         </h3>
 
         {/* Location — from backend (delegation · district) */}
-        <div className="mb-4 flex items-center gap-1.5 text-[13px] text-[#9a7a60]">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
+        <div className="mb-4 flex items-center gap-1.5 text-sm text-[#9a7a60]">
+          <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
           <span className="truncate">{location}</span>
         </div>
 
@@ -120,21 +120,19 @@ export default function FavoriteArtisanCard({
         <div className="mb-4 border-t border-[#f0e6dc]" />
 
         {/* Price + Reserve */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="text-[14px] font-medium text-[#22150f]">
-            {priceLabel}
-          </div>
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="text-[14px] font-medium text-[#22150f]">{priceLabel}</div>
           <div className="flex items-center gap-2">
             <Link
               href={`/artisan/${artisan.id}`}
-              className="rounded-full border border-[#ffd6b8] bg-[#fff4ea] px-4 py-2 text-[13px] font-semibold text-[#d95e00] transition-colors hover:bg-[#ffecdd]"
+              className="rounded-full border border-[#ffd6b8] bg-[#fff4ea] px-3 py-1.5 text-sm sm:px-4 sm:py-2 font-semibold text-[#d95e00] transition-colors hover:bg-[#ffecdd]"
             >
               Profil
             </Link>
             <button
               type="button"
               onClick={() => onReserve(artisan)}
-              className="rounded-full bg-[#ff6b00] px-5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#e55f00]"
+              className="rounded-full bg-[#ff6b00] px-4 sm:px-5 py-2 text-sm sm:text-[14px] font-semibold text-white transition-colors hover:bg-[#e55f00]"
             >
               Reserver
             </button>
