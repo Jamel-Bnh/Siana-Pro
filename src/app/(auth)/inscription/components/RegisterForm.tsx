@@ -9,6 +9,7 @@ import {
   getGoogleOAuthUrlAction,
   registerAction,
 } from "@/app/(auth)/actions";
+import { useNavigationProgress } from "@/providers/navigation-progress-provider";
 
 /* Solid filled SVG icons for form fields */
 const UserIcon = ({ className }: { className?: string }) => (
@@ -143,6 +144,7 @@ function sanitizeReferralCode(value: string | null | undefined) {
 
 export default function RegisterForm() {
   const router = useRouter();
+  const { start, done } = useNavigationProgress();
   const searchParams = useSearchParams();
   const referralFromUrl = useMemo(() => {
     return sanitizeReferralCode(
@@ -190,6 +192,7 @@ export default function RegisterForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    start();
     setLoading(true);
 
     try {
@@ -202,6 +205,7 @@ export default function RegisterForm() {
 
       if (!result.success) {
         setError(result.message);
+        done();
         return;
       }
 
@@ -213,6 +217,7 @@ export default function RegisterForm() {
       router.push("/login?registered=true");
     } catch {
       setError("Erreur de connexion au serveur");
+      done();
     } finally {
       setLoading(false);
     }
@@ -221,6 +226,7 @@ export default function RegisterForm() {
   const handleGoogleSignup = async () => {
     setError("");
     setSocialLoading(true);
+    start();
 
     try {
       const redirectTo = getRedirectTarget();
@@ -235,8 +241,10 @@ export default function RegisterForm() {
       }
 
       setError(result.message || "Impossible de continuer avec Google.");
+      done();
     } catch {
       setError("Erreur de connexion au serveur");
+      done();
     } finally {
       setSocialLoading(false);
     }
@@ -245,6 +253,7 @@ export default function RegisterForm() {
   const handleFacebookSignup = async () => {
     setError("");
     setSocialLoading(true);
+    start();
 
     try {
       const redirectTo = getRedirectTarget();
@@ -259,8 +268,10 @@ export default function RegisterForm() {
       }
 
       setError(result.message || "Impossible de continuer avec Facebook.");
+      done();
     } catch {
       setError("Erreur de connexion au serveur");
+      done();
     } finally {
       setSocialLoading(false);
     }

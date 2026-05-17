@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Shield } from "lucide-react";
 
 import { logoutAction } from "@/app/(auth)/actions";
+import { useNavigationProgress } from "@/providers/navigation-progress-provider";
 import { useParametres } from "../hooks/useParametres";
 import ParametresPageSkeleton from "./ParametresPageSkeleton";
 import AccountSecurityCard from "./cards/AccountSecurityCard";
@@ -18,6 +19,7 @@ import PasswordChangeModal from "./modals/PasswordChangeModal";
 
 export default function ParametresPageContent() {
   const router = useRouter();
+  const { start, done } = useNavigationProgress();
   const shouldReduceMotion = useReducedMotion();
 
   const {
@@ -101,11 +103,13 @@ export default function ParametresPageContent() {
     }
 
     try {
+      start();
       await deleteAccount();
       await logoutAction();
       router.replace("/login");
       router.refresh();
     } catch (deleteError) {
+      done();
       toast.error(
         deleteError instanceof Error
           ? deleteError.message
