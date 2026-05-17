@@ -17,7 +17,8 @@ import {
   useAccountMode,
   useSetAccountMode,
 } from "@/components/auth/SessionUserProvider";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { mobileNavState } from "@/lib/nav-state";
 import { usePathname } from "next/navigation";
 import { useFormStatus } from "react-dom";
 import {
@@ -118,6 +119,13 @@ export default function MobileNav() {
   const visibleMobileLinks = MOBILE_LINKS.filter(
     (link) => !link.showIf || link.showIf(user),
   );
+
+  const [isHidden, setIsHidden] = useState(mobileNavState.hidden);
+  useEffect(() => mobileNavState.subscribe(setIsHidden), []);
+
+  if (isHidden) {
+    return null;
+  }
 
   return (
     <>

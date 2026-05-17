@@ -10,6 +10,7 @@ import { ConversationSidebar } from "./chat/sidebar/ConversationSidebar";
 import { ConversationThread } from "./chat/conversationthread/ConversationThread";
 import { resolveChatTheme, resolveClientChatTheme } from "./chat/chat-theme";
 import { useChat } from "../hooks/useChat";
+import { mobileNavState } from "@/lib/nav-state";
 
 const EASE_SMOOTH = [0.16, 1, 0.3, 1] as const;
 
@@ -106,6 +107,11 @@ export default function MessagesPageClient({
     const timer = window.setTimeout(clearPageError, 5_000);
     return () => window.clearTimeout(timer);
   }, [pageError, clearPageError]);
+
+  useEffect(() => {
+    mobileNavState.setHidden(mobileConversationOpen);
+    return () => mobileNavState.setHidden(false);
+  }, [mobileConversationOpen]);
 
   return (
     <div

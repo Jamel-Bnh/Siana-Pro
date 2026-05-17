@@ -7,7 +7,7 @@ export default function EspaceClientLayout({
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
-      <div className="w-full max-w-430 flex-1 px-3 py-4 lg:min-h-[calc(100dvh-88px)] lg:flex lg:items-stretch lg:gap-6 lg:px-6 lg:py-0">
+      <div className="w-full max-w-430 flex-1 px-3 pt-4  pb-20 lg:min-h-[calc(100dvh-88px)] lg:flex lg:items-stretch lg:gap-6 lg:px-6 lg:py-0">
         <aside className="hidden lg:flex lg:w-78 lg:self-stretch lg:justify-center">
           <EspaceClientSidebar />
         </aside>

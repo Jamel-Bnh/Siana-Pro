@@ -170,7 +170,7 @@ export function ConversationThread({
                   }}
                 >
                   <div className="flex items-center cursor-pointer ">
-                    <h2 className="truncate text-[14px] font-semibold text-[#1f3d7a] md:text-[16px]">
+                    <h2 className="truncate text-[14px] font-semibold text-[#1f3d7a] md:text-[16px] max-w-[55vw]">
                       {getConversationTitle(activeConversation)}
                     </h2>
                   </div>
@@ -268,7 +268,7 @@ export function ConversationThread({
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
-            className="min-h-0 flex-1 overflow-y-auto bg-white px-2.5 py-3 md:px-4 md:py-4 lg:px-6 xl:px-7"
+            className="min-h-0 flex-1 overflow-y-auto bg-white px-2 py-2 md:px-4 md:py-4 lg:px-6 xl:px-7"
           >
             {messagesLoading ? (
               <div className="space-y-2.5">
@@ -282,7 +282,7 @@ export function ConversationThread({
                           : "var(--chat-skeleton-highlight)",
                     }}
                     className={cn(
-                      "h-13 w-48 skeleton-alive rounded-2xl",
+                      "h-13 max-w-[72%] sm:w-48 w-full skeleton-alive rounded-2xl",
                       index % 2 === 0 ? "" : "ml-auto",
                     )}
                   />
