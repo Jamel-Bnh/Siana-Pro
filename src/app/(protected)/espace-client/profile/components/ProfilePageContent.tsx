@@ -41,7 +41,7 @@ export default function ProfilePageContent() {
   }
 
   return (
-    <section className="min-h-[72vh] px-1 py-1">
+    <section className="min-h-[72vh] px-1 pt-1 pb-10">
       <h1 className="text-3xl font-bold text-[#1f3d7a]">
         Informations personnelles
       </h1>
