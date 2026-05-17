@@ -111,10 +111,6 @@ export default function MobileNav() {
   const displayName = getUserDisplayName(user);
   const activeMode =
     user && isPartnerUser(user) ? (accountMode ?? "client") : "client";
-  const roleItems =
-    activeMode === "artisan"
-      ? ESPACE_ARTISAN_NAV_ITEMS
-      : ESPACE_CLIENT_NAV_ITEMS;
   const canSwitch = Boolean(user && isPartnerUser(user) && setAccountMode);
   const visibleMobileLinks = MOBILE_LINKS.filter(
     (link) => !link.showIf || link.showIf(user),
@@ -196,7 +192,8 @@ export default function MobileNav() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 32, stiffness: 340 }}
-              className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white rounded-t-2xl shadow-2xl"
+              className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white rounded-t-2xl shadow-2xl pb-4"
+              style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
             >
               {/* Drag handle */}
               <div className="flex justify-center pt-3 pb-2">
@@ -225,14 +222,13 @@ export default function MobileNav() {
               </div>
 
               {/* Links */}
-              <div className="px-3 pb-2 space-y-0.5 max-h-64 overflow-y-auto">
+              <div className="px-3 pb-2 space-y-0.5">
                 {canSwitch && (
                   <button
                     onClick={() => {
                       setAccountMode?.((m) =>
                         m === "artisan" ? "client" : "artisan",
                       );
-                      closeSheet();
                     }}
                     className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-blue-700 hover:bg-blue-50 rounded-xl transition-colors"
                   >
@@ -244,23 +240,39 @@ export default function MobileNav() {
                     </span>
                   </button>
                 )}
-
-                {roleItems.map(({ href, label, icon: Icon }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => closeSheet()}
-                    className={cn(
-                      "flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-colors",
-                      pathname.startsWith(href)
-                        ? "bg-orange-50 text-orange-600"
-                        : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
-                    )}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{label}</span>
-                  </Link>
-                ))}
+                {/* Show only the active role's routes */}
+                <div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeMode}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.18 }}
+                      layout
+                    >
+                      {(activeMode === "artisan"
+                        ? ESPACE_ARTISAN_NAV_ITEMS
+                        : ESPACE_CLIENT_NAV_ITEMS
+                      ).map(({ href, label, icon: Icon }) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          onClick={() => closeSheet()}
+                          className={cn(
+                            "flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-colors",
+                            pathname.startsWith(href)
+                              ? "bg-orange-50 text-orange-600"
+                              : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
+                          )}
+                        >
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span>{label}</span>
+                        </Link>
+                      ))}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </div>
 
               {/* Logout */}
@@ -270,8 +282,7 @@ export default function MobileNav() {
                 </form>
               </div>
 
-              {/* Clear the bottom nav bar */}
-              <div className="h-16" />
+              {/* keep sheet padding via safe-area inset; no spacer required */}
             </motion.div>
           </>
         )}
