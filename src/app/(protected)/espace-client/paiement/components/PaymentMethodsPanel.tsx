@@ -67,7 +67,7 @@ export default function PaymentMethodsPanel({
           </h2>
         </div>
 
-        <div className="inline-flex w-fit items-center gap-1 rounded-full border border-[#ccead2] bg-[#ecfdf3] px-2.5 py-1 text-xs font-medium text-[#16a34a]">
+        <div className="inline-flex w-fit items-center gap-1 rounded-full border border-[#ccead2] bg-[#ecfdf3] px-2.5 py-1 text-xs font-medium text-[#16a34a] mt-2 sm:mt-0">
           <Lock className="h-3.5 w-3.5" />
           Securise
         </div>
@@ -89,7 +89,7 @@ export default function PaymentMethodsPanel({
             return (
               <article
                 key={method.id}
-                className="border-t border-[#e6ecf5] px-4 py-4 first:border-t-0 sm:px-5"
+                className="min-w-0 border-t border-[#e6ecf5] px-4 py-4 first:border-t-0 sm:px-5"
               >
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="flex min-w-0 items-start gap-3 sm:gap-4">
@@ -105,7 +105,10 @@ export default function PaymentMethodsPanel({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <p className="min-w-0 break-words text-[16px] font-semibold text-[#111827] sm:text-[17px]">
+                        <p
+                          title={cardTitle(method)}
+                          className="min-w-0 truncate text-[16px] font-semibold text-[#111827] sm:text-[17px]"
+                        >
                           {cardTitle(method)}
                         </p>
                         {method.is_default ? (
@@ -114,13 +117,16 @@ export default function PaymentMethodsPanel({
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 break-words text-sm text-[#5f739b]">
+                      <p
+                        title={cardSubtitle(method)}
+                        className="mt-1 truncate text-sm text-[#5f739b] max-w-[220px] sm:max-w-[300px] md:max-w-none"
+                      >
                         {cardSubtitle(method)}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex w-full flex-wrap items-center justify-end gap-2 md:w-auto md:flex-nowrap mt-2 md:mt-0">
                     {!method.is_default ? (
                       <button
                         type="button"

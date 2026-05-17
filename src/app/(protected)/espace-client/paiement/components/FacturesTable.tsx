@@ -200,14 +200,14 @@ export default function FacturesTable({
 
         {/* Desktop View */}
         <div className="hidden overflow-x-auto lg:block">
-          <table className="min-w-full border-collapse">
+          <table className="min-w-full border-collapse table-fixed">
             <thead>
               <tr className="bg-[#f6f8fc] text-left text-xs font-bold uppercase tracking-[0.04em] text-[#4f6ea7]">
-                <th className="px-5 py-4">Service</th>
-                <th className="px-5 py-4">Date</th>
-                <th className="px-5 py-4">Statut</th>
-                <th className="px-5 py-4">Montant</th>
-                <th className="px-5 py-4">Facture</th>
+                <th className="w-[40%] px-5 py-4">Service</th>
+                <th className="w-[15%] px-5 py-4">Date</th>
+                <th className="w-[15%] px-5 py-4">Statut</th>
+                <th className="w-[15%] px-5 py-4">Montant</th>
+                <th className="w-[15%] px-5 py-4">Facture</th>
               </tr>
             </thead>
             <tbody>
@@ -239,11 +239,11 @@ export default function FacturesTable({
                             >
                               <ServiceIcon className="h-4 w-4" />
                             </span>
-                            <div className="min-w-0">
-                              <p className="break-words font-semibold text-[#161f32]">
+                            <div className="min-w-0 overflow-hidden">
+                              <p className="truncate font-semibold text-[#161f32]">
                                 {row.serviceLabel}
                               </p>
-                              <p className="break-words text-xs text-[#5f739b]">
+                              <p className="truncate text-xs text-[#5f739b]">
                                 {row.artisanName}
                               </p>
                             </div>
