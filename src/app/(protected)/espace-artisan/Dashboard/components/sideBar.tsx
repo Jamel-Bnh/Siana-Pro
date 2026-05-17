@@ -125,60 +125,59 @@ export default function SideBar({
       </div>
 
       <nav className="mt-8 space-y-1.5 px-1">
-        {loading ? (
-          Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-10 rounded-xl bg-slate-200/80 dark:bg-slate-700 animate-pulse px-3"
-            />
-          ))
-        ) : (
-          menuItems.map(({ label, href, icon_key }) => {
-            const active = isActivePath(pathname, href);
-            const isVerificationRow = href === "/espace-artisan/verificationi_B3";
-            const Icon = iconByKey[icon_key] ?? LayoutGrid;
+        {loading
+          ? Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-10 rounded-xl bg-slate-200/80 dark:bg-slate-700 animate-pulse px-3"
+              />
+            ))
+          : menuItems.map(({ label, href, icon_key }) => {
+              const active = isActivePath(pathname, href);
+              const isVerificationRow =
+                href === "/espace-artisan/verificationi_B3";
+              const Icon = iconByKey[icon_key] ?? LayoutGrid;
 
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={onNavigate}
-                className={cn(
-                  "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
-                  active
-                    ? "bg-[#2a56d3] text-white"
-                    : "text-[#4d5f7d] hover:bg-white hover:text-[#21479f]",
-                )}
-              >
-                <Icon
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={onNavigate}
                   className={cn(
-                    "h-5 w-5",
+                    "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors",
                     active
-                      ? "text-white"
-                      : "text-[#566983] group-hover:text-[#21479f]",
+                      ? "bg-[#2a56d3] text-white"
+                      : "text-[#4d5f7d] hover:bg-white hover:text-[#21479f]",
                   )}
-                />
-                <span className="truncate">{label}</span>
-                {isVerificationRow ? (
-                  <span
+                >
+                  <Icon
                     className={cn(
-                      "ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold",
-                      verificationStatus === "approved" &&
-                        "bg-[#dcfce7] text-[#166534]",
-                      verificationStatus === "pending" &&
-                        "bg-[#fef3c7] text-[#92400e]",
-                      verificationStatus === "rejected" &&
-                        "bg-[#fee2e2] text-[#b91c1c]",
-                      !verificationStatus && "bg-[#e2e8f0] text-[#334155]",
+                      "h-5 w-5",
+                      active
+                        ? "text-white"
+                        : "text-[#566983] group-hover:text-[#21479f]",
                     )}
-                  >
-                    {verificationHint(verificationStatus)}
-                  </span>
-                ) : null}
-              </Link>
-            );
-          })
-        )}
+                  />
+                  <span className="truncate">{label}</span>
+                  {isVerificationRow ? (
+                    <span
+                      className={cn(
+                        "ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold",
+                        verificationStatus === "approved" &&
+                          "bg-[#dcfce7] text-[#166534]",
+                        verificationStatus === "pending" &&
+                          "bg-[#fef3c7] text-[#92400e]",
+                        verificationStatus === "rejected" &&
+                          "bg-[#fee2e2] text-[#b91c1c]",
+                        !verificationStatus && "bg-[#e2e8f0] text-[#334155]",
+                      )}
+                    >
+                      {verificationHint(verificationStatus)}
+                    </span>
+                  ) : null}
+                </Link>
+              );
+            })}
       </nav>
 
       <div className="mt-auto border-t border-[#d7deeb] pt-4">
