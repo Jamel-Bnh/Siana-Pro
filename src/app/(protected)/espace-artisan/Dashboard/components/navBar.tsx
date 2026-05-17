@@ -55,14 +55,6 @@ export default function NavBar({ onOpenSidebar }: NavBarProps) {
         <div className="flex items-center gap-1.5 sm:gap-3 lg:gap-4">
           <button
             type="button"
-            className="hidden h-11 items-center rounded-2xl bg-[#1d5be3] px-4 text-[13px] font-semibold text-white shadow-[0_8px_18px_rgba(29,91,227,0.22)] transition-colors hover:bg-[#174cc0] sm:inline-flex"
-          >
-            <span className="mr-1 text-[15px] leading-none">+</span>
-            Nouvelle Quote
-          </button>
-
-          <button
-            type="button"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6f7f9f] transition-colors hover:bg-white hover:text-[#35507f] sm:h-10 sm:w-10"
             aria-label="Notifications"
           >
