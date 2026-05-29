@@ -14,7 +14,7 @@ export default function LitigesTopPageHeader() {
       </div>
 
       <div className="mt-4 md:mt-0 flex w-full md:w-auto items-center justify-between md:justify-end gap-4 md:gap-6">
-        <div className="relative w-full max-w-[240px]">
+        <div className="relative w-full max-w-60">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input
             type="text"

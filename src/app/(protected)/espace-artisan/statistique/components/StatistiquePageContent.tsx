@@ -5,7 +5,6 @@ import StatistiqueHeader from "./StatistiqueHeader";
 import StatistiqueRevenueChart from "./StatistiqueRevenueChart";
 import StatistiqueTopServices from "./StatistiqueTopServices";
 import StatistiquePerformanceSidebar from "./StatistiquePerformanceSidebar";
-import StatistiqueTopPageHeader from "./StatistiqueTopPageHeader";
 import { useArtisanStatistique } from "../hooks/useArtisanStatistique";
 
 export default function StatistiquePageContent() {
@@ -13,7 +12,6 @@ export default function StatistiquePageContent() {
 
   return (
     <section className="min-h-[calc(100dvh-80px)] bg-[#f8fbfe] font-sans">
-      <StatistiqueTopPageHeader />
 
       <div className="mx-auto w-full max-w-[1400px] p-6 lg:p-8 flex flex-col gap-6">
         
