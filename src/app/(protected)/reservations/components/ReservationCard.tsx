@@ -266,7 +266,7 @@ export default function ReservationCard({
                   onClick={() => onPay(reservation.id)}
                   className="inline-flex h-10 flex-1 items-center justify-center rounded-2xl bg-[#ff6b00] text-base font-semibold text-white hover:bg-[#e86000] disabled:opacity-60"
                 >
-                  Payer le devis
+                  Payer avec Konnect
                 </button>
               ) : isPaid ? (
                 <button
@@ -315,7 +315,7 @@ export default function ReservationCard({
                 }}
                 className="h-10 flex-1 rounded-2xl border border-[#d0d5dd] text-base font-medium text-[#475467] hover:bg-[#f8fafc] disabled:opacity-60"
               >
-                {isPaid ? "Facture" : "Payer"}
+                {isPaid ? "Facture" : "Payer avec Konnect"}
               </button>
               <button
                 type="button"

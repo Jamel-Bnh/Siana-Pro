@@ -1,6 +1,7 @@
 "use client";
 
 import { usePartnerServices } from "../hooks/services";
+import { toast } from "sonner";
 import ServicesContainer from "./ServicesContainer";
 import ServicesNavbar from "./ServicesNavbar";
 import ServicesSidebar from "./ServicesSidebar";
@@ -22,6 +23,9 @@ export default function ServicesPageContent() {
     save,
   } = usePartnerServices();
 
+  if (feedback) toast.success(feedback);
+  if (error) toast.error(error);
+
   if (loading) {
     return (
       <section className="rounded-[30px] bg-[#f3f6fb] p-6">
@@ -36,13 +40,7 @@ export default function ServicesPageContent() {
     <section className="rounded-[30px] bg-[#f3f6fb] p-6">
       <ServicesNavbar saving={saving} onSave={() => void save()} />
 
-      {feedback ? (
-        <div className="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">{feedback}</div>
-      ) : null}
-
-      {error ? (
-        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
-      ) : null}
+      {/* Feedback and error messages now shown via toast */}
 
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_300px]">
         <ServicesContainer

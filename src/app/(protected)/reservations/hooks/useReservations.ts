@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api-client";
-import { getDefaultPaymentMethodId } from "@/lib/payment-methods";
 import type { PublicArtisan } from "@/types/public-services";
 import type {
+  KonnectPaymentSessionResponse,
   ReservationInvoice,
   ReservationOrder,
 } from "@/types/orders";
@@ -229,19 +229,37 @@ export function useReservations() {
     }
   }, [refresh]);
 
-  const payReservation = useCallback(async (orderId: number, method = "carte") => {
+  const payReservation = useCallback(async (orderId: number) => {
     setBusyOrderId(orderId);
     try {
-      const paymentMethodId = await getDefaultPaymentMethodId().catch(() => null);
-      await apiClient.put(`/api/orders/${orderId}/pay`, {
-        body: {
-          method,
-          payment_method_id: paymentMethodId ?? undefined,
+      const response = await apiClient.post<KonnectPaymentSessionResponse>(
+        `/api/orders/${orderId}/konnect/init`,
+        {
+          body: {},
         },
-      });
+      );
+
+      const payUrl = response.data.data?.pay_url;
+      if (!payUrl) {
+        await refresh();
+        return;
+      }
+
+      window.location.assign(payUrl);
+    } catch (actionError) {
+      throw new Error(getErrorMessage(actionError, "Impossible de démarrer le paiement Konnect."));
+    } finally {
+      setBusyOrderId(null);
+    }
+  }, [refresh]);
+
+  const refreshKonnectPaymentStatus = useCallback(async (orderId: number) => {
+    setBusyOrderId(orderId);
+    try {
+      await apiClient.get(`/api/orders/${orderId}/konnect/status`);
       await refresh();
     } catch (actionError) {
-      throw new Error(getErrorMessage(actionError, "Impossible de traiter le paiement."));
+      throw new Error(getErrorMessage(actionError, "Impossible de vérifier le paiement."));
     } finally {
       setBusyOrderId(null);
     }
@@ -283,6 +301,7 @@ export function useReservations() {
     updateReservation,
     cancelReservation,
     payReservation,
+    refreshKonnectPaymentStatus,
     rebookReservation,
     getInvoice,
   };

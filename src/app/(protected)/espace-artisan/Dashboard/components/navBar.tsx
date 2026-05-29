@@ -1,33 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Bell, Settings, Search, Menu } from "lucide-react";
-
-import { useSessionUser } from "@/components/auth/SessionUserProvider";
-import {
-  getUserAvatarFallbackUrl,
-  getUserAvatarUrl,
-  getUserDisplayName,
-} from "@/lib/user-display";
+import { Bell, Menu } from "lucide-react";
+import UserAccountMenu from "@/components/navigation/UserAccountMenu";
 
 type NavBarProps = {
   onOpenSidebar?: () => void;
 };
 
 export default function NavBar({ onOpenSidebar }: NavBarProps) {
-  const user = useSessionUser();
-  const displayName = getUserDisplayName(user);
-  const avatarUrl = getUserAvatarUrl(user);
-  const fallbackAvatarUrl = getUserAvatarFallbackUrl(user);
-  const [imageSrc, setImageSrc] = useState(avatarUrl);
-
-  useEffect(() => {
-    setImageSrc(avatarUrl);
-  }, [avatarUrl]);
-
-  const initial = (displayName.trim().charAt(0) || "U").toUpperCase();
+  // NavBar for artisan dashboard; account menu handles avatar and user actions
 
   return (
     <header className="border-b border-[#e7ecf5] bg-[#f8faff]">
@@ -41,49 +23,18 @@ export default function NavBar({ onOpenSidebar }: NavBarProps) {
           >
             <Menu className="h-5 w-5" />
           </button>
-
-          
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-3 lg:gap-4">
-
-          <button
-            type="button"
+          <Link
+            href="/espace-artisan/notification"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6f7f9f] transition-colors hover:bg-white hover:text-[#35507f] sm:h-10 sm:w-10"
             aria-label="Notifications"
           >
             <Bell className="h-5 w-5" />
-          </button>
-
-          <Link
-            href="/espace-artisan/profil"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6f7f9f] transition-colors hover:bg-white hover:text-[#35507f] sm:h-10 sm:w-10"
-            aria-label="Paramètres"
-          >
-            <Settings className="h-5 w-5" />
           </Link>
 
-          <div
-            className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-[#d8e4fb] bg-[#eef4ff] text-[13px] font-bold text-[#1d5be3] shadow-sm sm:h-10 sm:w-10"
-            title={displayName}
-          >
-            {imageSrc ? (
-              <Image
-                src={imageSrc}
-                alt={displayName}
-                width={40}
-                height={40}
-                className="h-9 w-9 object-cover sm:h-10 sm:w-10"
-                onError={() => {
-                  if (imageSrc !== fallbackAvatarUrl) {
-                    setImageSrc(fallbackAvatarUrl);
-                  }
-                }}
-              />
-            ) : (
-              initial
-            )}
-          </div>
+          <UserAccountMenu />
         </div>
       </div>
     </header>

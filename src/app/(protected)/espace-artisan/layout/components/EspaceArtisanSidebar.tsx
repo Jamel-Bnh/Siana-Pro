@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import {
   LayoutGrid,
   CalendarCheck2,
+  Wallet,
+  BarChart3,
+  Bell,
+  ShieldCheck,
+  Clock3,
+  AlertTriangle,
+  User,
   FileText,
   MessageSquare,
   Wrench,
@@ -15,6 +22,7 @@ import { cn } from "@/lib/utils";
 
 export const ESPACE_ARTISAN_NAV_ITEMS = [
   { label: "Dashboard", href: "/espace-artisan/Dashboard", icon: LayoutGrid },
+  { label: "Profil", href: "/espace-artisan/profil", icon: User },
   { label: "Services", href: "/espace-artisan/services", icon: Wrench },
   { label: "Demandes de devis", href: "/espace-artisan/devis", icon: FileText },
   {
@@ -23,6 +31,25 @@ export const ESPACE_ARTISAN_NAV_ITEMS = [
     icon: CalendarCheck2,
   },
   { label: "Messages", href: "/espace-artisan/messages", icon: MessageSquare },
+  {
+    label: "Calendrier",
+    href: "/espace-artisan/calendrier",
+    icon: CalendarCheck2,
+  },
+  { label: "Notifications", href: "/espace-artisan/notification", icon: Bell },
+  { label: "Litiges", href: "/espace-artisan/litiges", icon: AlertTriangle },
+  {
+    label: "Statistiques",
+    href: "/espace-artisan/statistique",
+    icon: BarChart3,
+  },
+  { label: "Historique", href: "/espace-artisan/Historique", icon: Clock3 },
+  { label: "Portefeuille", href: "/espace-artisan/portfeuil", icon: Wallet },
+  {
+    label: "Verification B3",
+    href: "/espace-artisan/verificationi_B3",
+    icon: ShieldCheck,
+  },
 ] as const;
 
 function isActivePath(pathname: string, href: string) {

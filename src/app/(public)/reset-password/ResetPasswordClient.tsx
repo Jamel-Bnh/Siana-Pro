@@ -42,7 +42,7 @@ export default function ResetPasswordClient() {
       if (res.ok) {
         setSuccess(true);
       } else {
-        setError(res.data?.message || "Une erreur est survenue lors de la réinitialisation.");
+        setError("Une erreur est survenue lors de la réinitialisation.");
       }
     } catch {
       setError("Erreur de connexion au serveur.");
@@ -54,9 +54,12 @@ export default function ResetPasswordClient() {
   if (success) {
     return (
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <h1 className="text-3xl font-bold text-[#101828]">Mot de passe réinitialisé</h1>
+        <h1 className="text-3xl font-bold text-[#101828]">
+          Mot de passe réinitialisé
+        </h1>
         <p className="mt-4 text-[#475467]">
-          Votre mot de passe a été mis à jour avec succès. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.
+          Votre mot de passe a été mis à jour avec succès. Vous pouvez
+          maintenant vous connecter avec votre nouveau mot de passe.
         </p>
 
         <div className="mt-8">
@@ -73,15 +76,21 @@ export default function ResetPasswordClient() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-bold text-[#101828]">Réinitialiser votre mot de passe</h1>
+      <h1 className="text-3xl font-bold text-[#101828]">
+        Réinitialiser votre mot de passe
+      </h1>
       <p className="mt-4 text-[#475467]">
         Veuillez entrer votre nouveau mot de passe ci-dessous.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 rounded-2xl border border-[#d9e3f4] bg-white p-6 shadow-sm space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 rounded-2xl border border-[#d9e3f4] bg-white p-6 shadow-sm space-y-4"
+      >
         {!token && (
           <div className="p-3 rounded-lg bg-yellow-50 text-yellow-800 text-sm">
-            Attention : Aucun token détecté dans l&apos;URL. Le lien est invalide.
+            Attention : Aucun token détecté dans l&apos;URL. Le lien est
+            invalide.
           </div>
         )}
 
@@ -92,7 +101,10 @@ export default function ResetPasswordClient() {
         )}
 
         <div>
-          <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+          <label
+            htmlFor="password"
+            className="block text-sm font-semibold text-gray-700 mb-2"
+          >
             Nouveau mot de passe
           </label>
           <input
@@ -108,7 +120,10 @@ export default function ResetPasswordClient() {
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 mb-2">
+          <label
+            htmlFor="confirmPassword"
+            className="block text-sm font-semibold text-gray-700 mb-2"
+          >
             Confirmer le mot de passe
           </label>
           <input
@@ -133,7 +148,10 @@ export default function ResetPasswordClient() {
       </form>
 
       <div className="mt-8">
-        <Link href="/login" className="text-sm font-semibold text-[#1f4fbf] hover:text-[#18398e] transition-colors">
+        <Link
+          href="/login"
+          className="text-sm font-semibold text-[#1f4fbf] hover:text-[#18398e] transition-colors"
+        >
           &larr; Retour vers la connexion
         </Link>
       </div>

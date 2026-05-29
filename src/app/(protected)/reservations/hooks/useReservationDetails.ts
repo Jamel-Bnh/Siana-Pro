@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
-import { getDefaultPaymentMethodId } from "@/lib/payment-methods";
 import type { PublicArtisan } from "@/types/public-services";
-import type { ReservationInvoice, ReservationOrder } from "@/types/orders";
+import type {
+  KonnectPaymentSessionResponse,
+  ReservationInvoice,
+  ReservationOrder,
+} from "@/types/orders";
 
 interface SingleResponse<T> {
   status: string;
@@ -107,16 +110,22 @@ export function useReservationDetails(reservationId: number | null) {
 
     setBusy(true);
     try {
-      const paymentMethodId = await getDefaultPaymentMethodId().catch(() => null);
-      await apiClient.put(`/api/orders/${reservationId}/pay`, {
-        body: {
-          method: "carte",
-          payment_method_id: paymentMethodId ?? undefined,
+      const response = await apiClient.post<KonnectPaymentSessionResponse>(
+        `/api/orders/${reservationId}/konnect/init`,
+        {
+          body: {},
         },
-      });
+      );
+
+      const payUrl = response.data.data?.pay_url;
+      if (payUrl) {
+        window.location.assign(payUrl);
+        return;
+      }
+
       await load();
     } catch (actionError) {
-      throw new Error(getErrorMessage(actionError, "Impossible de traiter le paiement."));
+      throw new Error(getErrorMessage(actionError, "Impossible de démarrer le paiement Konnect."));
     } finally {
       setBusy(false);
     }

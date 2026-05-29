@@ -146,23 +146,23 @@ export default function FacturesHistoryPageContent() {
       ) : null}
 
       <section className="rounded-2xl border border-[#d7dfec] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.05)]">
-        <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
-          <label className="space-y-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] items-end">
+          <label className="space-y-2 w-full">
             <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#6b7f9f]">
               Recherche
             </span>
-            <span className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3">
+            <span className="inline-flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3">
               <Search className="h-4 w-4 text-[#8aa0c2]" />
               <input
                 value={draftFilters.q}
                 onChange={(event) => updateSearch(event.target.value)}
                 placeholder="Service ou Artisan..."
-                className="w-full bg-transparent text-sm text-[#334155] outline-none placeholder:text-[#8ea0bd]"
+                className="w-full min-w-0 bg-transparent text-sm text-[#334155] outline-none placeholder:text-[#8ea0bd]"
               />
             </span>
           </label>
 
-          <label className="space-y-2">
+          <label className="space-y-2 w-full">
             <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#6b7f9f]">
               Du
             </span>
@@ -170,11 +170,11 @@ export default function FacturesHistoryPageContent() {
               type="date"
               value={draftFilters.dateFrom}
               onChange={(event) => updateDateFrom(event.target.value)}
-              className="h-11 rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3 text-sm text-[#334155]"
+              className="h-11 w-full rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3 text-sm text-[#334155]"
             />
           </label>
 
-          <label className="space-y-2">
+          <label className="space-y-2 w-full">
             <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#6b7f9f]">
               Au
             </span>
@@ -182,14 +182,14 @@ export default function FacturesHistoryPageContent() {
               type="date"
               value={draftFilters.dateTo}
               onChange={(event) => updateDateTo(event.target.value)}
-              className="h-11 rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3 text-sm text-[#334155]"
+              className="h-11 w-full rounded-xl border border-[#d7dfec] bg-[#f7f9fc] px-3 text-sm text-[#334155]"
             />
           </label>
 
           <button
             type="button"
             onClick={applyFilters}
-            className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-xl bg-[#f57a30] px-5 text-sm font-semibold text-white hover:bg-[#e56f28]"
+            className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-xl bg-[#f57a30] px-5 text-sm font-semibold text-white hover:bg-[#e56f28] w-full sm:w-auto"
           >
             <Filter className="h-4 w-4" />
             Appliquer les filtres

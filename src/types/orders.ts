@@ -69,3 +69,15 @@ export interface ReservationInvoice {
   notes: string;
   scheduled_at: number;
 }
+
+export interface KonnectPaymentSession {
+  order: ReservationOrder;
+  pay_url?: string;
+  payment_ref?: string;
+  payment_status?: ReservationPaymentStatus;
+}
+
+export interface KonnectPaymentSessionResponse {
+  status: string;
+  data: KonnectPaymentSession;
+}

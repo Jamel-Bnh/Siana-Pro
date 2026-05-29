@@ -14,6 +14,7 @@ import type { SessionUser } from "@/types/auth";
 import {
   getAccountModeStorageKey,
   getDefaultAccountMode,
+  isPartnerUser,
   type AccountMode,
 } from "@/lib/account-mode";
 
@@ -77,10 +78,7 @@ export function SessionUserProvider({
       return;
     }
 
-    if (
-      accountMode === "artisan" &&
-      getDefaultAccountMode(user) !== "artisan"
-    ) {
+    if (!isPartnerUser(user) && accountMode === "artisan") {
       setAccountMode("client");
       return;
     }

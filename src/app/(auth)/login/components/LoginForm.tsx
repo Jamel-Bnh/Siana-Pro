@@ -10,6 +10,7 @@ import {
   getGoogleOAuthUrlAction,
   getFacebookOAuthUrlAction,
 } from "@/app/(auth)/actions";
+import { useNavigationProgress } from "@/providers/navigation-progress-provider";
 
 type TurnstileRenderOptions = {
   sitekey: string;
@@ -75,6 +76,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 export default function LoginForm() {
   const router = useRouter();
+  const { start, done } = useNavigationProgress();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [email, setEmail] = useState("");
@@ -141,9 +143,11 @@ export default function LoginForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    start();
 
     if (!isDev && !turnstileToken) {
       setError("Veuillez compléter la vérification anti-bot");
+      done();
       return;
     }
 
@@ -154,6 +158,7 @@ export default function LoginForm() {
       if (!result.success) {
         setError(result.message);
         resetTurnstile();
+        done();
         return;
       }
 
@@ -163,25 +168,34 @@ export default function LoginForm() {
     } catch {
       setError("Erreur de connexion au serveur");
       resetTurnstile();
+      done();
     } finally {
       setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
+    start();
     const redirectTo = getRedirectTarget();
     const result = await getGoogleOAuthUrlAction(redirectTo);
     if (result.success && result.data?.url) {
       window.location.href = result.data.url;
+      return;
     }
+
+    done();
   };
 
   const handleFacebookLogin = async () => {
+    start();
     const redirectTo = getRedirectTarget();
     const result = await getFacebookOAuthUrlAction(redirectTo);
     if (result.success && result.data?.url) {
       window.location.href = result.data.url;
+      return;
     }
+
+    done();
   };
 
   return (

@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeftRight, Bell, InfoIcon, LogOut } from "lucide-react";
 
 import { ESPACE_ARTISAN_NAV_ITEMS } from "@/app/(protected)/espace-artisan/layout/components/EspaceArtisanSidebar";
 import { ESPACE_CLIENT_NAV_ITEMS } from "@/app/(protected)/espace-client/layout/components/EspaceClientSidebar";
-import { logoutAndRedirect } from "@/app/(auth)/actions";
+import { logoutAction } from "@/app/(auth)/actions";
 import {
   useAccountMode,
   useSetAccountMode,
@@ -22,6 +21,7 @@ import {
   getUserSubtitle,
 } from "@/lib/user-display";
 import { cn } from "@/lib/utils";
+import { useNavigationProgress } from "@/providers/navigation-progress-provider";
 import { Button } from "../ui/button";
 import { isPartnerUser } from "@/lib/account-mode";
 
@@ -33,18 +33,18 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function LogoutButton() {
-  const { pending } = useFormStatus();
-
+function LogoutButton({ onClick }: { onClick: () => void | Promise<void> }) {
   return (
     <Button
-      type="submit"
+      type="button"
       variant="outline"
-      disabled={pending}
+      onClick={() => {
+        void onClick();
+      }}
       className="h-12 rounded-lg cursor-pointer border-[#D9E1F1] flex items-center justify-center bg-white px-5 text-base font-semibold text-[#4D669F] shadow-none transition hover:border-[#C4D1E8] hover:bg-[#F8FAFD] hover:text-[#3D558D] disabled:cursor-not-allowed disabled:opacity-70"
     >
       <LogOut className="size-6! font-bold!" />
-      <span>{pending ? "Déconnexion..." : "Déconnexion"}</span>
+      <span>Déconnexion</span>
     </Button>
   );
 }
@@ -75,11 +75,13 @@ function AccessModeToggle({
 
 export default function UserAccountMenu({ className }: { className?: string }) {
   const user = useSessionUser();
+  const router = useRouter();
   const accountMode = useAccountMode();
   const setAccountMode = useSetAccountMode();
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const { start, done } = useNavigationProgress();
   const avatarUrl = getUserAvatarUrl(user);
   const fallbackAvatarUrl = getUserAvatarFallbackUrl(user);
   const [imageSrc, setImageSrc] = useState(avatarUrl);
@@ -123,15 +125,25 @@ export default function UserAccountMenu({ className }: { className?: string }) {
 
   const displayName = getUserDisplayName(user);
   const subtitle = getUserSubtitle(user);
-  const activeMode = isPartnerUser(user)
-    ? (accountMode ?? "artisan")
-    : "client";
+  const activeMode = isPartnerUser(user) ? (accountMode ?? "client") : "client";
   const roleMenuItems =
     activeMode === "artisan"
       ? ESPACE_ARTISAN_NAV_ITEMS
       : ESPACE_CLIENT_NAV_ITEMS;
   const menuItems = [...roleMenuItems, ...staticMenuItems];
   const canSwitchModes = isPartnerUser(user) && Boolean(setAccountMode);
+
+  async function handleLogout() {
+    start();
+
+    try {
+      await logoutAction();
+      router.replace("/login");
+      router.refresh();
+    } catch {
+      done();
+    }
+  }
 
   return (
     <div
@@ -180,9 +192,7 @@ export default function UserAccountMenu({ className }: { className?: string }) {
           </span>
         </Button>
 
-        <form action={logoutAndRedirect}>
-          <LogoutButton />
-        </form>
+        <LogoutButton onClick={handleLogout} />
       </div>
 
       {open ? (

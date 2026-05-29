@@ -135,9 +135,9 @@ export async function apiGetFacebookOAuthUrl(
 
 export async function apiForgotPassword(
   email: string,
-): Promise<{ ok: boolean; status: number; data: any }> {
+): Promise<{ ok: boolean; status: number; data: unknown }> {
   return safeRequest(() =>
-    apiClient.post<any>("/api/auth/forgot-password", {
+    apiClient.post<Record<string, unknown>>("/api/auth/forgot-password", {
       body: { email },
     }),
   );
@@ -146,9 +146,9 @@ export async function apiForgotPassword(
 export async function apiResetPassword(
   token: string,
   password: string,
-): Promise<{ ok: boolean; status: number; data: any }> {
+): Promise<{ ok: boolean; status: number; data: unknown }> {
   return safeRequest(() =>
-    apiClient.post<any>("/api/auth/reset-password", {
+    apiClient.post<Record<string, unknown>>("/api/auth/reset-password", {
       body: { token, password },
     }),
   );
