@@ -14,6 +14,11 @@ export type HistoriqueSummary = {
   open_invoices_count: number;
 };
 
+export type HistoriqueInsights = {
+  resultCount: number;
+  lastWithdrawalAt: number;
+};
+
 type OrdersResponse = {
   status: string;
   data: {
@@ -60,9 +65,18 @@ export function useArtisanHistorique() {
     )
     .sort((left, right) => right.updated_at - left.updated_at);
 
+  const lastWithdrawalAt = historyRows.reduce((latest, row) => {
+    const rowWithdrawalAt = row.paid_at || row.completed_at || row.updated_at || 0;
+    return rowWithdrawalAt > latest ? rowWithdrawalAt : latest;
+  }, 0);
+
   return {
     historyRows,
     summary: data?.summary ?? DEFAULT_SUMMARY,
+    insights: {
+      resultCount: historyRows.length,
+      lastWithdrawalAt,
+    } satisfies HistoriqueInsights,
     loading,
     error: queryError
       ? ((queryError as Error).message ?? "Impossible de charger l'historique.")
