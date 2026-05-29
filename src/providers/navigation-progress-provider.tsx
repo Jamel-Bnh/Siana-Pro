@@ -8,8 +8,9 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useSyncExternalStore,
 } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 type NavigationProgressContextValue = {
   done: () => void;
@@ -20,6 +21,7 @@ const NavigationProgressContext =
   createContext<NavigationProgressContextValue | null>(null);
 
 const COMPLETE_DELAY_MS = 120;
+const LOCATION_CHANGE_EVENT = "siana-pro-locationchange";
 
 function isModifiedEvent(event: MouseEvent) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
@@ -29,6 +31,24 @@ function isSameRoute(url: URL) {
   return (
     url.pathname === window.location.pathname &&
     url.search === window.location.search
+  );
+}
+
+function subscribeToLocationChanges(onStoreChange: () => void) {
+  window.addEventListener("popstate", onStoreChange);
+  window.addEventListener(LOCATION_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener("popstate", onStoreChange);
+    window.removeEventListener(LOCATION_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function useWindowSearch() {
+  return useSyncExternalStore(
+    subscribeToLocationChanges,
+    () => window.location.search,
+    () => "",
   );
 }
 
@@ -50,8 +70,8 @@ export default function NavigationProgressProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const routeKey = `${pathname}?${searchParams.toString()}`;
+  const search = useWindowSearch();
+  const routeKey = `${pathname}${search}`;
   const doneTimeoutRef = useRef<number | null>(null);
 
   const clearDoneTimeout = useCallback(() => {
@@ -143,6 +163,7 @@ export default function NavigationProgressProvider({
 
     window.history.pushState = function pushState(data, unused, url) {
       originalPushState(data, unused, url);
+      window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
       // Defer setState calls so they don't run inside React's useInsertionEffect
       if (shouldTrackHistoryUrl(url)) {
         queueMicrotask(start);
@@ -151,6 +172,7 @@ export default function NavigationProgressProvider({
 
     window.history.replaceState = function replaceState(data, unused, url) {
       originalReplaceState(data, unused, url);
+      window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
       // Defer setState calls so they don't run inside React's useInsertionEffect
       if (shouldTrackHistoryUrl(url)) {
         queueMicrotask(start);
