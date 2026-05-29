@@ -67,9 +67,9 @@ export default function MessagesPageClient({
     [forceClientTheme, sessionUser],
   );
   const topOffsetClass = embedded ? "top-4 md:top-4" : "top-18 md:top-20";
-  const shellSurfaceClass = embedded ? "bg-[#edf2fb]" : "bg-[#f3efea]";
+  const shellSurfaceClass = embedded ? "bg-transparent" : "bg-[#f3efea]";
   const contentSurfaceClass = embedded
-    ? "border-[#dbe6fa] bg-[#eef4ff]"
+    ? "bg-transparent"
     : "border-[#e9ded4] bg-[#f3efea]";
 
   const chatThemeStyle = useMemo(

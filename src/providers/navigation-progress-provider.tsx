@@ -163,8 +163,10 @@ export default function NavigationProgressProvider({
 
     window.history.pushState = function pushState(data, unused, url) {
       originalPushState(data, unused, url);
-      window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
       // Defer setState calls so they don't run inside React's useInsertionEffect
+      queueMicrotask(() => {
+        window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
+      });
       if (shouldTrackHistoryUrl(url)) {
         queueMicrotask(start);
       }
@@ -172,8 +174,10 @@ export default function NavigationProgressProvider({
 
     window.history.replaceState = function replaceState(data, unused, url) {
       originalReplaceState(data, unused, url);
-      window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
       // Defer setState calls so they don't run inside React's useInsertionEffect
+      queueMicrotask(() => {
+        window.dispatchEvent(new Event(LOCATION_CHANGE_EVENT));
+      });
       if (shouldTrackHistoryUrl(url)) {
         queueMicrotask(start);
       }
